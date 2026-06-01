@@ -1,6 +1,7 @@
 package fr.flowly.core;
 
-import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import fr.flowly.geometry.*;
@@ -95,10 +96,15 @@ public class MapManager {
 
     /**
      * Imports tourists in bulk
-     * @param file TODO
+     * @param path Chemin du fichier
      */
-    public void bulkImportSites(File file) {
+    public void bulkImportSites(String path) throws java.io.IOException {
+        List<String> lines = Files.readAllLines(Paths.get(path));
+
         // TODO
+        // À définir selon comment on définit les managers et le format du CSV
+
+        calculateDelaunayAndVoronoi();
     }
 
     /**
