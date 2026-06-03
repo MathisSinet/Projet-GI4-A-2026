@@ -10,4 +10,8 @@ module fr.flowly {
 
     opens fr.flowly to javafx.fxml;
     exports fr.flowly;
+    
+    requires com.google.gson;
+	requires spring.security.crypto;
+    opens fr.flowly.user to com.google.gson;
 }
