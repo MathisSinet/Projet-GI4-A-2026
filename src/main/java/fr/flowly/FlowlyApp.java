@@ -24,18 +24,16 @@ public class FlowlyApp extends Application {
         // 2. Create a 1-second pause transition
         PauseTransition pause = new PauseTransition(Duration.seconds(1));
         
-        // 3. Switch to the onboarding screen once the countdown is finished
+        // 3. Switch to the map screen once the countdown is finished (POUR LE TEST)
         pause.setOnFinished(event -> {
             try {
-                // Load the onboarding FXML file
-                FXMLLoader onboardingLoader = new FXMLLoader(FlowlyApp.class.getResource("profil_user.fxml"));
-                Parent onboardingRoot = onboardingLoader.load();
+                FXMLLoader mapLoader = new FXMLLoader(FlowlyApp.class.getResource("map_city.fxml"));
+                Parent mapRoot = mapLoader.load();
                 
-                // Replace the current scene root with the onboarding view
-                scene.setRoot(onboardingRoot);
+                scene.setRoot(mapRoot);
                 
             } catch (IOException e) {
-                System.err.println("Error while loading the onboarding screen!");
+                System.err.println("Error while loading the map_city screen!");
                 e.printStackTrace();
             }
         });

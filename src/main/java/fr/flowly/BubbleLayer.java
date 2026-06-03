@@ -1,0 +1,57 @@
+package fr.flowly;
+
+import com.gluonhq.maps.MapLayer;
+import com.gluonhq.maps.MapPoint;
+import javafx.geometry.Point2D;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+import javafx.scene.effect.DropShadow;
+import java.util.ArrayList;
+import java.util.List;
+
+public class BubbleLayer extends MapLayer {
+
+    private final List<MapPoint> points = new ArrayList<>();
+    private final List<Circle> circles = new ArrayList<>();
+
+    public BubbleLayer() {
+        // Manage the map
+    }
+
+    public void addPoint(MapPoint point) {
+        points.add(point);
+        
+        // Create bubble in pur JavaFX
+        Circle circle = new Circle(10);
+        circle.setFill(Color.web("#7cd399"));
+        circle.setStroke(Color.web("#1e3d2f"));
+        circle.setStrokeWidth(2);
+
+        // Glowly effect
+        DropShadow glow = new DropShadow();
+        glow.setColor(Color.web("#7cd399"));
+        glow.setRadius(15);
+        glow.setSpread(0.5);
+        circle.setEffect(glow);
+
+        circles.add(circle);
+        this.getChildren().add(circle);
+    }
+
+    // Replace bubble when the map move
+    @Override
+    protected void layoutLayer() {
+        for (int i = 0; i < points.size(); i++) {
+            MapPoint point = points.get(i);
+            Circle circle = circles.get(i);
+            
+            // Conversion of coordinates GPS in pixels
+            Point2D mapPoint = getMapPoint(point.getLatitude(), point.getLongitude());
+            
+            if (mapPoint != null) {
+                circle.setTranslateX(mapPoint.getX());
+                circle.setTranslateY(mapPoint.getY());
+            }
+        }
+    }
+}

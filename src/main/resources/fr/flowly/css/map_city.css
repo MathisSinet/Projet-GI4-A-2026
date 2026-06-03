@@ -1,0 +1,48 @@
+
+.search-container {
+    -fx-background-color: rgba(30, 30, 30, 0.75); 
+    -fx-background-radius: 30;
+    -fx-padding: 2 15 2 15;
+    -fx-pref-height: 55px;
+    -fx-max-width: 350px;
+}
+
+.search-input {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: rgba(255, 255, 255, 0.6);
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.search-icon-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(255, 255, 255, 0.8);
+    -fx-cursor: hand;
+    -fx-font-size: 18px;
+}
+
+
+.bottom-nav {
+    -fx-background-color: #1a1a1a;
+    -fx-background-radius: 30;
+    -fx-padding: 12 20 12 20;
+    -fx-pref-height: 85px; 
+    -fx-max-width: 350px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.5), 15, 0, 0, 0);
+}
+
+.nav-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: #8e8e93; 
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+    -fx-cursor: hand;
+    -fx-line-spacing: 5px; 
+}
+
+.nav-active {
+    -fx-text-fill: -fx-base;
+}

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="fr.flowly.MainController">
+    
+    <stylesheets>
+        <URL value="@css/global.css" />
+        <URL value="@css/map_city.css" />
+    </stylesheets>
+
+    <fx:include source="map_view.fxml" />
+
+    <BorderPane pickOnBounds="false">
+        <top>
+            <VBox alignment="TOP_CENTER" pickOnBounds="false">
+                <padding>
+                    <Insets top="40.0" left="25.0" right="25.0" />
+                </padding>
+                <StackPane styleClass="search-container">
+                    <TextField promptText="Search your bubble..." styleClass="search-input" />
+                    <Button text="🔍" styleClass="search-icon-btn" StackPane.alignment="CENTER_RIGHT"/>
+                </StackPane>
+            </VBox>
+        </top>
+
+        <bottom>
+            <VBox alignment="BOTTOM_CENTER" pickOnBounds="false">
+                <padding>
+                    <Insets bottom="20.0" left="25.0" right="25.0" />
+                </padding>
+                <HBox styleClass="bottom-nav" alignment="CENTER" spacing="40.0">
+                    <Button text="🏠&#10;Home" styleClass="nav-item"/>
+                    <Button text="🧭&#10;Explorer" styleClass="nav-item, nav-active"/>
+                    <Button text="👤&#10;Profil" styleClass="nav-item"/>
+                </HBox>
+            </VBox>
+        </bottom>
+    </BorderPane>
+</StackPane>
