@@ -47,17 +47,17 @@ public class MainController {
         
         if (historiqueCombo != null) {
             historiqueCombo.setItems(FXCollections.observableArrayList(
-                "Lieu 1 - Tour Eiffel", 
-                "Lieu 2 - Musée du Louvre", 
-                "Lieu 3 - Arc de Triomphe", 
-                "Lieu 4 - Sacré-Cœur"
+                "Lieu 1 ", 
+                "Lieu 2 ", 
+                "Lieu 3 ", 
+                "Lieu 4 "
             ));
         }
 
         if (favorisCombo != null) {
             favorisCombo.setItems(FXCollections.observableArrayList(
-                "Lieu 1 - Tour Eiffel", 
-                "Lieu 3 - Arc de Triomphe"
+                "Lieu 1 ", 
+                "Lieu 3 "
             ));
         }
     }
