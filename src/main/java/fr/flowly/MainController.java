@@ -1,15 +1,22 @@
 package fr.flowly;
 
 import javafx.fxml.FXML;
+
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import com.gluonhq.maps.MapView;
 import com.gluonhq.maps.MapPoint;
 
+import javafx.scene.control.ComboBox;
+import javafx.collections.FXCollections;
+
+
 public class MainController {
     
     @FXML private Label welcomeText;
     @FXML private StackPane mapRootPane; 
+    @FXML private ComboBox<String> historiqueCombo;
+    @FXML private ComboBox<String> favorisCombo;
 
     @FXML
     public void initialize() {
@@ -35,6 +42,24 @@ public class MainController {
             // 5. Show map
             mapRootPane.getChildren().add(mapView);
         }
+        
+        
+        
+        if (historiqueCombo != null) {
+            historiqueCombo.setItems(FXCollections.observableArrayList(
+                "Lieu 1 - Tour Eiffel", 
+                "Lieu 2 - Musée du Louvre", 
+                "Lieu 3 - Arc de Triomphe", 
+                "Lieu 4 - Sacré-Cœur"
+            ));
+        }
+
+        if (favorisCombo != null) {
+            favorisCombo.setItems(FXCollections.observableArrayList(
+                "Lieu 1 - Tour Eiffel", 
+                "Lieu 3 - Arc de Triomphe"
+            ));
+        }
     }
 
     @FXML
@@ -43,4 +68,6 @@ public class MainController {
             welcomeText.setText("Your bubble in the chaos.");
         }
     }
+    
+
 }
