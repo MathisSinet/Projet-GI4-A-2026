@@ -9,7 +9,9 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml"
+<StackPane prefHeight="874.0" 
+           prefWidth="400.0" 
+           xmlns:fx="http://javafx.com/fxml"
            fx:controller="fr.flowly.MainController">
     
     <stylesheets>
@@ -17,7 +19,10 @@
         <URL value="@css/map_city.css" />
     </stylesheets>
 
-    <fx:include source="map_view.fxml" />
+    <StackPane fx:id="mapRootPane" 
+           prefHeight="874.0" 
+           prefWidth="400.0">
+    </StackPane>
 
     <BorderPane pickOnBounds="false">
         <top>
