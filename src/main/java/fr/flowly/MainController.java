@@ -47,17 +47,17 @@ public class MainController {
         
         if (historiqueCombo != null) {
             historiqueCombo.setItems(FXCollections.observableArrayList(
-                "Lieu 1 ", 
-                "Lieu 2 ", 
-                "Lieu 3 ", 
-                "Lieu 4 "
+                "Place 1 ", 
+                "Place 2 ", 
+                "Place 3 ", 
+                "Place 4 "
             ));
         }
 
         if (favorisCombo != null) {
             favorisCombo.setItems(FXCollections.observableArrayList(
-                "Lieu 1 ", 
-                "Lieu 3 "
+                "Place 1 ", 
+                "Place 3 "
             ));
         }
     }

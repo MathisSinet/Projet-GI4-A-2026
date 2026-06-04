@@ -27,7 +27,7 @@ public class FlowlyApp extends Application {
         // 3. Switch to the map screen once the countdown is finished (POUR LE TEST)
         pause.setOnFinished(event -> {
             try {
-                FXMLLoader mapLoader = new FXMLLoader(FlowlyApp.class.getResource("map_city.fxml"));
+                FXMLLoader mapLoader = new FXMLLoader(FlowlyApp.class.getResource("explore.fxml"));
                 Parent mapRoot = mapLoader.load();
                 
                 scene.setRoot(mapRoot);

@@ -5,7 +5,8 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?> <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.image.ImageView?> 
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
@@ -25,34 +26,34 @@
 
         <top>
             <VBox alignment="CENTER" style="-fx-padding: 0 0 20 0;">
-                <Label text="MODIFIER MON LIEU" styleClass="filter-heading"/>
+                <Label text="EDIT MY LOCATION" styleClass="filter-heading"/>
             </VBox>
         </top>
 
         <center>
             <VBox spacing="25.0" alignment="TOP_LEFT">
                 
-                <Label text="DENSITÉ DE LA FOULE" styleClass="filter-section-title"/>
+                <Label text="CROWD DENSITY" styleClass="filter-section-title"/>
                 <HBox spacing="10.0" alignment="CENTER">
-                    <Button text="CALME" styleClass="btn-calme" prefWidth="110" prefHeight="45"/>
+                    <Button text="CALM" styleClass="btn-calme" prefWidth="110" prefHeight="45"/>
                     <Button text="NORMAL" styleClass="btn-normal" prefWidth="110" prefHeight="45"/>
-                    <Button text="BONDÉ" styleClass="btn-bonde" prefWidth="110" prefHeight="45"/>
+                    <Button text="CROWDED" styleClass="btn-bonde" prefWidth="110" prefHeight="45"/>
                 </HBox>
 
-                <Label text="CONSULTATION DES UTILISATEURS" styleClass="filter-section-title"/>
+                <Label text="USER VISITS" styleClass="filter-section-title"/>
                 <HBox alignment="CENTER_LEFT">
                     <Button text="10 000" styleClass="btn-consultation" prefWidth="110" prefHeight="45"/>
                 </HBox>
 
-                <Label text="HORAIRE" styleClass="filter-section-title"/>
+                <Label text="HOURS" styleClass="filter-section-title"/>
                 <HBox spacing="15.0" alignment="CENTER_LEFT">
-                    <Button text="9H00 - 20H00" styleClass="btn-horaire-val" prefWidth="180" prefHeight="50"/>
-                    <Button text="MODIFIER" styleClass="btn-modifier-gray" prefWidth="120" prefHeight="50"/>
+                    <Button text="9:00 AM - 8:00 PM" styleClass="btn-horaire-val" prefWidth="180" prefHeight="50"/>
+                    <Button text="EDIT" styleClass="btn-modifier-gray" prefWidth="120" prefHeight="50"/>
                 </HBox>
 
                 <Label text="DESCRIPTION" styleClass="filter-section-title"/>
                 <VBox alignment="CENTER_LEFT">
-                    <Button text="MODIFIER" styleClass="action-button" prefWidth="350" prefHeight="50"/>
+                    <Button text="EDIT" styleClass="action-button" prefWidth="350" prefHeight="50"/>
                 </VBox>
 
             </VBox>
@@ -62,7 +63,7 @@
         <VBox alignment="CENTER" style="-fx-padding: 10 0 0 0;">
                 <HBox spacing="25.0" styleClass="nav-bar">
                     <Button contentDisplay="TOP" text="Home" styleClass="nav-button"/>
-                    <Button contentDisplay="TOP" text="Modifier" styleClass="nav-button, nav-active"/>
+                    <Button contentDisplay="TOP" text="Edit" styleClass="nav-button, nav-active"/>
                     <Button contentDisplay="TOP" text="Profile" styleClass="nav-button"/>
                 </HBox>
             </VBox>

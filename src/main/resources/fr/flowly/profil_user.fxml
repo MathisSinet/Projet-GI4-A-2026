@@ -28,7 +28,7 @@
         <top>
             <HBox spacing="15.0" alignment="CENTER_LEFT" style="-fx-padding: 0 0 30 0;">
                 <Label text=" " style="-fx-font-size: 45px; -fx-text-fill: #8e8e93; -fx-background-color: rgba(255,255,255,0.05); -fx-padding: 10; -fx-background-radius: 50;"/>
-                <TextField promptText="PseudoMagnifique" styleClass="user-input-main" HBox.hgrow="ALWAYS" prefHeight="55.0"/>
+                <TextField promptText="MagnificentUsername" styleClass="user-input-main" HBox.hgrow="ALWAYS" prefHeight="55.0"/>
             </HBox>
         </top>
 
@@ -36,17 +36,17 @@
             <VBox spacing="25.0" alignment="TOP_CENTER">
                 
                 <VBox spacing="5.0" alignment="TOP_LEFT">
-                    <Label text="Historique" style="-fx-text-fill: #8e8e93; -fx-font-family: 'Poppins'; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 0 0 0 5;"/>
-					<ComboBox fx:id="historiqueCombo" promptText="Sélectionner un lieu visité..." styleClass="profile-combobox" prefWidth="350.0" prefHeight="45.0"/>                
+                    <Label text="History" style="-fx-text-fill: #8e8e93; -fx-font-family: 'Poppins'; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 0 0 0 5;"/>
+                    <ComboBox fx:id="historiqueCombo" promptText="Select a visited place..." styleClass="profile-combobox" prefWidth="350.0" prefHeight="45.0"/>                
 				</VBox>
 
                 <VBox spacing="5.0" alignment="TOP_LEFT">
-                    <Label text="Favoris" style="-fx-text-fill: #8e8e93; -fx-font-family: 'Poppins'; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 0 0 0 5;"/>
-					<ComboBox fx:id="favorisCombo" promptText="Sélectionner un favori..." styleClass="profile-combobox" prefWidth="350.0" prefHeight="45.0"/>                
+                    <Label text="Favorites" style="-fx-text-fill: #8e8e93; -fx-font-family: 'Poppins'; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 0 0 0 5;"/>
+                    <ComboBox fx:id="favorisCombo" promptText="Select a favorite..." styleClass="profile-combobox" prefWidth="350.0" prefHeight="45.0"/>                
 				</VBox>
 
                 <VBox alignment="CENTER" style="-fx-padding: 60 0 0 0;" VBox.vgrow="ALWAYS">
-                    <Label text="PROFIL" styleClass="user-footer-title"/>
+                    <Label text="PROFILE" styleClass="user-footer-title"/>
                 </VBox>
             </VBox>
         </center>
@@ -55,8 +55,8 @@
             <VBox alignment="CENTER" style="-fx-padding: 10 0 0 0;">
                 <HBox spacing="25.0" styleClass="nav-bar">
                     <Button contentDisplay="TOP" text="Home" styleClass="nav-button"/>
-                    <Button contentDisplay="TOP" text="Explorer" styleClass="nav-button"/>
-                    <Button contentDisplay="TOP" text="Profil" styleClass="nav-button, nav-active"/>
+                    <Button contentDisplay="TOP" text="Explore" styleClass="nav-button"/>
+                    <Button contentDisplay="TOP" text="Profile" styleClass="nav-button, nav-active"/>
                 </HBox>
             </VBox>
         </bottom>

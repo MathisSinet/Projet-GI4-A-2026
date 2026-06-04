@@ -15,7 +15,6 @@
 <?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.control.ToggleButton?>
 
-
 <StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml/1" 
            fx:controller="fr.flowly.MainController">
     
@@ -31,8 +30,8 @@
 
         <top>
             <VBox spacing="25.0" alignment="CENTER">
-                <TextField promptText="EXPLORER....." styleClass="login-input"/>
-                <Label text="FILTREZ VOS ENVIES" styleClass="filter-heading"/>
+                <TextField promptText="EXPLORE....." styleClass="login-input"/>
+                <Label text="FILTER YOUR PREFERENCES" styleClass="filter-heading"/>
             </VBox>
         </top>
 
@@ -42,33 +41,33 @@
 		            <Insets top="20.0"/>
 		        </padding>
 		
-		        <Label text="DENSITÉ DE LA FOULE" styleClass="filter-section-title"/>
+		        <Label text="CROWD DENSITY" styleClass="filter-section-title"/>
 		        <HBox spacing="10.0" alignment="CENTER">
 		            <fx:define>
 		                <ToggleGroup fx:id="fouleGroup"/>
 		            </fx:define>
-		            <ToggleButton text="CALME" toggleGroup="$fouleGroup" styleClass="btn-calme" prefWidth="110" prefHeight="45"/>
+		            <ToggleButton text="CALM" toggleGroup="$fouleGroup" styleClass="btn-calme" prefWidth="110" prefHeight="45"/>
 		            <ToggleButton text="NORMAL" toggleGroup="$fouleGroup" styleClass="btn-normal" prefWidth="110" prefHeight="45"/>
-		            <ToggleButton text="BONDÉ" toggleGroup="$fouleGroup" styleClass="btn-bonde" prefWidth="110" prefHeight="45"/>
+		            <ToggleButton text="CROWDED" toggleGroup="$fouleGroup" styleClass="btn-bonde" prefWidth="110" prefHeight="45"/>
 		        </HBox>
 		
-		        <Label text="CENTRE D’INTÉRÊT" styleClass="filter-section-title"/>
+		        <Label text="CENTER OF INTEREST" styleClass="filter-section-title"/>
 		        <HBox spacing="10.0" alignment="CENTER">
 		            <fx:define>
 		                <ToggleGroup fx:id="interetGroup"/>
 		            </fx:define>
-		            <ToggleButton text="ARTISAN LOCAL" toggleGroup="$interetGroup" styleClass="btn-artisan" prefWidth="110" prefHeight="45"/>
-		            <ToggleButton text="PLAGE" toggleGroup="$interetGroup" styleClass="btn-plage" prefWidth="110" prefHeight="45"/>
+		            <ToggleButton text="LOCAL CRAFTS" toggleGroup="$interetGroup" styleClass="btn-artisan" prefWidth="110" prefHeight="45"/>
+		            <ToggleButton text="MUSEUM" toggleGroup="$interetGroup" styleClass="btn-plage" prefWidth="110" prefHeight="45"/>
 		            <ToggleButton text="MONUMENT" toggleGroup="$interetGroup" styleClass="btn-monument" prefWidth="110" prefHeight="45"/>
 		        </HBox>
 		
-		        <Label text="PRIX" styleClass="filter-section-title"/>
+		        <Label text="PRICE" styleClass="filter-section-title"/>
 		        <HBox spacing="0.0" alignment="CENTER">
 		            <fx:define>
 		                <ToggleGroup fx:id="prixGroup"/>
 		            </fx:define>
-		            <ToggleButton text="PAYANT" toggleGroup="$prixGroup" styleClass="btn-payant" prefWidth="160" prefHeight="45"/>
-		            <ToggleButton text="GRATUIT" toggleGroup="$prixGroup" styleClass="btn-gratuit" prefWidth="160" prefHeight="45" selected="true"/>
+		            <ToggleButton text="PAID" toggleGroup="$prixGroup" styleClass="btn-payant" prefWidth="160" prefHeight="45"/>
+		            <ToggleButton text="FREE" toggleGroup="$prixGroup" styleClass="btn-gratuit" prefWidth="160" prefHeight="45" selected="true"/>
 		        </HBox>
 		
 		        <Label text="DISTANCE" styleClass="filter-section-title"/>
@@ -85,13 +84,13 @@
 
         <bottom>
             <VBox alignment="CENTER">
-                <Button text="CHOISISSEZ VOTRE CHEMIN" onAction="#onViewButtonClick" styleClass="action-button"/>
+                <Button text="CHOOSE YOUR PATH" onAction="#onViewButtonClick" styleClass="action-button"/>
             </VBox>
             <VBox alignment="CENTER" style="-fx-padding: 10 0 0 0;">
                 <HBox spacing="25.0" styleClass="nav-bar">
                     <Button contentDisplay="TOP" text="Home" styleClass="nav-button"/>
-                    <Button contentDisplay="TOP" text="Explorer" styleClass="nav-button, nav-active"/>
-                    <Button contentDisplay="TOP" text="Profil" styleClass="nav-button"/>
+                    <Button contentDisplay="TOP" text="Explore" styleClass="nav-button, nav-active"/>
+                    <Button contentDisplay="TOP" text="Profile" styleClass="nav-button"/>
                 </HBox>
             </VBox>
             
