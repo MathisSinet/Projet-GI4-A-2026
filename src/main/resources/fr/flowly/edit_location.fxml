@@ -15,7 +15,7 @@
     
     <stylesheets>
 		<URL value="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" />
-        <URL value="@css/modify.css" />
+        <URL value="@css/edit_location.css" />
     </stylesheets>
 
     <BorderPane style="-fx-background-color: #121212;">

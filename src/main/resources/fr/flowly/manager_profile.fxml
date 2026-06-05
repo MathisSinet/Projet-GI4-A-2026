@@ -16,7 +16,7 @@
     
     <stylesheets>
         <URL value="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" />
-        <URL value="@css/profil1.css" />
+        <URL value="@css/manager_profile.css" />
     </stylesheets>
 
     <BorderPane style="-fx-background-color: #121212;">
