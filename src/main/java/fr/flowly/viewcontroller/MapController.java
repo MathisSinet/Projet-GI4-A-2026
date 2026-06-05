@@ -27,9 +27,10 @@ public class MapController extends BaseController {
         BubbleLayer bubbleLayer = new BubbleLayer();
 
         // 3. coordinate
+        // TODO this is temporary
         bubbleLayer.addPoint(new MapPoint(35.6586, 139.7454)); 
         bubbleLayer.addPoint(new MapPoint(35.6895, 139.6917)); 
-        bubbleLayer.addPoint(new MapPoint(35.6620, 139.7038)); 
+        bubbleLayer.addPoint(new MapPoint(35.6620, 139.7038));
 
         // 4. Add bubble
         mapView.addLayer(bubbleLayer);

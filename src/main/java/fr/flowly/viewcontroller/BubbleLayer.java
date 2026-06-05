@@ -38,6 +38,12 @@ public class BubbleLayer extends MapLayer {
         this.getChildren().add(circle);
     }
 
+    public void clear() {
+        this.getChildren().clear();
+        points.clear();
+        circles.clear();
+    }
+
     // Replace bubble when the map move
     @Override
     protected void layoutLayer() {
