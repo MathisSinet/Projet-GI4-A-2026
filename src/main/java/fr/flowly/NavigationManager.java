@@ -8,7 +8,9 @@ import javafx.stage.Stage;
  * Class that manages navigation between the different views of the app
  */
 public class NavigationManager {
+    /** Stage of the app */
     private final Stage stage;
+    /** Context of the app that should be exposed to controllers */
     private final AppContext app;
 
     /**

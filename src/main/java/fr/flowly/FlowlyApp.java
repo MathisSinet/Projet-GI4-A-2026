@@ -9,6 +9,9 @@ import javafx.util.Duration;
 
 import java.io.IOException;
 
+/**
+ * Main class of the {@link Application}
+ */
 public class FlowlyApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {

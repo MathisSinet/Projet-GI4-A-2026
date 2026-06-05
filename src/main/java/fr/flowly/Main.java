@@ -1,3 +1,9 @@
+/**
+ * This file is a test for database functions
+ * It should be removed before the end of the project
+ */
+
+
 package fr.flowly;
 
 import fr.flowly.user.Account;
