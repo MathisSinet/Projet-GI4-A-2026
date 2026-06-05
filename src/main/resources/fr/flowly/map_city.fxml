@@ -12,7 +12,7 @@
 <StackPane prefHeight="874.0" 
            prefWidth="400.0" 
            xmlns:fx="http://javafx.com/fxml"
-           fx:controller="fr.flowly.MainController">
+           fx:controller="fr.flowly.viewcontroller.MapController">
     
     <stylesheets>
         <URL value="@css/global.css" />

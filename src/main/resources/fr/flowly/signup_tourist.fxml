@@ -4,15 +4,15 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml"
-           fx:controller="fr.flowly.MainController">
+<StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml">
     
     <stylesheets>
         <URL value="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" />
@@ -22,7 +22,7 @@
 
     <ImageView fitHeight="874.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="false">
         <image>
-            <Image url="@login.png" />
+            <Image url="@signup.png" />
         </image>
     </ImageView>
 
@@ -31,20 +31,20 @@
             <Insets bottom="60.0" left="25.0" right="25.0" top="60.0"/>
         </padding>
 
-        <center>
-        </center>
-
         <bottom>
-            <VBox alignment="CENTER" spacing="20.0">
+            <VBox alignment="CENTER" spacing="15.0">
                 
-                <Label text="Join Flowly as..." styleClass="form-heading"/>
+                <Label text="Create Tourist Account" styleClass="form-heading"/>
                 
-                <HBox styleClass="segmented-bar" alignment="CENTER">
-                    <Button text="Tourist" fx:id="touristButton" styleClass="segmented-button, left-button"/>
-                    <Button text="Manager" fx:id="managerButton" styleClass="segmented-button, right-button"/>
-                </HBox>
+                <TextField promptText="Pseudo" styleClass="login-input"/>
                 
-                <Button text="Back to Log In" styleClass="link-button"/>
+                <TextField promptText="Email" styleClass="login-input"/>
+                
+                <PasswordField promptText="Password" styleClass="login-input"/>
+                
+                <Button text="Sign Up" fx:id="signUpTouristButton" styleClass="primary-button"/>
+                
+                <Button text="Back" styleClass="link-button"/>
                 
             </VBox>
         </bottom>

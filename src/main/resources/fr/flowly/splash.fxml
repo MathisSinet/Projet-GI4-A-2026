@@ -6,8 +6,9 @@
 <?import javafx.scene.layout.StackPane?>
 
 <StackPane prefHeight="874.0" prefWidth="400.0" styleClass="splash-root" 
-           xmlns:fx="http://javafx.com/fxml" 
-           fx:controller="fr.flowly.MainController"> <stylesheets> 
+           xmlns:fx="http://javafx.com/fxml"> 
+
+    <stylesheets> 
         <URL value="@css/global.css" />
         <URL value="@css/splash.css" />
     </stylesheets> 

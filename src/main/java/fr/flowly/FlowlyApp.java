@@ -3,7 +3,6 @@ package fr.flowly;
 import javafx.animation.PauseTransition;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -13,8 +12,11 @@ import java.io.IOException;
 public class FlowlyApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
+        final AppContext app = new AppContext();
+        final NavigationManager navigationManager = new NavigationManager(stage, app);
+
         // 1. Load the splash screen at startup
-        FXMLLoader splashLoader = new FXMLLoader(FlowlyApp.class.getResource("splash.fxml"));
+        final FXMLLoader splashLoader = new FXMLLoader(FlowlyApp.class.getResource("splash.fxml"));
         Scene scene = new Scene(splashLoader.load(), 400, 874);
         
         stage.setTitle("Flowly");
@@ -24,19 +26,8 @@ public class FlowlyApp extends Application {
         // 2. Create a 1-second pause transition
         PauseTransition pause = new PauseTransition(Duration.seconds(1));
         
-        // 3. Switch to the map screen once the countdown is finished (POUR LE TEST)
-        pause.setOnFinished(event -> {
-            try {
-                FXMLLoader mapLoader = new FXMLLoader(FlowlyApp.class.getResource("explore.fxml"));
-                Parent mapRoot = mapLoader.load();
-                
-                scene.setRoot(mapRoot);
-                
-            } catch (IOException e) {
-                System.err.println("Error while loading the map_city screen!");
-                e.printStackTrace();
-            }
-        });
+        // 3. Switch to another screen once the countdown is finished
+        pause.setOnFinished(event -> navigationManager.switchTo("user_profile.fxml"));
 
         // 4. Start the countdown
         pause.play();

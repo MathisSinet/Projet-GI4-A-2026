@@ -1,4 +1,4 @@
-package fr.flowly;
+package fr.flowly.viewcontroller;
 
 import com.gluonhq.maps.MapLayer;
 import com.gluonhq.maps.MapPoint;
