@@ -1,0 +1,74 @@
+
+.debug-heading {
+    -fx-font-family: 'Poppins', sans-serif;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ff453a; 
+    -fx-letter-spacing: 1px;
+}
+
+
+.debug-section-title {
+    -fx-font-family: 'Poppins', sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8e8e93;
+}
+
+
+.debug-card {
+    -fx-background-color: rgba(255, 255, 255, 0.03);
+    -fx-padding: 15;
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(255, 255, 255, 0.05);
+    -fx-border-radius: 12;
+}
+
+
+.debug-input {
+    -fx-background-color: #2c2c2c;
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #6e6e73;
+    -fx-border-color: transparent;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-family: 'Poppins', sans-serif;
+    -fx-font-size: 13px;
+    -fx-padding: 0 12 0 12;
+}
+.debug-input:focused {
+    -fx-border-color: #ff453a; 
+}
+
+
+.btn-debug-action {
+    -fx-background-color: #3a3a3c;
+    -fx-text-fill: #ffffff;
+    -fx-font-family: 'Poppins', sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.btn-debug-action:hover {
+    -fx-background-color: #48484a;
+}
+
+
+.btn-back-map {
+    -fx-background-color: #2c2c2c;
+    -fx-border-color: rgba(255, 255, 255, 0.15);
+    -fx-border-radius: 25;
+    -fx-background-radius: 25;
+    -fx-text-fill: #ffffff;
+    -fx-font-family: 'Poppins', sans-serif;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.btn-back-map:hover {
+    -fx-background-color: #3a3a3c;
+    -fx-border-color: #ffffff;
+}
+
+
