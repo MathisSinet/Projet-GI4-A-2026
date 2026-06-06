@@ -203,4 +203,36 @@ public class MapManager {
     public List<DelaunayTriangle> getTriangles() { 
     	return triangles; 
     }
+
+    /**
+     * Minimum x coordinate of the map
+     * @return the minimum x coordinate of the map
+     */
+    public double getMinX() {
+        return corner.getX();
+    }
+
+    /**
+     * Maximum x coordinate of the map
+     * @return the maximum x coordinate of the map
+     */
+    public double getMaxX() {
+        return getMinX() + size.getX();
+    }
+
+    /**
+     * Minimum y coordinate of the map
+     * @return the minimum y coordinate of the map
+     */
+    public double getMinY() {
+        return corner.getY();
+    }
+
+    /**
+     * Maximum y coordinate of the map
+     * @return the maximum y coordinate of the map
+     */
+    public double getMaxY() {
+        return getMinY() + size.getY();
+    }
 }

@@ -42,6 +42,7 @@ public class BubbleLayer extends MapLayer {
         this.getChildren().clear();
         points.clear();
         circles.clear();
+        markDirty();
     }
 
     // Replace bubble when the map move

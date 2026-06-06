@@ -26,8 +26,7 @@ public class AppContext {
      */
     public AppContext() {
         this.db = new UserDatabase();
-        // TODO define correct values based on Tokyo
-        this.mapManager = new MapManager(new Point(0, 0), new Point(0, 0));
+        this.mapManager = new MapManager(new Point(139.69, 35.57), new Point(139.95 - 139.69, 35.77 - 35.57));
     }
 
     /**

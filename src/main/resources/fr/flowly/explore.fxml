@@ -83,7 +83,7 @@
 
         <bottom>
             <VBox alignment="CENTER">
-                <Button text="CHOOSE YOUR PATH" onAction="#onViewButtonClick" styleClass="action-button"/>
+                <Button text="CHOOSE YOUR PATH" styleClass="action-button"/>
             </VBox>
             <VBox alignment="CENTER" style="-fx-padding: 10 0 0 0;">
                 <HBox spacing="25.0" styleClass="nav-bar">
