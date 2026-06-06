@@ -8,6 +8,8 @@ import fr.flowly.core.MapManager;
  * Class representing the current context of the app, exposed to controllers
  */
 public class AppContext {
+    private final static String DEFAULT_SITES = "data/defaultsites.csv";
+
     /**
      * Instance of the user database connection
      */
@@ -27,6 +29,13 @@ public class AppContext {
     public AppContext() {
         this.db = new UserDatabase();
         this.mapManager = new MapManager(new Point(139.69, 35.57), new Point(139.95 - 139.69, 35.77 - 35.57));
+        try { 
+            mapManager.bulkImportSites(DEFAULT_SITES); 
+        }
+        catch (java.io.IOException e) { 
+            System.err.println("Could not import default sites:");
+            e.printStackTrace();
+        }
     }
 
     /**

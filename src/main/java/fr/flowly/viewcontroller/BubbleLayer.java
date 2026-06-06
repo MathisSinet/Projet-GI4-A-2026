@@ -2,6 +2,9 @@ package fr.flowly.viewcontroller;
 
 import com.gluonhq.maps.MapLayer;
 import com.gluonhq.maps.MapPoint;
+
+import fr.flowly.core.MapManager;
+import fr.flowly.geometry.VoronoiSite;
 import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -18,6 +21,21 @@ public class BubbleLayer extends MapLayer {
         // Manage the map
     }
 
+    /**
+     * Loads points from a MapManager
+     * @param mapManager map manager
+     */
+    public void loadItems(MapManager mapManager) {
+        clear();
+        for (VoronoiSite site: mapManager.getSites().values()) {
+            addPoint(new MapPoint(site.getY(), site.getX()));
+        }
+    }
+
+    /**
+     * Adds a point to the bubble layer
+     * @param point point to add
+     */
     public void addPoint(MapPoint point) {
         points.add(point);
         
@@ -36,8 +54,12 @@ public class BubbleLayer extends MapLayer {
 
         circles.add(circle);
         this.getChildren().add(circle);
+        markDirty();
     }
 
+    /**
+     * Clears the layer
+     */
     public void clear() {
         this.getChildren().clear();
         points.clear();
@@ -45,7 +67,6 @@ public class BubbleLayer extends MapLayer {
         markDirty();
     }
 
-    // Replace bubble when the map move
     @Override
     protected void layoutLayer() {
         for (int i = 0; i < points.size(); i++) {
