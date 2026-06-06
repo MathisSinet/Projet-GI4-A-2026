@@ -1,6 +1,7 @@
 package fr.flowly.geometry;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 
@@ -8,7 +9,6 @@ import java.util.List;
  * Technical class to generate a Delaunay triangulation
  */
 public class DelaunayBWGen {
-    private List<VoronoiSite> visited;
     private List<DelaunayTriangle> triangles;
     private DelaunayTriangle supertriangle;
 
@@ -24,15 +24,12 @@ public class DelaunayBWGen {
      * Generates a Delaunay triangulation using the Bowyer-Watson algorithm
      * @param points sites to triangulate
      */
-    public DelaunayBWGen(List<VoronoiSite> points) {
-        visited = new ArrayList<>();
+    public DelaunayBWGen(Collection<VoronoiSite> points) {
         triangles = new ArrayList<>();
         supertriangle = DelaunayTriangle.supertriangle(points);
         triangles.add(supertriangle);
 
         for (VoronoiSite point: points) {
-            visited.add(point);
-
             // STEP 1: Gather which triangles are to be deleted
             List<DelaunayTriangle> badTriangles = new ArrayList<>();
             for (DelaunayTriangle triangle: triangles) {

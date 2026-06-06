@@ -4,6 +4,9 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
+
 import fr.flowly.geometry.*;
 
 /**
@@ -13,7 +16,7 @@ public class MapManager {
     /**
      * Voronoi (tourist) sites of the map
      */
-    private List<VoronoiSite> sites;
+    private final Map<Integer, VoronoiSite> sites;
     /**
      * Tourists (user points) in the map
      */
@@ -54,7 +57,7 @@ public class MapManager {
      * @param size size of the map
      */
     public MapManager(Point corner, Point size) {
-        this.sites = new ArrayList<>();
+        this.sites = new HashMap<>();
         this.tourists = new ArrayList<>();
         this.triangles = new ArrayList<>();
         this.corner = corner;
@@ -65,10 +68,10 @@ public class MapManager {
      * Recomputes the Delaunay-Voronoi diagrams
      */
     public void calculateDelaunayAndVoronoi() {
-        DelaunayBWGen delaunayGenerator = new DelaunayBWGen(sites);
+        DelaunayBWGen delaunayGenerator = new DelaunayBWGen(sites.values());
         triangles = delaunayGenerator.getTriangles();
-        VoronoiGenerator voronoiGenerator = new VoronoiGenerator(sites, triangles, corner, size);
-        for (VoronoiSite site: sites) {
+        VoronoiGenerator voronoiGenerator = new VoronoiGenerator(sites.values(), triangles, corner, size);
+        for (VoronoiSite site: sites.values()) {
             site.setCell(new VoronoiCell(site, voronoiGenerator.getPolygons().get(site)));
         }
         associateTouristsToSites();
@@ -82,7 +85,7 @@ public class MapManager {
             VoronoiSite closest = null;
             double minDistance = Double.MAX_VALUE;
             
-            for (VoronoiSite s : sites) {
+            for (VoronoiSite s : sites.values()) {
 
                 double dist = t.distance(s);
                 if (dist < minDistance) {
@@ -95,14 +98,36 @@ public class MapManager {
     }
 
     /**
-     * Imports tourists in bulk
-     * @param path Chemin du fichier
+     * Imports tourists in bulk from a CSV file
+     * CSV file format should be:
+     * <p>id,x,y,name,maxCapacity,managerId</p>
+     * @param path File path
      */
     public void bulkImportSites(String path) throws java.io.IOException {
         List<String> lines = Files.readAllLines(Paths.get(path));
 
-        // TODO
-        // À définir selon comment on définit les managers et le format du CSV
+        for (String line: lines.subList(1, lines.size())) {
+            String[] splits = line.split(",");
+            try {
+                int id = Integer.parseInt(splits[0]);
+                getSites().put(id, new VoronoiSite(
+                    id, 
+                    splits[3], 
+                    Double.parseDouble(splits[1]), 
+                    Double.parseDouble(splits[2]), 
+                    Integer.parseInt(splits[4]), 
+                    Integer.parseInt(splits[5])
+                ));
+            }
+            catch (ArrayIndexOutOfBoundsException e) {
+                System.err.println("Could not parse line: " + line);
+                continue;
+            }
+            catch (NumberFormatException e) {
+                System.err.println("Could not parse line: " + line);
+                continue;
+            }
+        }
 
         calculateDelaunayAndVoronoi();
     }
@@ -126,7 +151,7 @@ public class MapManager {
      * @param site site to add
      */
     public void addSite(VoronoiSite site) {
-        this.sites.add(site);
+        this.sites.put(site.getId(), site);
         calculateDelaunayAndVoronoi();
     }
 
@@ -135,7 +160,7 @@ public class MapManager {
      * @param siteId id of the site to remove
      */
     public void removeSite(int siteId) {
-        this.sites.removeIf(s -> s.getId() == siteId);
+        getSites().remove(siteId);
         calculateDelaunayAndVoronoi();
     }
 
@@ -146,22 +171,20 @@ public class MapManager {
      * @param newY new y coordinate of the site
      */
     public void moveSite(int siteId, double newX, double newY) {
-        for (VoronoiSite s : sites) {
-            if (s.getId() == siteId) {
-                s.setX(newX);
-                s.setY(newY);
-                break;
-            }
+        if (getSites().containsKey(siteId)) {
+            VoronoiSite s = getSites().get(siteId);
+            s.setX(newX);
+            s.setY(newY);
+            calculateDelaunayAndVoronoi();
         }
-        calculateDelaunayAndVoronoi();
     }
 
 
     /**
-     * Returns the list of Voronoi sites of the map
-     * @return list of Voronoi sites of the map
+     * Returns the map of Voronoi sites of the map, indexed by id
+     * @return map of Voronoi sites of the map
      */
-    public List<VoronoiSite> getSites() { 
+    public Map<Integer, VoronoiSite> getSites() { 
     	return sites; 
     }
     

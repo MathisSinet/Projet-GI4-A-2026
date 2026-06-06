@@ -2,6 +2,7 @@ package fr.flowly.geometry;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.HashMap;
 
@@ -211,7 +212,7 @@ public class VoronoiGenerator {
      * @param corner Bottom-left corner of the map
      * @param size Size of the map
      */
-    public VoronoiGenerator(List<VoronoiSite> sites, List<DelaunayTriangle> triangles, Point corner, Point size) {
+    public VoronoiGenerator(Collection<VoronoiSite> sites, Collection<DelaunayTriangle> triangles, Point corner, Point size) {
         this.mapCorner = corner;
         this.mapSize = size;
 

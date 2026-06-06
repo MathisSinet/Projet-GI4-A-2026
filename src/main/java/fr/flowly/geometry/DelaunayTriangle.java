@@ -2,6 +2,7 @@ package fr.flowly.geometry;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Collection;
 
 /**
  * Holds the representation of a Delaunay triangle
@@ -27,7 +28,7 @@ public class DelaunayTriangle {
      * @param points Points
      * @return a supertriangle containing all the points
      */
-    public static DelaunayTriangle supertriangle(List<? extends Point> points) {
+    public static DelaunayTriangle supertriangle(Collection<? extends Point> points) {
         final double EPSILON = 100;
         double xmin = Double.POSITIVE_INFINITY;
         double xmax = Double.NEGATIVE_INFINITY;

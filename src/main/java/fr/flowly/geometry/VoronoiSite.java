@@ -20,6 +20,10 @@ public class VoronoiSite extends Point {
      * Voronoi Cell corresponding to the site
      */
     private VoronoiCell cell;
+    /**
+     * Id of the site's manager
+     */
+    private int managerId;
 
     /**
      * Creates a new Voronoi Site with only (x,y) coordinates
@@ -37,14 +41,14 @@ public class VoronoiSite extends Point {
      * @param x x coordinate of the site
      * @param y y coordinate of the site
      * @param maxCapacity maximum capacity of the site
-     * @param cell Voronoi cell of the site
+     * @param managerId id of the cell's manager
      */
-    public VoronoiSite(int id, String name, double x, double y, int maxCapacity, VoronoiCell cell) {
+    public VoronoiSite(int id, String name, double x, double y, int maxCapacity, int managerId) {
         super(x, y);
         this.id = id;
         this.name = name;
         this.maxCapacity = maxCapacity;
-        this.cell = cell;
+        this.managerId = managerId;
     }
 
     /**
@@ -93,5 +97,13 @@ public class VoronoiSite extends Point {
      */
     public void setMaxCapacity(int maxCapacity) {
         this.maxCapacity = maxCapacity;
+    }
+
+    /**
+     * Returns the id of the site's manager
+     * @return id of the site's manager
+     */
+    public int getManagerId() {
+        return managerId;
     }
 }
