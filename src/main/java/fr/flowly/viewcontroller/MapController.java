@@ -2,8 +2,6 @@ package fr.flowly.viewcontroller;
 
 import fr.flowly.AppContext;
 import javafx.fxml.FXML;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.StackPane;
 
 import com.gluonhq.maps.MapView;
