@@ -28,9 +28,10 @@ public class AppContext {
      */
     public AppContext() {
         this.db = new UserDatabase();
-        this.mapManager = new MapManager(new Point(139.69, 35.57), new Point(139.95 - 139.69, 35.77 - 35.57));
+        this.mapManager = new MapManager(new Point(139.6, 35.5), new Point(140 - 139.6, 35.8 - 35.5));
         try { 
-            mapManager.bulkImportSites(DEFAULT_SITES); 
+            mapManager.bulkImportSites(DEFAULT_SITES);
+            mapManager.addRandomTourists(5);
         }
         catch (java.io.IOException e) { 
             System.err.println("Could not import default sites:");

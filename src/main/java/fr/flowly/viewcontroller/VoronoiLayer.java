@@ -1,7 +1,6 @@
 package fr.flowly.viewcontroller;
 
 import com.gluonhq.maps.MapLayer;
-import com.gluonhq.maps.MapPoint;
 
 import fr.flowly.core.MapManager;
 import fr.flowly.geometry.Point;
@@ -19,9 +18,7 @@ public class VoronoiLayer extends MapLayer {
     private final List<VoronoiSite> sites = new ArrayList<>();
     private final List<Polygon> polygons = new ArrayList<>();
 
-    public VoronoiLayer() {
-        // Manage the map
-    }
+    public VoronoiLayer() { }
 
     /**
      * Loads Voronoi cells from a MapManager
@@ -41,9 +38,8 @@ public class VoronoiLayer extends MapLayer {
      * @param site site owning the cell
      */
     public void addCell(VoronoiSite site) {
-        VoronoiCell cell = site.getCell();
         Polygon polygon = new Polygon();
-        polygon.setFill(Color.web("#7cd399", 0.18));
+        polygon.setFill(Color.web("#7cd399", 0.08));
         polygon.setStroke(Color.web("#1e3d2f"));
         polygon.setStrokeWidth(1.5);
         polygon.setMouseTransparent(true);

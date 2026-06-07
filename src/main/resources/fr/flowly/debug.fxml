@@ -11,7 +11,8 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml/1">
+<StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="fr.flowly.viewcontroller.DebugController">
     
     <stylesheets>
         <URL value="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" />
@@ -35,16 +36,16 @@
                 <VBox spacing="10.0" styleClass="debug-card">
                     <Label text="TOURIST SIMULATION" styleClass="debug-section-title"/>
                     <HBox spacing="10.0" alignment="CENTER_LEFT">
-                        <TextField promptText="Enter quantity" styleClass="debug-input" HBox.hgrow="ALWAYS" prefHeight="48.0"/>
-                        <Button text="ADD" styleClass="btn-debug-action" prefWidth="90.0" prefHeight="48.0"/>
+                        <TextField fx:id="touristQuantityField" promptText="Enter quantity" styleClass="debug-input" HBox.hgrow="ALWAYS" prefHeight="48.0"/>
+                        <Button onAction="#onAddTourists" text="ADD" styleClass="btn-debug-action" prefWidth="90.0" prefHeight="48.0"/>
                     </HBox>
                 </VBox>
 
                 <VBox spacing="10.0" styleClass="debug-card">
                     <Label text="CSV DATA IMPORT" styleClass="debug-section-title"/>
                     <HBox spacing="10.0" alignment="CENTER_LEFT">
-                        <TextField promptText="Filename" styleClass="debug-input" HBox.hgrow="ALWAYS" prefHeight="48.0"/>
-                        <Button text="IMPORT" styleClass="btn-debug-action" prefWidth="90.0" prefHeight="48.0"/>
+                        <TextField fx:id="sitesFilenameField" promptText="Filename" styleClass="debug-input" HBox.hgrow="ALWAYS" prefHeight="48.0"/>
+                        <Button onAction="#onImportSites" text="IMPORT" styleClass="btn-debug-action" prefWidth="90.0" prefHeight="48.0"/>
                     </HBox>
                 </VBox>
 
@@ -53,7 +54,8 @@
 
         <bottom>
             <VBox alignment="CENTER">
-                <Button text="BACK TO MAP" styleClass="btn-back-map" prefWidth="350.0" prefHeight="52.0"/>
+                <Button text="BACK TO MAP" styleClass="btn-back-map" prefWidth="350.0" prefHeight="52.0"
+                onAction="#onReturnToMapClick"/>
             </VBox>
         </bottom>
     </BorderPane>
