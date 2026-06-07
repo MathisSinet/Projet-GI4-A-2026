@@ -25,12 +25,15 @@ public class MapController extends BaseController {
 
         // 2. Create bubble
         BubbleLayer bubbleLayer = new BubbleLayer();
+        VoronoiLayer voronoiLayer = new VoronoiLayer();
 
         // 3. coordinate
         bubbleLayer.loadItems(getMapManager());
+        voronoiLayer.loadItems(getMapManager());
 
         // 4. Add bubble
         mapView.addLayer(bubbleLayer);
+        mapView.addLayer(voronoiLayer);
 
         // 5. Show map
         mapRootPane.getChildren().add(mapView);
