@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -15,6 +16,13 @@ import com.gluonhq.maps.MapPoint;
 
 public class MapController extends BaseController {
     @FXML private StackPane mapRootPane; 
+
+    // Éléments reliés au FXML pour l'affichage des stats
+    @FXML private StackPane hoverPopupOverlay;
+    @FXML private Label popupNameLabel;
+    @FXML private Label popupTypeLabel;
+    @FXML private Label popupCapacityLabel;
+    @FXML private Label popupTouristsLabel;
 
     public MapController(AppContext app) {
         super(app);
@@ -35,6 +43,9 @@ public class MapController extends BaseController {
         TouristLayer touristLayer = new TouristLayer();
         DelaunayLayer delaunayLayer = new DelaunayLayer();
         delaunayLayer.setVisible(false);
+
+        // LIAISON CAPITALE : On connecte le calque au contrôleur pour qu'ils s'entendent
+        bubbleLayer.setMainController(this);
 
         // 3. Load items
         bubbleLayer.loadItems(getMapManager());
@@ -101,5 +112,24 @@ public class MapController extends BaseController {
 
         // 6. Show map and controls
         mapRootPane.getChildren().addAll(mapView, togglePanel);
+    }
+
+    
+    public void updateAndShowPopup(String name, String type, String capacity, String tourists) {
+        if (popupNameLabel != null) popupNameLabel.setText(name);
+        if (popupTypeLabel != null) popupTypeLabel.setText(type);
+        if (popupCapacityLabel != null) popupCapacityLabel.setText(capacity);
+        if (popupTouristsLabel != null) popupTouristsLabel.setText(tourists);
+        
+        if (hoverPopupOverlay != null) {
+            hoverPopupOverlay.setVisible(true);
+        }
+    }
+
+    
+    public void hidePopup() {
+        if (hoverPopupOverlay != null) {
+            hoverPopupOverlay.setVisible(false);
+        }
     }
 }

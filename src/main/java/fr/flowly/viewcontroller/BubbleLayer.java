@@ -16,9 +16,20 @@ public class BubbleLayer extends MapLayer {
 
     private final List<MapPoint> points = new ArrayList<>();
     private final List<Circle> circles = new ArrayList<>();
+    
+    // Référence vers le contrôleur pour l'envoi des signaux de survol
+    private MapController mainController;
 
     public BubbleLayer() {
         // Manage the map
+    }
+
+    /**
+     * Permet au MapController de se lier au calque lors de son initialisation
+     * @param controller le contrôleur de la carte
+     */
+    public void setMainController(MapController controller) {
+        this.mainController = controller;
     }
 
     /**
@@ -51,6 +62,27 @@ public class BubbleLayer extends MapLayer {
         glow.setRadius(15);
         glow.setSpread(0.5);
         circle.setEffect(glow);
+
+
+
+        circle.setOnMouseEntered(event -> {
+            circle.setFill(Color.web("#5ce1e6")); 
+            if (mainController != null) {
+                mainController.updateAndShowPopup(
+                    "Exemple", 
+                    "Exemple", 
+                    "Lat: " + String.format("%.4f", point.getLatitude()), 
+                    "Lon: " + String.format("%.4f", point.getLongitude())
+                );
+            }
+        });
+
+        circle.setOnMouseExited(event -> {
+            circle.setFill(Color.web("#7cd399")); 
+            if (mainController != null) {
+                mainController.hidePopup(); 
+            }
+        });
 
         circles.add(circle);
         this.getChildren().add(circle);
