@@ -67,7 +67,9 @@ public class MapController extends BaseController {
         );
 
         Polygon triangleIcon = new Polygon(0, 14, 14, 14, 7, 4);
-        triangleIcon.setFill(Color.BLACK);
+        triangleIcon.setStroke(Color.BLACK);
+        triangleIcon.setFill(Color.TRANSPARENT);
+        triangleIcon.setStrokeWidth(1);
         triangleIcon.setScaleX(1.4);
         triangleIcon.setScaleY(1.4);
         delaunayToggle.setGraphic(triangleIcon);
@@ -82,7 +84,6 @@ public class MapController extends BaseController {
                         "-fx-border-radius: 10; " +
                         "-fx-cursor: hand;"
                 );
-                triangleIcon.setFill(Color.BLACK);
             } else {
                 delaunayToggle.setStyle(
                         "-fx-background-color: white; " +
@@ -91,7 +92,6 @@ public class MapController extends BaseController {
                         "-fx-border-radius: 10; " +
                         "-fx-cursor: hand;"
                 );
-                triangleIcon.setFill(Color.BLACK);
             }
         });
 

@@ -39,7 +39,7 @@ public class VoronoiLayer extends MapLayer {
      */
     public void addCell(VoronoiSite site) {
         Polygon polygon = new Polygon();
-        polygon.setFill(Color.web("#7cd399", 0.08));
+        polygon.setFill(Color.web("#7cd399", 0));
         polygon.setStroke(Color.web("#1e3d2f"));
         polygon.setStrokeWidth(1.5);
         polygon.setMouseTransparent(true);
