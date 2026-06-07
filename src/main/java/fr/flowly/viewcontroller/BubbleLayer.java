@@ -17,18 +17,10 @@ public class BubbleLayer extends MapLayer {
     private final List<MapPoint> points = new ArrayList<>();
     private final List<Circle> circles = new ArrayList<>();
     
-    // Référence vers le contrôleur pour l'envoi des signaux de survol
-    private MapController mainController;
+    // Reference to the controller
+    private final MapController mainController;
 
-    public BubbleLayer() {
-        // Manage the map
-    }
-
-    /**
-     * Permet au MapController de se lier au calque lors de son initialisation
-     * @param controller le contrôleur de la carte
-     */
-    public void setMainController(MapController controller) {
+    public BubbleLayer(MapController controller) {
         this.mainController = controller;
     }
 
@@ -39,7 +31,7 @@ public class BubbleLayer extends MapLayer {
     public void loadItems(MapManager mapManager) {
         clear();
         for (VoronoiSite site: mapManager.getSites().values()) {
-            addPoint(new MapPoint(site.getY(), site.getX()));
+            addSite(site);
         }
     }
 
@@ -47,7 +39,9 @@ public class BubbleLayer extends MapLayer {
      * Adds a point to the bubble layer
      * @param point point to add
      */
-    public void addPoint(MapPoint point) {
+    public void addSite(VoronoiSite site) {
+        MapPoint point = new MapPoint(site.getY(), site.getX());
+
         points.add(point);
         
         // Create bubble in pur JavaFX
@@ -63,14 +57,12 @@ public class BubbleLayer extends MapLayer {
         glow.setSpread(0.5);
         circle.setEffect(glow);
 
-
-
         circle.setOnMouseEntered(event -> {
             circle.setFill(Color.web("#5ce1e6")); 
             if (mainController != null) {
                 mainController.updateAndShowPopup(
-                    "Exemple", 
-                    "Exemple", 
+                    site.getName(), 
+                    "Exemple", // TODO change when accounts are finished
                     "Lat: " + String.format("%.4f", point.getLatitude()), 
                     "Lon: " + String.format("%.4f", point.getLongitude())
                 );

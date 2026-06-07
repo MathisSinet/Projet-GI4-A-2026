@@ -38,14 +38,11 @@ public class MapController extends BaseController {
         mapView.setZoom(14);
 
         // 2. Create layers
-        BubbleLayer bubbleLayer = new BubbleLayer();
+        BubbleLayer bubbleLayer = new BubbleLayer(this);
         VoronoiLayer voronoiLayer = new VoronoiLayer();
         TouristLayer touristLayer = new TouristLayer();
         DelaunayLayer delaunayLayer = new DelaunayLayer();
         delaunayLayer.setVisible(false);
-
-        // LIAISON CAPITALE : On connecte le calque au contrôleur pour qu'ils s'entendent
-        bubbleLayer.setMainController(this);
 
         // 3. Load items
         bubbleLayer.loadItems(getMapManager());
@@ -116,20 +113,16 @@ public class MapController extends BaseController {
 
     
     public void updateAndShowPopup(String name, String type, String capacity, String tourists) {
-        if (popupNameLabel != null) popupNameLabel.setText(name);
-        if (popupTypeLabel != null) popupTypeLabel.setText(type);
-        if (popupCapacityLabel != null) popupCapacityLabel.setText(capacity);
-        if (popupTouristsLabel != null) popupTouristsLabel.setText(tourists);
+        popupNameLabel.setText(name);
+        popupTypeLabel.setText(type);
+        popupCapacityLabel.setText(capacity);
+        popupTouristsLabel.setText(tourists);
         
-        if (hoverPopupOverlay != null) {
-            hoverPopupOverlay.setVisible(true);
-        }
+        hoverPopupOverlay.setVisible(true);
     }
 
     
     public void hidePopup() {
-        if (hoverPopupOverlay != null) {
-            hoverPopupOverlay.setVisible(false);
-        }
+        hoverPopupOverlay.setVisible(false);
     }
 }

@@ -31,7 +31,6 @@ public class FlowlyApp extends Application {
         
         // 3. Switch to another screen once the countdown is finished
         pause.setOnFinished(event -> navigationManager.switchTo("debug.fxml"));
-        pause.setOnFinished(event -> navigationManager.switchTo("map_city.fxml"));
 
         // 4. Start the countdown
         pause.play();
