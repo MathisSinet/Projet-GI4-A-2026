@@ -23,11 +23,6 @@ public class OnboardingController extends BaseController {
      */
     @FXML
     private void onViewButtonClick(ActionEvent event) {
-        // Switch from onboarding screen to the main city map screen
-        if (app != null && app.getNavigationManager() != null) {
-            app.getNavigationManager().switchTo("map_city.fxml");
-        } else {
-            System.err.println("NavigationManager is not initialized in AppContext!");
-        }
+        switchTo("map_city.fxml");
     }
 }

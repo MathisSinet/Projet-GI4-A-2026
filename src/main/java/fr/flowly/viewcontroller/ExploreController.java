@@ -26,11 +26,7 @@ public class ExploreController extends BaseController {
      */
     @FXML
     private void handleHomeAction(ActionEvent event) {
-        // Switch back to the main map screen using the navigation manager
-        if (app != null && app.getNavigationManager() != null) {
-            app.getNavigationManager().switchTo("map_city.fxml");
-        } else {
-            System.err.println("NavigationManager is not initialized in AppContext!");
-        }
+        // Switch back to the main map screen
+        switchTo("map_city.fxml");
     }
 }

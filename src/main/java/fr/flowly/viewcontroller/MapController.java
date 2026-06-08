@@ -1,8 +1,7 @@
 package fr.flowly.viewcontroller;
 
 import fr.flowly.AppContext;
-
-
+import fr.flowly.geometry.VoronoiSite;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -18,19 +17,17 @@ import javafx.scene.control.TextField;
 import com.gluonhq.maps.MapView;
 import com.gluonhq.maps.MapPoint;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-
 public class MapController extends BaseController {
     @FXML private StackPane mapRootPane; 
 
+    @FXML private StackPane searchContainer;
     @FXML private StackPane hoverPopupOverlay;
     @FXML private Label popupNameLabel;
     @FXML private Label popupTypeLabel;
-    @FXML private Label popupCapacityLabel;
     @FXML private Label popupTouristsLabel;
+    @FXML private Label popupLatLabel;
+    @FXML private Label popupLonLabel;
+    @FXML private Label popupDistanceLabel;
     
     @FXML private Button explorerButton;
     @FXML private TextField searchField;
@@ -126,12 +123,13 @@ public class MapController extends BaseController {
     }
 
     
-    public void updateAndShowPopup(String name, String type, String capacity, String tourists, String distance) {
-        popupNameLabel.setText(name);
-        popupTypeLabel.setText(type);
-        popupCapacityLabel.setText(capacity);
-        popupTouristsLabel.setText(tourists);
-        popupNameLabel.setText(distance);
+    public void updateAndShowPopup(VoronoiSite site) {
+        popupNameLabel.setText(site.getName());
+        popupTypeLabel.setText("..."); // TODO
+        popupTouristsLabel.setText(site.getCell().getTouristCount(getMapManager().getTourists()) + " / " + site.getMaxCapacity());
+        popupLatLabel.setText(String.format("%.4f", site.getY()));
+        popupLonLabel.setText(String.format("%.4f", site.getX()));
+        popupDistanceLabel.setText("100"); // TODO
         
         hoverPopupOverlay.setVisible(true);
     }
@@ -147,15 +145,7 @@ public class MapController extends BaseController {
      */
     @FXML
     private void handleExploreAction(ActionEvent event) {
-        // 1. Retrieve the navigation manager instance from the AppContext
-        if (app != null && app.getNavigationManager() != null) {
-            
-            // 2. Request the navigation manager to switch to the explore view
-            app.getNavigationManager().switchTo("explore.fxml");
-            
-        } else {
-            System.err.println("NavigationManager is not initialized in AppContext!");
-        }
+        switchTo("explore.fxml");
     }
     
     /**
@@ -170,55 +160,22 @@ public class MapController extends BaseController {
             return;
         }
 
-        String cvsSplitBy = ","; 
         boolean found = false;
         double targetLat = -1;
         double targetLon = -1;
         String matchName = "";
 
-        // Path pointing directly to the root project data directory
-        String csvPath = "data/defaultsites.csv";
+        for (VoronoiSite site: getMapManager().getSites().values()) {
+            String placeName = site.getName().trim().toLowerCase();
 
-        try (java.io.FileReader fr = new java.io.FileReader(csvPath);
-             BufferedReader br = new BufferedReader(fr)) {
-            
-            br.readLine(); // Skip header line (id,longitude,latitude,name...)
-
-            String line;
-            while ((line = br.readLine()) != null) {
-                if (line.trim().isEmpty()) continue; // Skip empty lines
-
-                // Clean the line by removing matching quotes from the CSV structure
-                line = line.replace("\"", "");
-                String[] locationData = line.split(cvsSplitBy);
-                
-                // Ensure the line contains enough columns to prevent index out of bounds
-                if (locationData.length > 3) {
-                    // Index 3 corresponds to the site name
-                    String placeName = locationData[3].trim().toLowerCase();
-
-                    if (placeName.contains(query)) {
-                        try {
-                            // Index 1 is Longitude, Index 2 is Latitude
-                            targetLon = Double.parseDouble(locationData[1].trim());
-                            targetLat = Double.parseDouble(locationData[2].trim());
-                            matchName = locationData[3].trim();
-                            found = true;
-                            break; 
-                        } catch (NumberFormatException nfe) {
-                            System.err.println("Skipping bad coordinates on line: " + line);
-                        }
-                    }
-                }
+            if (placeName.contains(query)) {
+                // Index 1 is Longitude, Index 2 is Latitude
+                targetLon = site.getX();
+                targetLat = site.getY();
+                matchName = site.getName().trim();
+                found = true;
+                break;
             }
-
-        } catch (java.io.FileNotFoundException e) {
-            System.err.println("Error: File not found at path: " + csvPath);
-            searchField.clear();
-            searchField.setPromptText("Error: CSV file missing!");
-            return;
-        } catch (IOException e) {
-            System.err.println("Error reading defaultsites.csv: " + e.getMessage());
         }
 
         if (found) {
@@ -229,29 +186,21 @@ public class MapController extends BaseController {
             searchField.setPromptText("Search your bubble...");
             System.out.println("Moved to: " + matchName);
         } else {
-            // Visual error handling inside the application UI
-            if (searchField.getParent() instanceof javafx.scene.layout.StackPane) {
-                javafx.scene.layout.StackPane container = (javafx.scene.layout.StackPane) searchField.getParent();
-                
-                // Apply error CSS style classes
-                container.getStyleClass().add("search-container-error");
-                searchField.getStyleClass().add("search-input-error");
-                
-                searchField.clear();
-                searchField.setPromptText("Place '" + query + "' not found !");
-                
-                // Revert to original input styling after 1.5 seconds
-                javafx.animation.PauseTransition delay = new javafx.animation.PauseTransition(javafx.util.Duration.seconds(1.5));
-                delay.setOnFinished(e -> {
-                    container.getStyleClass().remove("search-container-error");
-                    searchField.getStyleClass().remove("search-input-error");
-                    searchField.setPromptText("Search your bubble...");
-                });
-                delay.play();
-            } else {
-                searchField.clear();
-                searchField.setPromptText("Place '" + query + "' not found !");
-            }
+            // Apply error CSS style classes
+            searchContainer.getStyleClass().add("search-container-error");
+            searchField.getStyleClass().add("search-input-error");
+            
+            searchField.clear();
+            searchField.setPromptText("Place '" + query + "' not found !");
+            
+            // Revert to original input styling after 1.5 seconds
+            javafx.animation.PauseTransition delay = new javafx.animation.PauseTransition(javafx.util.Duration.seconds(1.5));
+            delay.setOnFinished(e -> {
+                searchContainer.getStyleClass().remove("search-container-error");
+                searchField.getStyleClass().remove("search-input-error");
+                searchField.setPromptText("Search your bubble...");
+            });
+            delay.play();
         }
     }
 }

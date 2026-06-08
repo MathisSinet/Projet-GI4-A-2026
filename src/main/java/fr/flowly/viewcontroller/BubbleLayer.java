@@ -59,16 +59,7 @@ public class BubbleLayer extends MapLayer {
 
         circle.setOnMouseEntered(event -> {
             circle.setFill(Color.web("#5ce1e6")); 
-            if (mainController != null) {
-                mainController.updateAndShowPopup(
-                    site.getName(), 
-                    "Biography", // TODO change when accounts are finished
-                    "Lat: " + String.format("%.4f", point.getLatitude()), 
-                    "Lon: " + String.format("%.4f", point.getLongitude()),
-                    "Distance"
-                    
-                );
-            }
+            mainController.updateAndShowPopup(site);
         });
 
         circle.setOnMouseExited(event -> {

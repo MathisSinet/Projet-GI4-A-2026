@@ -28,7 +28,7 @@
                 <padding>
                     <Insets top="40.0" left="25.0" right="25.0" />
                 </padding>
-                <StackPane styleClass="search-container">
+                <StackPane fx:id="searchContainer" styleClass="search-container">
                         <TextField fx:id="searchField" onAction="#handleSearchAction" promptText="Search your bubble..." styleClass="search-input"/>
                         <Button onAction="#handleSearchAction" styleClass="search-icon-btn" text="🔍" StackPane.alignment="CENTER_RIGHT"/>
                 </StackPane>
@@ -54,12 +54,20 @@
                             <Label fx:id="popupTypeLabel" text="Transit Hub" styleClass="pop-value"/>
                         </HBox>
                         <HBox spacing="8.0">
-                            <Label text="Capacity:" styleClass="pop-label"/>
-                            <Label fx:id="popupCapacityLabel" text="2,000 max" styleClass="pop-value"/>
+                            <Label text="Tourists:" styleClass="pop-label"/>
+                            <Label fx:id="popupTouristsLabel" text="X/X" styleClass="pop-value"/>
                         </HBox>
                         <HBox spacing="8.0">
-                            <Label text="Tourists:" styleClass="pop-label"/>
-                            <Label fx:id="popupTouristsLabel" text="843 active" styleClass="pop-value-cyan"/>
+                            <Label text="Lat:" styleClass="pop-label"/>
+                            <Label fx:id="popupLatLabel" styleClass="pop-value"/>
+                        </HBox>
+                        <HBox spacing="8.0">
+                            <Label text="Lon:" styleClass="pop-label"/>
+                            <Label fx:id="popupLonLabel" styleClass="pop-value"/>
+                        </HBox>
+                        <HBox spacing="8.0">
+                            <Label text="Distance:" styleClass="pop-label"/>
+                            <Label fx:id="popupDistanceLabel" styleClass="pop-value"/>
                         </HBox>
                     </VBox>
                 </VBox>

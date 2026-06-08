@@ -9,7 +9,7 @@ import fr.flowly.user.UserDatabase;
  */
 public abstract class BaseController {
     /** Context of the application */
-    protected final AppContext app;
+    private final AppContext app;
 
     /**
      * Initializes the controller
