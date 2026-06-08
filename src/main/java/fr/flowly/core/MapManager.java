@@ -25,6 +25,11 @@ public class MapManager {
      * Delaunay triangulation of the map
      */
     private List<DelaunayTriangle> triangles;
+    
+    /**
+     * Cache of the number of tourists for each cell
+     */
+    private final Map<Integer, Integer> touristCountCache;
 
     /**
      * Bottom left corner of the map
@@ -60,8 +65,16 @@ public class MapManager {
         this.sites = new HashMap<>();
         this.tourists = new ArrayList<>();
         this.triangles = new ArrayList<>();
+        this.touristCountCache = new HashMap<>();
         this.corner = corner;
         this.size = size;
+    }
+
+    /**
+     * Invalidates the tourist count cache
+     */
+    private void invalidateTouristCountCache() {
+        touristCountCache.clear();
     }
 
     /**
@@ -95,6 +108,7 @@ public class MapManager {
             }
             t.setClosestSite(closest);
         }
+        invalidateTouristCountCache();
     }
 
     /**
@@ -234,5 +248,20 @@ public class MapManager {
      */
     public double getMaxY() {
         return getMinY() + size.getY();
+    }
+
+    /**
+     * Returns the number of tourists in the cell of the site with the given id
+     * @param siteId id of the site
+     * @return number of tourists in the cell
+     */
+    public int getTouristCountForCell(int siteId) {
+        if (!sites.containsKey(siteId)) {
+            return 0;
+        }
+        if (!touristCountCache.containsKey(siteId)) {
+            touristCountCache.put(siteId, sites.get(siteId).getCell().getTouristCount(getTourists()));
+        }
+        return touristCountCache.get(siteId);
     }
 }

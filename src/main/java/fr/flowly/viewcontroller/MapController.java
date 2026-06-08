@@ -127,7 +127,7 @@ public class MapController extends BaseController {
     public void updateAndShowPopup(VoronoiSite site) {
         popupNameLabel.setText(site.getName());
         popupTypeLabel.setText("..."); // TODO
-        popupTouristsLabel.setText(site.getCell().getTouristCount(getMapManager().getTourists()) + " / " + site.getMaxCapacity());
+        popupTouristsLabel.setText(getMapManager().getTouristCountForCell(site.getId()) + " / " + site.getMaxCapacity());
         popupLatLabel.setText(String.format("%.4f", site.getY()));
         popupLonLabel.setText(String.format("%.4f", site.getX()));
         popupAreaLabel.setText(String.format("%.4f", site.getCell().getMapArea()) + " km²");
