@@ -149,6 +149,32 @@ public class Point {
     }
 
     /**
+     * Approximate the triangle area on the Earth surface using an equirectangular projection.<br>
+     * x is longitude, y is latitude. Output is in km^2.
+     * @param p2 second vertex
+     * @param p3 third vertex
+     * @return area of the triangle in km^2
+     */
+    public double areaMap(Point p2, Point p3) {
+        final double earthRadiusKm = 6371.0;
+
+        double lat0 = Math.toRadians((this.getY() + p2.getY() + p3.getY()) / 3.0);
+
+        double x0 = Math.toRadians(this.getX()) * earthRadiusKm * Math.cos(lat0);
+        double y0 = Math.toRadians(this.getY()) * earthRadiusKm;
+        double x1 = Math.toRadians(p2.getX()) * earthRadiusKm * Math.cos(lat0);
+        double y1 = Math.toRadians(p2.getY()) * earthRadiusKm;
+        double x2 = Math.toRadians(p3.getX()) * earthRadiusKm * Math.cos(lat0);
+        double y2 = Math.toRadians(p3.getY()) * earthRadiusKm;
+
+        return 0.5 * Math.abs(
+            x0 * (y1 - y2) +
+            x1 * (y2 - y0) +
+            x2 * (y0 - y1)
+        );
+    }
+
+    /**
      * Builds a point from a given {@link javafx.geometry.Point2D} point
      * @param point
      */

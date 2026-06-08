@@ -18,6 +18,10 @@ public class VoronoiCell {
      * Cached area of the cell
      */
     private Double areaCache = null;
+    /**
+     * Cached map area of the cell (area in km^2 when point coordinates are lon and lat)
+     */
+    private Double mapAreaCache = null;
 
     /**
      * Creates a new Voronoi cell
@@ -66,6 +70,19 @@ public class VoronoiCell {
         }
         return area;
     }
+
+    /**
+     * Computes the map area of the cell
+     * @return map area of the cell (km^2)
+     */
+    private double calculateMapArea() {
+        int vertexCount = getCellVertices().size();
+        double area = 0;
+    	for (int i = 0; i < vertexCount; i++) {
+            area += mainSite.areaMap(getCellVertices().get(i), getCellVertices().get((i+1) % vertexCount));
+        }
+        return area;
+    }
     
     /**
      * Returns the area of the cell
@@ -79,10 +96,22 @@ public class VoronoiCell {
     }
 
     /**
+     * Returns the map area of the cell
+     * @return map area of the cell (km^2)
+     */
+    public double getMapArea() { 
+        if (mapAreaCache == null) {
+            mapAreaCache = calculateMapArea();
+        }
+        return mapAreaCache;
+    }
+
+    /**
      * Invalidates the cached area of the cell
      */
     private void invalidateArea() {
         areaCache = null;
+        mapAreaCache = null;
     }
 
     /**

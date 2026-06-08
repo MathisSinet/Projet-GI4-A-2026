@@ -27,6 +27,7 @@ public class MapController extends BaseController {
     @FXML private Label popupTouristsLabel;
     @FXML private Label popupLatLabel;
     @FXML private Label popupLonLabel;
+    @FXML private Label popupAreaLabel;
     @FXML private Label popupDistanceLabel;
     
     @FXML private Button explorerButton;
@@ -129,6 +130,7 @@ public class MapController extends BaseController {
         popupTouristsLabel.setText(site.getCell().getTouristCount(getMapManager().getTourists()) + " / " + site.getMaxCapacity());
         popupLatLabel.setText(String.format("%.4f", site.getY()));
         popupLonLabel.setText(String.format("%.4f", site.getX()));
+        popupAreaLabel.setText(String.format("%.4f", site.getCell().getMapArea()) + " km²");
         popupDistanceLabel.setText("100"); // TODO
         
         hoverPopupOverlay.setVisible(true);
@@ -169,7 +171,6 @@ public class MapController extends BaseController {
             String placeName = site.getName().trim().toLowerCase();
 
             if (placeName.contains(query)) {
-                // Index 1 is Longitude, Index 2 is Latitude
                 targetLon = site.getX();
                 targetLat = site.getY();
                 matchName = site.getName().trim();
