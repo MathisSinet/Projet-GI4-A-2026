@@ -62,9 +62,11 @@ public class BubbleLayer extends MapLayer {
             if (mainController != null) {
                 mainController.updateAndShowPopup(
                     site.getName(), 
-                    "Exemple", // TODO change when accounts are finished
+                    "Biography", // TODO change when accounts are finished
                     "Lat: " + String.format("%.4f", point.getLatitude()), 
-                    "Lon: " + String.format("%.4f", point.getLongitude())
+                    "Lon: " + String.format("%.4f", point.getLongitude()),
+                    "Distance"
+                    
                 );
             }
         });

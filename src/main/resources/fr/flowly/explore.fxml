@@ -15,7 +15,8 @@
 <?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.control.ToggleButton?>
 
-<StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml/1">
+<StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="fr.flowly.viewcontroller.ExploreController">
     
     <stylesheets>
         <URL value="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" />
@@ -29,7 +30,6 @@
 
         <top>
             <VBox spacing="25.0" alignment="CENTER">
-                <TextField promptText="EXPLORE....." styleClass="login-input"/>
                 <Label text="FILTER YOUR PREFERENCES" styleClass="filter-heading"/>
             </VBox>
         </top>
@@ -87,12 +87,11 @@
             </VBox>
             <VBox alignment="CENTER" style="-fx-padding: 10 0 0 0;">
                 <HBox spacing="25.0" styleClass="nav-bar">
-                    <Button contentDisplay="TOP" text="Home" styleClass="nav-button"/>
+                    <Button fx:id="homeButton" onAction="#handleHomeAction" contentDisplay="TOP" text="Home" styleClass="nav-button"/>
                     <Button contentDisplay="TOP" text="Explore" styleClass="nav-button, nav-active"/>
                     <Button contentDisplay="TOP" text="Profile" styleClass="nav-button"/>
                 </HBox>
             </VBox>
-            
         </bottom>
     </BorderPane>
 </StackPane>

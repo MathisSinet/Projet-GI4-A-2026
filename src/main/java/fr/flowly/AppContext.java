@@ -28,7 +28,7 @@ public class AppContext {
      */
     public AppContext() {
         this.db = new UserDatabase();
-        this.mapManager = new MapManager(new Point(139.6, 35.5), new Point(140 - 139.6, 35.8 - 35.5));
+        this.mapManager = new MapManager(new Point(135.70, 34.95), new Point(0.12, 0.12));
         try { 
             mapManager.bulkImportSites(DEFAULT_SITES);
             mapManager.addRandomTourists(5);

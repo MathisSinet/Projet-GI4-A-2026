@@ -1,20 +1,33 @@
 package fr.flowly.viewcontroller;
 
 import fr.flowly.AppContext;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 
+/**
+ * Controller for the onboarding/welcome view.
+ */
 public class OnboardingController extends BaseController {
-    @FXML private Label welcomeText;
 
+    /**
+     * Initializes the onboarding controller.
+     * @param app the main application context
+     */
     public OnboardingController(AppContext app) {
         super(app);
     }
 
+    /**
+     * Handles the click event on the DISCOVER button to navigate to the city map view.
+     * @param event the action event triggered by the button click
+     */
     @FXML
-    public void onViewButtonClick() {
-        if (welcomeText != null) {
-            welcomeText.setText("Your bubble in the chaos.");
+    private void onViewButtonClick(ActionEvent event) {
+        // Switch from onboarding screen to the main city map screen
+        if (app != null && app.getNavigationManager() != null) {
+            app.getNavigationManager().switchTo("map_city.fxml");
+        } else {
+            System.err.println("NavigationManager is not initialized in AppContext!");
         }
     }
 }

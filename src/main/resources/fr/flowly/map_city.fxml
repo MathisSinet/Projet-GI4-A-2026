@@ -29,8 +29,8 @@
                     <Insets top="40.0" left="25.0" right="25.0" />
                 </padding>
                 <StackPane styleClass="search-container">
-                    <TextField promptText="Search your bubble..." styleClass="search-input" />
-                    <Button text="🔍" styleClass="search-icon-btn" StackPane.alignment="CENTER_RIGHT"/>
+                        <TextField fx:id="searchField" onAction="#handleSearchAction" promptText="Search your bubble..." styleClass="search-input"/>
+                        <Button onAction="#handleSearchAction" styleClass="search-icon-btn" text="🔍" StackPane.alignment="CENTER_RIGHT"/>
                 </StackPane>
             </VBox>
         </top>
@@ -71,10 +71,36 @@
                 <padding>
                     <Insets bottom="20.0" left="25.0" right="25.0" />
                 </padding>
+                
                 <HBox styleClass="bottom-nav" alignment="CENTER" spacing="40.0">
-                    <Button text="🏠&#10;Home" styleClass="nav-item"/>
-                    <Button text="🧭&#10;Explore" styleClass="nav-item, nav-active"/>
-                    <Button text="👤&#10;Profile" styleClass="nav-item"/>
+                    
+                    <Button styleClass="nav-item">
+                        <graphic>
+                            <VBox alignment="CENTER" spacing="2.0">
+                                <Label text="🏠" styleClass="nav-active"/>
+                                <Label text="Home"/>
+                            </VBox>
+                        </graphic>
+                    </Button>
+                    
+                    <Button fx:id="explorerButton" onAction="#handleExploreAction" styleClass="nav-item">
+                        <graphic>
+                            <VBox alignment="CENTER" spacing="2.0">
+                                <Label text="🌏"/>
+                                <Label text="Explorer"/>
+                            </VBox>
+                        </graphic>
+                    </Button>
+                    
+                    <Button styleClass="nav-item">
+                        <graphic>
+                            <VBox alignment="CENTER" spacing="2.0">
+                                <Label text="🔑"/>
+                                <Label text="Profil"/>
+                            </VBox>
+                        </graphic>
+                    </Button>
+                    
                 </HBox>
             </VBox>
         </bottom>
