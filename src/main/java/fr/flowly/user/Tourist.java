@@ -1,12 +1,5 @@
 package fr.flowly.user;
 
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Set;
-import java.util.HashSet;
-
-import fr.flowly.geometry.Point;
-
 /**
  * Represents a Tourist account.
  * A tourist can manage favorites and a navigation history.
@@ -63,13 +56,5 @@ public class Tourist extends Account {
     	}
 	}
      */
-    
-    /**
-     * Computes and displays an intelligent route designed to avoid high-density crowd areas.
-     * This feature is exclusive to Tourist users.
-     */
-    public void calculateDensityAwareRoute() {
-        System.out.println("Calcul d'un trajet évitant la foule " + username);
-    }
  
 }
