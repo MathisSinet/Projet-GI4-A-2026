@@ -3,22 +3,22 @@ package fr.flowly.user;
 import java.io.File;
 
 /**
- * Représente un compte de type Gestionnaire (Manager).
- * Un gestionnaire possède des sites touristiques
+ * Represents a Manager account.
+ * A manager owns tourist sites.
  */
 public class Manager extends Account {
 	/**
-     * Le type d'entité à laquelle appartient le gestionnaire.
+     * The type of organization the manager belongs to.
      */
     private ManagerType type;
     
     /**
-     * Constructeur d'un compte Manager.
-     * @param id L'identifiant unique du gestionnaire.
-     * @param username Le nom d'utilisateur.
-     * @param pwd Le mot de passe (sera automatiquement haché).
-     * @param email L'adresse email.
-     * @param type Le type d'organisation du gestionnaire (MUNICIPALITY, BUSINESS, STATE).
+     * Creates a Manager account.
+     * @param id The unique identifier for the manager.
+     * @param username The username.
+     * @param pwd The password (will be hashed automatically).
+     * @param email The email address.
+     * @param type The manager's organization type (MUNICIPALITY, BUSINESS, STATE).
      * @throws InvalidPasswordException 
      */
     public Manager(int id, String username, String pwd, String email, ManagerType type) throws InvalidPasswordException{
@@ -27,39 +27,39 @@ public class Manager extends Account {
     }
     
     /**
-     * Récupère le type d'organisation du gestionnaire.
-     * @return Le type d'organisation (ManagerType) auquel le gestionnaire est rattaché.
+     * Retrieves the manager's organization type.
+     * @return The manager's organization type (ManagerType).
      */
     public ManagerType getType() { return type; }
     
     /**
-     * Ajoute un nouveau site touristique ou point d'intérêt sur la carte de l'application.
-     * (Logique métier à implémenter).
+     * Adds a new tourist site or point of interest to the application map.
+     * (Business logic to be implemented).
      */
     public void addSite() { }
 
     /**
-     * Supprime un site touristique existant de la base de données et de la carte.
-     * (Logique métier à implémenter).
+     * Removes an existing tourist site from the database and the map.
+     * (Business logic to be implemented).
      */
     public void removeSite(){ }
     
     /**
-     * Modifie les coordonnées géographiques d'un site touristique existant pour le déplacer sur la carte.
-     * (Logique métier à implémenter).
+     * Updates the geographic coordinates of an existing tourist site to move it on the map.
+     * (Business logic to be implemented).
      */
     public void moveSite() { }
     
     /**
-     * Importe un ensemble de sites touristiques en masse à partir d'un fichier de données externe.
-     * @param file Le fichier source contenant les données des sites (ex: CSV, JSON, XML).
+     * Imports a batch of tourist sites from an external data file.
+     * @param file The source file containing site data (e.g., CSV, JSON, XML).
      */
     public void importSites(File file) {}
     
     /**
-     * Exporte la carte actuelle et l'ensemble de ses sites sous la forme d'un fichier binaire.
-     * Utile pour les sauvegardes ou les transferts de données optimisés.
-     * @param path Le chemin d'accès local ou réseau où le fichier binaire sera généré.
+     * Exports the current map and all its sites as a binary file.
+     * Useful for backups or optimized data transfers.
+     * @param path The local or network path where the binary file will be generated.
      */
     public void exportMapBinary(String path) {}
     

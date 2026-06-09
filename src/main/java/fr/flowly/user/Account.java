@@ -3,13 +3,13 @@ package fr.flowly.user;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 
 /**
- * Classe abstraite représentant un compte utilisateur dans l'application Flowly.
- * Elle centralise les informations communes (ID, nom d'utilisateur, email) ainsi que 
- * la logique de sécurité (hachage du mot de passe avec Argon2 et authentification).
+ * Abstract class representing a user account in the Flowly application.
+ * It centralizes common information (ID, username, email) and security logic
+ * (password hashing with Argon2 and authentication).
  */
 public abstract class Account {
 	/**
-     * Encodeur Argon2 partagé par toutes les instances pour hacher et vérifier les mots de passe.
+     * Shared Argon2 encoder used by all instances to hash and verify passwords.
      */
 	private static final Argon2PasswordEncoder HASH = new Argon2PasswordEncoder(16, 32, 1, 60000, 5);
     protected int id;
@@ -18,16 +18,16 @@ public abstract class Account {
     protected String email;
     
     /**
-     * Constructeur par défaut nécessaire pour la désérialisation JSON (Gson).
+     * Default constructor required for JSON deserialization (Gson).
      */
     public Account() { }
     
     /**
-     * Constructeur principal d'un compte utilisateur.
-     * *@param id L'identifiant unique du compte.
-     * @param username Le nom d'utilisateur.
-     * @param pwd Le mot de passe en clair (sera automatiquement haché).
-     * @param email L'adresse email de l'utilisateur.
+     * Primary constructor for a user account.
+     * @param id The unique identifier for the account.
+     * @param username The username.
+     * @param pwd The plain-text password (will be hashed automatically).
+     * @param email The user's email address.
      * @throws InvalidPasswordException 
      */
     public Account(int id, String username, String pwd, String email) throws InvalidPasswordException{
@@ -38,53 +38,53 @@ public abstract class Account {
     }
     
     /**
-     * Affiche la carte de l'application pour l'utilisateur.
-     * (Méthode destinée à être implémentée ou redéfinie dans les classes filles).
+     * Displays the application map for the user.
+     * (Method intended to be implemented or overridden by subclasses).
      */
     public void viewMap() { }
     
     /**
-     * Recherche un point d'intérêt spécifique sur la carte à partir de son nom.
-     * * @param name Le nom du point d'intérêt recherché.
+     * Searches for a specific point of interest on the map by name.
+     * @param name The name of the point of interest to search for.
      */
     public void SearchPoints(String name) { System.out.println("recherche" + name + "...");}
     
     /**
-     * Récupère l'identifiant unique de l'utilisateur.
-     * * @return L'identifiant (ID) du compte.
+     * Retrieves the unique identifier of the user.
+     * @return The account identifier (ID).
      */
     public int getId() { return id; }
     
     /**
-     * Récupère le nom d'utilisateur (pseudo) du compte.
-     * * @return Le nom d'utilisateur.
+     * Retrieves the account username.
+     * @return The username.
      */
     public String getUsername() { return username; }
     
     /**
-     * Met à jour le nom d'utilisateur du compte.
-     * * @param username Le nouveau nom d'utilisateur.
+     * Updates the account username.
+     * @param username The new username.
      */
     public void setUsername(String username) { this.username=username;}
     
     /**
-     * Récupère l'adresse email associée au compte.
-     * * @return L'adresse email.
+     * Retrieves the email address associated with the account.
+     * @return The email address.
      */
     public String getEmail() { return email; }
     
     /**
-     * Met à jour l'adresse email associée au compte.
-     * * @param email La nouvelle adresse email.
+     * Updates the email address associated with the account.
+     * @param email The new email address.
      */
     public void setEmail(String email) { this.email = email; }
     
 
     /**
-     * Vérifie la robustesse du mot de passe en clair, le hache avec Argon2, 
-     * puis le stocke dans l'attribut du compte.
-     * * @param pwd Le mot de passe en clair.
-     * @throws InvalidPasswordException Si le mot de passe ne respecte pas les critères de sécurité.
+     * Validates the plain-text password, hashes it with Argon2,
+     * and stores it in the account field.
+     * @param pwd The plain-text password.
+     * @throws InvalidPasswordException If the password does not meet security requirements.
      */
     public void setPwd(String pwd) throws InvalidPasswordException { 
         if(!validPwd(pwd)) {
@@ -94,26 +94,25 @@ public abstract class Account {
     }
     
     /**
-     * Tente de connecter l'utilisateur en vérifiant la correspondance du pseudonyme
-     * et du mot de passe fourni.
-     * * @param username Le nom d'utilisateur tenté (insensible à la casse).
-     * @param pwd Le mot de passe en clair à vérifier.
-     * @return true si les identifiants sont corrects, false sinon.
+     * Attempts to log in the user by checking the supplied username and password.
+     * @param username The username being attempted (case-insensitive).
+     * @param pwd The plain-text password to verify.
+     * @return true if the credentials are correct, false otherwise.
      */
     public boolean login(String username, String pwd) {
     	return this.username.equalsIgnoreCase(username) && HASH.matches(pwd, this.pwd);
     }
     
     /**
-     * Déconnecte l'utilisateur de l'application et affiche un message de confirmation.
+     * Logs the user out of the application and prints a confirmation message.
      */
     public void logout() { System.out.println(username + " déconnection"); }
         
     /**
-     * Vérifie si le mot de passe respecte les critères de sécurité de l'application via une expression régulière.
-     * Critères : Au moins 8 caractères, un chiffre, une minuscule, une majuscule et un caractère spécial.
-     * * @param password Le mot de passe à valider.
-     * @return true si le mot de passe est robuste, false sinon.
+     * Checks if the password meets the application security criteria using a regular expression.
+     * Criteria: at least 8 characters, one digit, one lowercase letter, one uppercase letter, and one special character.
+     * @param password The password to validate.
+     * @return true if the password is strong, false otherwise.
      */
     public boolean validPwd(String password) {
     	String pattern = "^.*(?=.{8,})(?=..*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=]).*$";
@@ -121,11 +120,11 @@ public abstract class Account {
     }
     
     /**
-     * Modifie le mot de passe de l'utilisateur après avoir validé l'ancien.
-     * * @param oldPwd L'ancien mot de passe en clair pour vérification.
-     * @param newPwd Le nouveau mot de passe souhaité.
-     * @throws Exception Si l'ancien mot de passe est incorrect.
-     * @throws InvalidPasswordException Si le nouveau mot de passe n'est pas assez robuste.
+     * Changes the user's password after validating the old one.
+     * @param oldPwd The old plain-text password for verification.
+     * @param newPwd The desired new password.
+     * @throws Exception If the old password is incorrect.
+     * @throws InvalidPasswordException If the new password is not strong enough.
      */
     public void changePwd(String oldPwd, String newPwd) throws Exception,InvalidPasswordException {
         //On vérifie l'ancien mot de passe
@@ -137,9 +136,9 @@ public abstract class Account {
     }
     
     /**
-     * Détermine si deux comptes sont identiques en se basant strictement sur leur identifiant (ID).
-     * * @param obj L'objet à comparer avec ce compte.
-     * @return true si les IDs sont identiques, false sinon.
+     * Determines whether two accounts are equal based strictly on their identifier (ID).
+     * @param obj The object to compare with this account.
+     * @return true if the IDs are equal, false otherwise.
      */
     @Override
     public boolean equals(Object obj) {
@@ -150,8 +149,8 @@ public abstract class Account {
     }
     
     /**
-     * Génère un code de hachage pour ce compte.
-     * * @return Le code de hachage du compte.
+     * Generates a hash code for this account.
+     * @return The hash code for the account.
      */
     @Override
     public int hashCode() {

@@ -1,7 +1,7 @@
 package fr.flowly.user;
 
 /**
- * Levée lorsqu'un mot de passe ne respecte pas les critères de sécurité.
+ * Thrown when a password does not meet security requirements.
  */
 public class InvalidPasswordException extends RuntimeException {
 	private static final long serialVersionUID = 1L;

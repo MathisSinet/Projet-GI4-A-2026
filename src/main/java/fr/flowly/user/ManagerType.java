@@ -1,9 +1,9 @@
 package fr.flowly.user;
 
 /**
- * Énumération définissant les différents types d'organisations ou d'entités 
- * auxquelles un gestionnaire (Manager) peut être rattaché dans l'application Flowly.
- * Ce type permet de définir les droits, le périmètre d'action et le rôle du gestionnaire.
+ * Enumeration defining the different organization or entity types
+ * to which a manager may belong in the Flowly application.
+ * This type is used to define manager rights, scope, and role.
  */
 public enum ManagerType {
     MUNICIPALITY,

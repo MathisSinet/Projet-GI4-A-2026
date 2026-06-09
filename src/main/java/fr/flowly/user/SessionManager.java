@@ -1,9 +1,9 @@
 package fr.flowly.user;
 
 /**
- * Gestionnaire de session global pour l'application Flowly (Singleton).
- * Il permet de conserver en mémoire l'utilisateur actuellement connecté 
- * et de rendre cette information accessible depuis n'importe quel contrôleur JavaFX.
+ * Global session manager for the Flowly application (Singleton).
+ * It keeps the currently logged-in user in memory
+ * and makes that information accessible from any JavaFX controller.
  */
 public class SessionManager {
 
@@ -14,17 +14,17 @@ public class SessionManager {
     private Account currentUser;
 
     /**
-     * Constructeur privé pour empêcher la création de multiples sessions.
-     * On démarre l'application sans utilisateur (mode visiteur).
+     * Private constructor to prevent creating multiple sessions.
+     * The application starts without a user (guest mode).
      */
     private SessionManager() {
         this.currentUser = null;
     }
 
     /**
-     * Point d'accès global à la session.
-     * S'assure qu'une seule instance de SessionManager est créée.
-     * * @return L'instance unique du SessionManager.
+     * Global access point for the session.
+     * Ensures that only a single SessionManager instance is created.
+     * @return The single SessionManager instance.
      */
     public static SessionManager getInstance() {
         if (instance == null) {
@@ -34,8 +34,8 @@ public class SessionManager {
     }
 
     /**
-     * Connecte un utilisateur à la session globale.
-     * * @param account Le compte de l'utilisateur (Tourist ou Manager) qui vient de se connecter.
+     * Logs a user into the global session.
+     * @param account The account of the user (Tourist or Manager) who is logging in.
      */
     public void loginUser(Account account) {
         this.currentUser = account;
@@ -43,7 +43,7 @@ public class SessionManager {
     }
 
     /**
-     * Déconnecte l'utilisateur actuel et repasse l'application en mode visiteur.
+     * Logs out the current user and returns the application to guest mode.
      */
     public void logoutUser() {
         this.currentUser = null;
@@ -51,16 +51,16 @@ public class SessionManager {
     }
 
     /**
-     * Récupère le compte de l'utilisateur actuellement connecté.
-     * * @return L'objet Account de l'utilisateur, ou null s'il n'y a personne.
+     * Retrieves the currently logged-in user account.
+     * @return The user's Account object, or null if no user is logged in.
      */
     public Account getCurrentUser() {
         return this.currentUser;
     }
 
     /**
-     * Vérifie si un utilisateur est actuellement connecté à l'application.
-     * * @return true si un compte est actif en session, false si c'est un visiteur.
+     * Checks whether a user is currently connected to the application.
+     * @return true if an account is active in the session, false if it is a guest.
      */
     public boolean isUserConnected() {
         return this.currentUser != null;

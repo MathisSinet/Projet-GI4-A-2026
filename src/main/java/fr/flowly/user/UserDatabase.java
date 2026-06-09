@@ -12,30 +12,30 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
 /**
- * Gestionnaire principal de la base de données utilisateurs de l'application Flowly.
- * Cette classe met les comptes (Touristes et Managers) dans un fichier JSON local (users.json). 
- * Elle gère le chargement, l'écriture avec un formatage optimisé (un compte par ligne),
- * l'authentification, la génération d'identifiants et la prévention des doublons.
+ * Main manager for the Flowly user database.
+ * This class stores accounts (Tourists and Managers) in a local JSON file (users.json).
+ * It handles loading, writing with optimized formatting (one account per line),
+ * authentication, ID generation, and duplicate prevention.
  */
 public class UserDatabase {
 	/**
-     * Chemin vers le fichier local de la base de données.
+     * Path to the local database file.
      */
     private static final String FILE_PATH = "users.json";
     
     /**
-     * Instance de Gson configurée pour la sérialisation et désérialisation.
+     * Gson instance configured for serialization and deserialization.
      */
     private final Gson gson;
     
     /**
-     * Structure contenant l'ensemble des données chargées en mémoire vive.
+     * Structure containing all data loaded into memory.
      */
     private DatabaseWrapper data;
 
     /**
-     * Classe interne (Data Transfer Object) servant de structure conteneur pour le fichier JSON.
-     * Elle permet à Gson de séparer et d'organiser correctement les différents types de comptes.
+     * Internal class (Data Transfer Object) used as a container structure for the JSON file.
+     * It allows Gson to separate and correctly organize the different account types.
      */
     private static class DatabaseWrapper {
         List<Tourist> tourists = new ArrayList<>();
@@ -43,9 +43,9 @@ public class UserDatabase {
     }
     
     /**
-     * Constructeur de la base de données.
-     * Initialise l'outil Gson et charge immédiatement les données existantes 
-     * depuis le fichier local vers la mémoire vive.
+     * Database constructor.
+     * Initializes the Gson tool and immediately loads existing data
+     * from the local file into memory.
      */
     public UserDatabase() {
         this.gson = new GsonBuilder().create();
@@ -53,9 +53,9 @@ public class UserDatabase {
     }
 
     /**
-     * Lit et désérialise le contenu du fichier JSON (users.json) vers la mémoire de l'application.
-     * Si le fichier n'existe pas ou est illisible, crée une structure vide par défaut.
-     * * @return L'objet DatabaseWrapper contenant les listes d'utilisateurs.
+     * Reads and deserializes the JSON file (users.json) into application memory.
+     * If the file does not exist or is unreadable, it creates an empty default structure.
+     * @return The DatabaseWrapper object containing the user lists.
      */
     private DatabaseWrapper loadData() {
     	// On crée un objet File qui pointe vers users.json
@@ -80,9 +80,9 @@ public class UserDatabase {
     }
     
     /**
-     * Écrit les données actuellement en mémoire vers le fichier JSON local.
-     * Utilise un formatage personnalisé hybride (JSON-Lines)
-     * Chaque compte utilisateur est condensé sur une seule ligne pour faciliter la lisibilité.
+     * Writes the currently loaded data to the local JSON file.
+     * Uses a custom hybrid formatting style (JSON-Lines).
+     * Each user account is condensed to a single line for readability.
      */
     private void saveData() {
         try (Writer writer = new FileWriter(FILE_PATH)) {
@@ -127,10 +127,10 @@ public class UserDatabase {
     }
     
     /**
-     * Vérifie si un nom d'utilisateur est déjà attribué à un compte existant.
-     * La vérification est insensible à la casse.
-     * * @param username Le nom d'utilisateur à tester.
-     * @return true si le nom d'utilisateur est déjà pris, false s'il est disponible.
+     * Checks whether a username is already assigned to an existing account.
+     * The check is case-insensitive.
+     * @param username The username to test.
+     * @return true if the username is already taken, false if it is available.
      */
     public boolean usernameExists(String username) {
         for (Account acc : getAllAccounts()) {
@@ -142,9 +142,9 @@ public class UserDatabase {
     }
     
     /**
-     * Calcule et génère de manière automatique le prochain identifiant (ID) disponible.
-     * Cette méthode garantit qu'aucun utilisateur n'aura le même identifiant.
-     * * @return Le prochain ID libre (Le plus grand ID existant + 1).
+     * Automatically computes and generates the next available identifier (ID).
+     * This method ensures that no two users share the same ID.
+     * @return The next available ID (largest existing ID + 1).
      */
     public int generateNextId() {
         int maxId = 0;
@@ -157,9 +157,9 @@ public class UserDatabase {
     }
 
     /**
-     * Ajoute un nouveau compte Touriste à la base de données et sauvegarde le fichier.
-     * * @param tourist L'objet Touriste à enregistrer.
-     * @throws IllegalArgumentException Si le nom d'utilisateur choisi est déjà utilisé.
+     * Adds a new Tourist account to the database and saves the file.
+     * @param tourist The Tourist object to register.
+     * @throws IllegalArgumentException If the chosen username is already in use.
      */
     public void addTourist(Tourist tourist) {
         if (usernameExists(tourist.getUsername())) {
@@ -170,9 +170,9 @@ public class UserDatabase {
     }
     
     /**
-     * Ajoute un nouveau compte Gestionnaire (Manager) à la base de données et sauvegarde le fichier.
-     * * @param manager L'objet Manager à enregistrer.
-     * @throws IllegalArgumentException Si le nom d'utilisateur choisi est déjà utilisé.
+     * Adds a new Manager account to the database and saves the file.
+     * @param manager The Manager object to register.
+     * @throws IllegalArgumentException If the chosen username is already in use.
      */
     public void addManager(Manager manager) {
         if (usernameExists(manager.getUsername())) {
@@ -183,18 +183,17 @@ public class UserDatabase {
     }
 
     /**
-     * Force la réécriture immédiate des données de la mémoire vers le fichier JSON.
-     * Doit être impérativement appelée après toute modification des informations 
-     * d'un compte (comme un changement de mot de passe ou d'email) pour rendre le changement persistant.
+     * Forces the data currently in memory to be rewritten to the JSON file.
+     * Must be called after any account changes (such as password or email updates) to persist the change.
      */
     public void updateAccount() {
         saveData(); // Réécrit le JSON avec les objets actuellement en mémoire
     }
     
     /**
-     * Supprime définitivement un Touriste de la base de données et met à jour le fichier.
-     * La suppression se base sur la méthode equals() (via l'ID du compte).
-     * * @param tourist Le compte Touriste à supprimer.
+     * Permanently removes a Tourist from the database and updates the file.
+     * Removal is based on the equals() method (via account ID).
+     * @param tourist The Tourist account to remove.
      */
     public void removeTourist(Tourist tourist) {
         data.tourists.remove(tourist);
@@ -202,9 +201,9 @@ public class UserDatabase {
     }
 
     /**
-     * Supprime définitivement un Gestionnaire de la base de données et met à jour le fichier.
-     * La suppression se base sur la méthode equals() (via l'ID du compte).
-     * * @param manager Le compte Manager à supprimer.
+     * Permanently removes a Manager from the database and updates the file.
+     * Removal is based on the equals() method (via account ID).
+     * @param manager The Manager account to remove.
      */
     public void removeManager(Manager manager) {
         data.managers.remove(manager);
@@ -212,24 +211,24 @@ public class UserDatabase {
     }
 
     /**
-     * Récupère la liste de tous les touristes inscrits.
-     * * @return Une liste contenant les objets Tourist.
+     * Retrieves the list of all registered tourists.
+     * @return A list containing Tourist objects.
      */
     public List<Tourist> getTourists() {
         return data.tourists;
     }
 
     /**
-     * Récupère la liste de tous les gestionnaires inscrits.
-     * * @return Une liste contenant les objets Manager.
+     * Retrieves the list of all registered managers.
+     * @return A list containing Manager objects.
      */
     public List<Manager> getManagers() {
         return data.managers;
     }
     
     /**
-     * Fusionne les listes des touristes et des managers pour renvoyer l'intégralité des utilisateurs.
-     * * @return Une liste polymorphique contenant tous les comptes (Account) de l'application.
+     * Merges tourist and manager lists to return all users.
+     * @return A polymorphic list containing all Account objects in the application.
      */
     public List<Account> getAllAccounts() {
         List<Account> allAccounts = new ArrayList<>();
@@ -239,11 +238,11 @@ public class UserDatabase {
     }
 
     /**
-     * Processus central d'authentification.
-     * Parcourt la base de données pour trouver un compte correspondant aux identifiants saisis.
-     * * @param username Le nom d'utilisateur saisi.
-     * @param pwd Le mot de passe en clair saisi.
-     * @return L'instance du compte (Account) connecté si succès, ou null si les identifiants sont incorrects.
+     * Core authentication process.
+     * Scans the database to find an account matching the entered credentials.
+     * @param username The entered username.
+     * @param pwd The entered plain-text password.
+     * @return The authenticated Account instance if successful, or null if the credentials are incorrect.
      */
     public Account authenticate(String username, String pwd) {
         for (Account account : getAllAccounts()) {

@@ -8,8 +8,8 @@ import java.util.HashSet;
 import fr.flowly.geometry.Point;
 
 /**
- * Représente un compte de type Touriste.
- * Un touriste peut gérer des favoris, un historique de navigation 
+ * Represents a Tourist account.
+ * A tourist can manage favorites and a navigation history.
  */
 public class Tourist extends Account {
 	
@@ -18,11 +18,11 @@ public class Tourist extends Account {
 	//private static int max = 10;
 	
 	/**
-     * Constructeur d'un compte Touriste.
-     * * @param id L'identifiant unique du touriste.
-     * @param username Le nom d'utilisateur.
-     * @param pwd Le mot de passe (sera haché).
-     * @param email L'adresse email.
+     * Creates a Tourist account.
+     * @param id The unique identifier for the tourist.
+     * @param username The username.
+     * @param pwd The password (will be hashed).
+     * @param email The email address.
 	 * @throws InvalidPasswordException 
      */
     public Tourist(int id, String username, String pwd, String email) throws InvalidPasswordException{
@@ -65,9 +65,8 @@ public class Tourist extends Account {
      */
     
     /**
-     * Calcule et affiche un itinéraire intelligent conçu pour éviter les zones 
-     * à forte densité de population.
-     * Cette fonctionnalité est exclusive aux utilisateurs de type Touriste.
+     * Computes and displays an intelligent route designed to avoid high-density crowd areas.
+     * This feature is exclusive to Tourist users.
      */
     public void calculateDensityAwareRoute() {
         System.out.println("Calcul d'un trajet évitant la foule " + username);
