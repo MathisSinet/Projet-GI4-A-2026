@@ -2,7 +2,10 @@ package fr.flowly.viewcontroller;
 
 import fr.flowly.AppContext;
 import fr.flowly.core.MapManager;
+import fr.flowly.user.SessionManager;
 import fr.flowly.user.UserDatabase;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 
 /**
  * Base JavaFX controller
@@ -36,10 +39,43 @@ public abstract class BaseController {
     }
 
     /**
+     * Returns the session manager
+     * @return the session manager
+     */
+    protected SessionManager getSessionManager() {
+        return app.getSessionManager();
+    }
+
+    /**
      * Switches the view
      * @param pageName ressource name of the new view
      */
     protected void switchTo(String pageName) {
         app.getNavigationManager().switchTo(pageName);
+    }
+
+    /**
+     * Create and shows an alert
+     * @param type alert type
+     * @param title alert title
+     * @param headerText alert header text
+     * @param contentText alert content text
+     */
+    protected void createAndShowAlert(AlertType type, String title, String headerText, String contentText) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(headerText);
+        alert.setContentText(contentText);
+        alert.showAndWait();
+    }
+
+    /**
+     * Create and shows an alert
+     * @param type alert type
+     * @param title alert title
+     * @param headerText alert header text
+     */
+    protected void createAndShowAlert(AlertType type, String title, String headerText) {
+        createAndShowAlert(type, title, headerText, "");
     }
 }

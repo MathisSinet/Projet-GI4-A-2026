@@ -1,6 +1,5 @@
 
 .form-heading {
-    -fx-font-family: inherit;
     -fx-font-size: 18px;
     -fx-font-weight: bold;
     -fx-text-fill: #f4f1ea;
@@ -9,9 +8,8 @@
 
 .login-input {
     -fx-background-color: -fx-base; 
-    -fx-text-fill: -fx-text;
+    -fx-text-fill: rgba(0, 0, 0, 0.8);
     -fx-prompt-text-fill: -fx-text;
-    -fx-font-family: inherit;
     -fx-font-size: 16px; 
     -fx-font-weight: bold;
  
@@ -29,7 +27,6 @@
 .link-button {
     -fx-background-color: transparent;
     -fx-text-fill: #f4f1ea;
-    -fx-font-family: inherit;
     -fx-font-size: 16px;
     -fx-cursor: hand;
     -fx-padding: 10 0 0 0;
@@ -42,7 +39,6 @@
 .primary-button {
     -fx-background-color: rgba(255, 255, 255, 0.25); 
     -fx-text-fill: black;
-    -fx-font-family: inherit;
     -fx-font-size: 16px;
     -fx-font-weight: bold;
     -fx-background-radius: 35; 
@@ -70,7 +66,6 @@
 .segmented-button {
     -fx-background-color: transparent; 
     -fx-text-fill: #ffffff;
-    -fx-font-family: inherit;
     -fx-font-size: 16px; 
     -fx-font-weight: bold;
     -fx-min-width: 175; /* 350px/2 */

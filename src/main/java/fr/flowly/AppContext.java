@@ -1,6 +1,7 @@
 package fr.flowly;
 
 import fr.flowly.geometry.Point;
+import fr.flowly.user.SessionManager;
 import fr.flowly.user.UserDatabase;
 import fr.flowly.core.MapManager;
 
@@ -19,6 +20,10 @@ public class AppContext {
      */
     private final MapManager mapManager;
     /**
+     * Session manager
+     */
+    private final SessionManager sessionManager;
+    /**
      * Navigation manager
      */
     private NavigationManager navigationManager;
@@ -29,6 +34,7 @@ public class AppContext {
     public AppContext() {
         this.db = new UserDatabase();
         this.mapManager = new MapManager(new Point(135.70, 34.95), new Point(0.12, 0.12));
+        this.sessionManager = SessionManager.getInstance();
         try { 
             mapManager.bulkImportSites(DEFAULT_SITES);
             mapManager.addRandomTourists(5);
@@ -53,6 +59,14 @@ public class AppContext {
      */
     public MapManager getMapManager() {
         return mapManager;
+    }
+
+    /**
+     * Returns the session manager
+     * @return the session manager
+     */
+    public SessionManager getSessionManager() {
+        return sessionManager;
     }
 
     /**

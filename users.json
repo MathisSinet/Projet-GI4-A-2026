@@ -2,6 +2,6 @@
   "tourists": [
   ],
   "managers": [
-    {"type":"MUNICIPALITY","id":2,"username":"MairieParis","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$i/TwcglZPvAsXx4dDVxZWg$dZCS+r87JK7y4O4R5xL/ITZL8k9HgO08kzUKuGSmzH8","email":"contact@paris.fr"}
+    {"type":"MUNICIPALITY","id":2,"username":"MairieParis","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$mmWWqVVgT56YCQo+4UfNZg$9BW2uWI2qBIOJqG9MVUsFuPC2U7U2JuoIVdsaB2NVEU","email":"contact@paris.fr"}
   ]
 }

@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml"
-           fx:controller="fr.flowly.MainController">
+           fx:controller="fr.flowly.viewcontroller.LoginController">
     
     <stylesheets>
         <URL value="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" />
@@ -40,13 +40,13 @@
                 
                 <Label text="Log In" styleClass="form-heading"/>
                 
-                <TextField promptText="Email" fx:id="usernameField" styleClass="login-input"/>
+                <TextField promptText="Username" fx:id="usernameField" styleClass="login-input"/>
                 
                 <PasswordField promptText="Password" fx:id="passwordField" styleClass="login-input"/>
                 
                 <Button text="Log In" fx:id="loginButton" onAction="#login" styleClass="primary-button"/>
                 
-                <Button text="No account? Sign Up" fx:id="noAccountButton" onAction="#goAsVisitor" styleClass="link-button"/>
+                <Button text="No account? Sign Up" fx:id="noAccountButton" onAction="#goSignUp" styleClass="link-button"/>
                 
             </VBox>
         </bottom>

@@ -4,7 +4,6 @@ import java.util.function.UnaryOperator;
 
 import fr.flowly.AppContext;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.control.Alert.AlertType;
@@ -54,18 +53,10 @@ public class DebugController extends BaseController {
         try {
             String fileName = sitesFilenameField.getText();
             getMapManager().bulkImportSites(fileName);
-
-            Alert alert = new Alert(AlertType.INFORMATION);
-            alert.setTitle("Success");
-            alert.setHeaderText("Sites imported successfully");
-            alert.showAndWait();
+            createAndShowAlert(AlertType.INFORMATION, "Success", "Sites imported successfully");
         }
         catch (java.io.IOException e) {
-            Alert alert = new Alert(AlertType.WARNING);
-            alert.setTitle("Warning");
-            alert.setHeaderText("Could not import sites");
-            alert.setContentText(e.getMessage());
-            alert.showAndWait();
+            createAndShowAlert(AlertType.WARNING, "Warning", "Could not import sites", e.getMessage());
         }
     }
 }

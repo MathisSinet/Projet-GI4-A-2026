@@ -4,68 +4,42 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Alert.AlertType;
 import fr.flowly.user.Account;
-import fr.flowly.user.SessionManager;
 import fr.flowly.AppContext;
 
-public class LoginController {
-   
-	@FXML
-	private TextField usernameField;
-	@FXML
-	private PasswordField passwordField;
-	
-	@FXML
-	private Button loginButton;
-	@FXML
-	private Button noAccountButton;
-	
-	private SessionManager sm;
-	private AppContext ap;
+public class LoginController extends BaseController {
+	@FXML private TextField usernameField;
+	@FXML private PasswordField passwordField;
+	@FXML private Button loginButton;
+	@FXML private Button noAccountButton;
 
-
-    public LoginController() {
-    	this.sm = SessionManager.getInstance();
-    }
-
-    public void setApp(AppContext ap) {
-        this.ap = ap;
+    public LoginController(AppContext app) {
+    	super(app);
     }
     
     @FXML
     public void login() {
-    	
     	if(usernameField.getText().isBlank() || passwordField.getText().isBlank()) {
-    		System.out.println("remplir les champs");
+    		createAndShowAlert(AlertType.WARNING, "Erreur", "Please fill both fields");
     		return;
     	}
     	
-    	Account account = ap.getDB().authenticate(usernameField.getText(), passwordField.getText());
+    	Account account = getDB().authenticate(usernameField.getText(), passwordField.getText());
     	
     	if(account != null) {
-    		sm.loginUser(account);
-    		ap.getNavigationManager().switchTo("explore.fxml");
-    	}else {
-    		System.out.println("nom utilisateur ou mot de passe incorrecte");
+    		getSessionManager().loginUser(account);
+    		switchTo("explore.fxml");
+    	} else {
     		passwordField.clear();
     		usernameField.clear();
+			createAndShowAlert(AlertType.WARNING, "Erreur", "Invalid username or password");
     		return;
     	}
     }
-    
-    @FXML
-    public void logout() {
-    	if(sm.isUserConnected()) {
-    		sm.logoutUser();
-        	ap.getNavigationManager().switchTo("register-choice.fxml");
-    	}
-    }
-    
-    @FXML
-    public void goAsVisitor() {
-    	sm.logoutUser();
-    	ap.getNavigationManager().switchTo("explore.fxml");
-    }
-    
-   
+
+	@FXML
+	public void goSignUp() {
+		switchTo("register-choice.fxml");
+	}
 }

@@ -65,4 +65,30 @@ public class SessionManager {
     public boolean isUserConnected() {
         return this.currentUser != null;
     }
+
+    public boolean isTouristConnected() {
+        return isUserConnected() && (getCurrentUser() instanceof Tourist);
+    }
+
+    public boolean isManagerConnected() {
+        return isUserConnected() && (getCurrentUser() instanceof Manager);
+    }
+
+    public boolean isAdminConnected() {
+        return isUserConnected() && getCurrentUser().getUsername().equals("admin");
+    }
+
+    public Tourist getTourist() {
+        if (isTouristConnected()) {
+            return (Tourist) getCurrentUser();
+        }
+        return null;
+    }
+
+    public Manager getManager() {
+        if (isManagerConnected()) {
+            return (Manager) getCurrentUser();
+        }
+        return null;
+    }
 }

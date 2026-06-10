@@ -21,6 +21,7 @@ public class ManagerReferenceController extends BaseController{
 	
 	@FXML
 	public void initialize() {
+		// TODO
 		locationsComboBox.setItems(FXCollections.observableArrayList(
 			"Location 1 (Lat: 35.6762, Lon: 145.1325)",
 			"Location 2 (Lat: 35.1235, Lon: 139.1458)",
