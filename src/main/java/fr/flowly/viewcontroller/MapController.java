@@ -27,10 +27,12 @@ public class MapController extends BaseController {
     
     @FXML private Button explorerButton;
     @FXML private Button delaunayToggle;
+    @FXML private Button linkToggle;
     @FXML private TextField searchField;
     
     private MapView mapView;
     private DelaunayLayer delaunayLayer;
+    private LineLayer lineLayer;
 
     public MapController(AppContext app) {
         super(app);
@@ -51,15 +53,21 @@ public class MapController extends BaseController {
         VoronoiLayer voronoiLayer = new VoronoiLayer();
         TouristLayer touristLayer = new TouristLayer();
         delaunayLayer = new DelaunayLayer();
+        lineLayer = new LineLayer();
         delaunayLayer.setVisible(false);
+        lineLayer.setVisible(false);
+
+        linkToggle.setVisible(getSessionManager().isAdminConnected());
 
         // 3. Load items
         bubbleLayer.loadItems(getMapManager());
         voronoiLayer.loadItems(getMapManager());
         touristLayer.loadItems(getMapManager());
         delaunayLayer.loadItems(getMapManager());
+        lineLayer.loadItems(getMapManager());
 
         // 4. Add layers
+        mapView.addLayer(lineLayer);
         mapView.addLayer(bubbleLayer);
         mapView.addLayer(voronoiLayer);
         mapView.addLayer(delaunayLayer);
@@ -86,7 +94,7 @@ public class MapController extends BaseController {
     }
     
     /**
-     * Handles the click event on the Explorer button to navigate to the exploration view.
+     * Handles the click event on the Delaunay button.
      * * @param event the action event triggered by the button click
      */
     @FXML
@@ -99,6 +107,23 @@ public class MapController extends BaseController {
             }
         } else {
             delaunayToggle.getStyleClass().remove("toggle-button-active");
+        }
+    }
+
+    /**
+     * Handles the click event on the Line button.
+     * * @param event the action event triggered by the button click
+     */
+    @FXML
+    private void handleLinkToggleAction(ActionEvent event) {
+        boolean visible = !lineLayer.isVisible();
+        lineLayer.setVisible(visible);
+        if (visible) {
+            if (!linkToggle.getStyleClass().contains("toggle-button-active")) {
+                linkToggle.getStyleClass().add("toggle-button-active");
+            }
+        } else {
+            linkToggle.getStyleClass().remove("toggle-button-active");
         }
     }
 
