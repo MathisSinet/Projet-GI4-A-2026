@@ -44,6 +44,15 @@ public class Point {
     }
 
     /**
+     * Computes magnitude (length) of the relative magnitude vector represented
+     * by this instance.
+     * @return magnitude of the vector
+     */
+    public double magnitude() {
+        return inner.magnitude();
+    }
+
+    /**
      * Returns a point with the coordinates of the specified point added to the
      * coordinates of this point.
      * @param p2 the point whose coordinates are to be added

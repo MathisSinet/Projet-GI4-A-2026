@@ -17,7 +17,7 @@ public class VoronoiGenerator {
     /**
      * Voronoi polygons for each site
      */
-    private final HashMap<Point, ArrayList<Point>> polygons;
+    private final HashMap<Point, List<Point>> polygons;
     /**
      * Bottom left corner of the map
      */
@@ -31,7 +31,7 @@ public class VoronoiGenerator {
      * Returns the generated polygons
      * @return the generated polygons
      */
-    public HashMap<Point, ArrayList<Point>> getPolygons() {
+    public HashMap<Point, List<Point>> getPolygons() {
         return polygons;
     }
 
@@ -119,6 +119,43 @@ public class VoronoiGenerator {
         return ret;
     }
 
+    private List<Point> fitPolygon(final List<Point> polygon) {
+        if (polygon.isEmpty()) {
+            return new ArrayList<>();
+        }
+        final List<Point> newPolygon = new ArrayList<>();
+        int startIndex = 0;
+        while (!isInside(polygon.get(startIndex))) {
+            startIndex = (startIndex + 1) % polygon.size();
+        }
+        int currentIndex = startIndex;
+        Point firstIntercept = null;
+        do {
+            final int nextIndex = (currentIndex + 1) % polygon.size();
+            final Point currentPoint = polygon.get(currentIndex);
+            final Point nextPoint = polygon.get(nextIndex);
+
+            if (isInside(currentPoint) && isInside(nextPoint)) {
+                newPolygon.add(currentPoint);
+            }
+            else if (isInside(currentPoint)) {
+                newPolygon.add(currentPoint);
+                firstIntercept = calculateEdgeIntercept(currentPoint, nextPoint.subtract(currentPoint));
+                newPolygon.add(firstIntercept);
+            }
+            else if (isInside(nextPoint)) {
+                final Point secondIntercept = calculateEdgeIntercept(nextPoint, currentPoint.subtract(nextPoint));
+                closePolygon(firstIntercept, secondIntercept, newPolygon);
+                newPolygon.add(secondIntercept);
+            }
+
+            currentIndex = nextIndex;
+        }
+        while (currentIndex != startIndex);
+
+        return newPolygon;
+    }
+
     /**
      * Closes a polygon
      * @param currentPoint first point of the segment to close
@@ -130,12 +167,13 @@ public class VoronoiGenerator {
         final int goalBorder = getBorderId(goalPoint);
 
         while (currentBorder != goalBorder) {
-            polygon.add(switch (currentBorder) {
+            final Point toAdd = switch (currentBorder) {
                 case 0 -> mapCorner.add(new Point(mapSize.getX(), 0));
                 case 1 -> mapCorner.add(mapSize);
                 case 2 -> mapCorner.add(new Point(0, mapSize.getY()));
                 default -> mapCorner;
-            });
+            };
+            polygon.add(toAdd);
             currentBorder = (currentBorder + 1) % 4;
         }
     }
@@ -146,7 +184,7 @@ public class VoronoiGenerator {
      * @param triangles Adjacent Delaunay triangles
      * @return the Voronoi polygon for the site
      */
-    private ArrayList<Point> voronoiPolygon(Point site, ArrayList<DelaunayTriangle> triangles) {
+    private List<Point> voronoiPolygon(Point site, ArrayList<DelaunayTriangle> triangles) {
         if (triangles.size() == 0) return new ArrayList<>();
 
         // First, we "sort" the triangles
@@ -187,8 +225,8 @@ public class VoronoiGenerator {
             final Point firstMP = site.midpoint(start);
             final Point firstVec = start.subtract(site);
             final Point firstNormal = new Point(firstVec.getY(), -firstVec.getX());
-            final Point firstEdgePoint = calculateEdgeIntercept(firstMP, firstNormal);
-            polygon.add(firstEdgePoint);
+            final Point firstPoint = firstMP.add(firstNormal.multiply(100 * Math.max(mapSize.getX(), mapSize.getY()) / (firstNormal.magnitude() + 1)));
+            polygon.add(firstPoint);
 
             Point currentPoint = start;
             while (true) {
@@ -204,13 +242,13 @@ public class VoronoiGenerator {
             final Point lastMP = site.midpoint(currentPoint);
             final Point lastVec = currentPoint.subtract(site);
             final Point lastNormal = new Point(-lastVec.getY(), lastVec.getX());
-            final Point lastEdgePoint = calculateEdgeIntercept(lastMP, lastNormal);
-            polygon.add(lastEdgePoint);
+            final Point lastPoint = lastMP.add(lastNormal.multiply(100 * Math.max(mapSize.getX(), mapSize.getY()) / (lastNormal.magnitude() + 1)));
+            polygon.add(lastPoint);
 
-            closePolygon(lastEdgePoint, firstEdgePoint, polygon);
+            closePolygon(lastPoint, firstPoint, polygon);
         }
 
-        return polygon;
+        return fitPolygon(polygon);
     }
 
     /**
