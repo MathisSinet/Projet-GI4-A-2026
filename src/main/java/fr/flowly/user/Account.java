@@ -30,7 +30,7 @@ public abstract class Account {
      * @param email The user's email address.
      * @throws InvalidPasswordException 
      */
-    public Account(int id, String username, String pwd, String email) throws InvalidPasswordException{
+    public Account(int id, String username, String pwd, String email) throws InvalidPasswordException {
     	this.id = id;
         this.username = username;
         setPwd(pwd);
@@ -119,7 +119,7 @@ public abstract class Account {
      * @return true if the password is strong, false otherwise.
      */
     public boolean validPwd(String password) {
-    	String pattern = "^.*(?=.{8,})(?=..*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=]).*$";
+    	String pattern = "^.*(?=.{8,})(?=..*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!?\\/\\\\|]).*$";
     	return password.matches(pattern);
     }
     

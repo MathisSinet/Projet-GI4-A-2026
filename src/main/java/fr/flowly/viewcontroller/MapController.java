@@ -38,14 +38,11 @@ public class MapController extends BaseController {
     private TouristLayer touristLayer;
     private DelaunayLayer delaunayLayer;
     private LineLayer lineLayer;
-    
-    private AppContext localApp;
 
     private boolean dragMode;
 
     public MapController(AppContext app) {
         super(app);
-        this.localApp = app;
     }
 
     public boolean isDragModeActive() {
@@ -217,36 +214,4 @@ public class MapController extends BaseController {
             delay.play();
         }
     }
-    
-    @FXML
-    public void handleProfilAction() {
-    	
-    	fr.flowly.user.Account currentUser = this.localApp.getConnectedAccount();
-    	
-    	if (currentUser == null) {
-    		
-    		System.out.println("Vous n'êtes pas connecté");
-    		switchTo("register_choice.fxml");
-    	}
-    	else if (currentUser instanceof fr.flowly.user.Manager) {
-    		switchTo("manager_profil.fxml");
-    	}
-    	else {
-    		switchTo("user_profil.fxml");
-    	}
-    }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
 }

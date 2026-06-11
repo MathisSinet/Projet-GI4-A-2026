@@ -7,6 +7,7 @@
 package fr.flowly;
 
 import fr.flowly.user.Account;
+import fr.flowly.user.InvalidPasswordException;
 import fr.flowly.user.Manager;
 import fr.flowly.user.ManagerType;
 import fr.flowly.user.Tourist;
@@ -27,7 +28,7 @@ public class Main {
         try {
             System.out.println("Tentative de création d'un touriste avec un mot de passe trop simple ('123')...");
             new Tourist(99, "Tricheur", "123", "trich@mail.com");
-        } catch (RuntimeException e) {
+        } catch (InvalidPasswordException e) {
             System.out.println("✅ Succès du test : L'application a bien bloqué le mot de passe. Erreur : " + e.getMessage());
         }
 
@@ -57,7 +58,7 @@ public class Main {
             Tourist doublon = new Tourist(3, "alicetourist", "Mdp@98765", "autre@mail.com");
             db.addTourist(doublon);
             System.out.println("❌ Échec du test : Le doublon a été accepté !");
-        } catch (IllegalArgumentException e) {
+        } catch (Exception e) {
             System.out.println("✅ Succès du test : Le doublon a été rejeté ! Erreur : " + e.getMessage());
         }
 
@@ -108,7 +109,13 @@ public class Main {
         System.out.println("\n--- TEST 6 : Suppression avec un objet recréé (Validation de equals) ---");
         // On crée un faux objet à la volée qui a juste le même ID qu'Alice (ID = 1)
         System.out.println("Création d'une instance temporaire ciblant l'ID 1 d'Alice...");
-        Tourist fakeObjectForDeletion = new Tourist(1, "FauxNom", "Mdp@11111", "faux@mail.com");
+        Tourist fakeObjectForDeletion;
+        try {
+            fakeObjectForDeletion = new Tourist(1, "FauxNom", "Mdp@11111", "faux@mail.com");
+        }
+        catch (InvalidPasswordException e) {
+            throw new RuntimeException(e);
+        };
 
         System.out.println("Nombre de touristes avant suppression : " + db.getTourists().size());
         db.removeTourist(fakeObjectForDeletion); // Devrait supprimer Alice grâce au equals() basé sur l'ID !

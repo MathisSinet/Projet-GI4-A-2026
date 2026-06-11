@@ -129,7 +129,7 @@
                         </graphic>
                     </Button>
                     
-                    <Button onAction="#handleProfilAction" styleClass="nav-item">
+                    <Button onAction="#handleProfileAction" styleClass="nav-item">
 					    <graphic>
 					        <VBox alignment="CENTER" spacing="2.0">
 					            <Label text="🔑"/>

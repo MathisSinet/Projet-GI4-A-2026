@@ -41,7 +41,7 @@ public class LoginController extends BaseController {
 
 	@FXML
 	public void goSignUp() {
-		switchTo("register-choice.fxml");
+		switchTo("register_choice.fxml");
 	}
 	
 	@FXML

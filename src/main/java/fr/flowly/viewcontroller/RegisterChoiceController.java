@@ -24,7 +24,7 @@ public class RegisterChoiceController extends BaseController {
 	
 	@FXML
 	private void handleBackToLoginAction(ActionEvent event) {
-		switchTo("Onboarding.fxml");
+		switchTo("login.fxml");
 	}
 
 }

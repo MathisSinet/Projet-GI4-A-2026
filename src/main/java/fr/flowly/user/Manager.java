@@ -21,7 +21,7 @@ public class Manager extends Account {
      * @param type The manager's organization type (MUNICIPALITY, BUSINESS, STATE).
      * @throws InvalidPasswordException 
      */
-    public Manager(int id, String username, String pwd, String email, ManagerType type) throws InvalidPasswordException{
+    public Manager(int id, String username, String pwd, String email, ManagerType type) throws InvalidPasswordException {
         super(id, username, pwd, email);
         this.type = type;
     }

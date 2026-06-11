@@ -1,43 +1,67 @@
 package fr.flowly.viewcontroller;
 
 import fr.flowly.AppContext;
+import fr.flowly.user.InvalidPasswordException;
+import fr.flowly.user.Tourist;
+import fr.flowly.user.UsernameExistsException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.PasswordField;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.TextField;
 
 public class SignupTouristController extends BaseController {
-	
-    private AppContext localApp;
-
     @FXML private TextField usernameField;
+    @FXML private TextField emailField;
     @FXML private TextField passwordField;
     
-
     public SignupTouristController(AppContext app) {
         super(app);
-        this.localApp = app;
     }
-
     
     @FXML
     private void handleSignupAction(ActionEvent event) {
-    	
-    	
-    	String securePassword = (passwordField != null && !passwordField.getText().isEmpty())
-    							? passwordField.getText()
-    							: "Azertyuiop&*95";
-        fr.flowly.user.Tourist newTourist = new fr.flowly.user.Tourist(
-            2, 
-            "MonTourist", 
-            securePassword, 
-            "tourist@flowly.fr"
-        );
+    	Tourist newTourist;
 
-        this.localApp.setConnectedAccount(newTourist);
+        if (usernameField.getText().isBlank() 
+            || passwordField.getText().isBlank() 
+            || emailField.getText().isBlank()
+        ) {
+            return;
+        }
+
+        try {
+            newTourist = new Tourist(
+                getDB().generateNextId(), 
+                usernameField.getText(), 
+                passwordField.getText(), 
+                emailField.getText()
+            );
+        }
+        catch (InvalidPasswordException e) {
+            createAndShowAlert(
+                AlertType.WARNING, 
+                "Error", 
+                "Invalid password", 
+                "Please choose a more secure password"
+            );
+            return;
+        };
+
+        try {
+            getDB().addTourist(newTourist);
+        }
+        catch (UsernameExistsException e) {
+            createAndShowAlert(
+                AlertType.WARNING, 
+                "Error", 
+                "Username already exists", 
+                "Please choose a different username"
+            );
+            return;
+        }
+        getSessionManager().loginUser(newTourist);
         switchTo("user_profile.fxml");
     }
-    
     
     @FXML
     private void handleBackAction(ActionEvent event) {

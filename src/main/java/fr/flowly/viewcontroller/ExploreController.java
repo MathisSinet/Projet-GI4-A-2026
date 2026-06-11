@@ -11,8 +11,6 @@ import javafx.scene.control.Button;
 public class ExploreController extends BaseController {
 
     @FXML private Button homeButton;
-    
-    private AppContext localApp;
 
     /**
      * Initializes the controller with the application context.
@@ -20,7 +18,6 @@ public class ExploreController extends BaseController {
      */
     public ExploreController(AppContext app) {
         super(app);
-        this.localApp = app;
     }
 
     /**
@@ -31,21 +28,5 @@ public class ExploreController extends BaseController {
     private void handleHomeAction(ActionEvent event) {
         // Switch back to the main map screen
         switchTo("map_city.fxml");
-    }
-    
-    @FXML
-    private void handleProfilAction() {
-        System.out.println("[Explore -> Profil] Clic détecté.");
-        
-        fr.flowly.user.Account currentUser = this.localApp.getConnectedAccount();
-        
-        if (currentUser == null) {
-            System.out.println("Vous n'êtes pas connecté. Redirection choix inscription.");
-            switchTo("register_choice.fxml"); 
-        } else if (currentUser instanceof fr.flowly.user.Manager) {
-            switchTo("manager_profile.fxml");
-        } else {
-            switchTo("user_profile.fxml");
-        }
     }
 }

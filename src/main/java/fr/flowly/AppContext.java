@@ -27,9 +27,6 @@ public class AppContext {
      * Navigation manager
      */
     private NavigationManager navigationManager;
-    
-    
-    private fr.flowly.user.Account connectedAccount;
 
     /**
      * Initializes the context of the app
@@ -87,15 +84,5 @@ public class AppContext {
      */
     public void setNavigationManager(NavigationManager navigationManager) {
         this.navigationManager = navigationManager;
-    }
-    
-    
-    public fr.flowly.user.Account getConnectedAccount(){
-    	return this.connectedAccount;
-    }
-    
-    
-    public void setConnectedAccount(fr.flowly.user.Account account) {
-    	this.connectedAccount = account;
     }
 }

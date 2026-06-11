@@ -4,6 +4,7 @@ import fr.flowly.AppContext;
 import fr.flowly.core.MapManager;
 import fr.flowly.user.SessionManager;
 import fr.flowly.user.UserDatabase;
+import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 
@@ -77,5 +78,18 @@ public abstract class BaseController {
      */
     protected void createAndShowAlert(AlertType type, String title, String headerText) {
         createAndShowAlert(type, title, headerText, "");
+    }
+
+    @FXML
+    private void handleProfileAction() {
+        if (!getSessionManager().isUserConnected()) {
+            switchTo("login.fxml"); 
+        } else if (getSessionManager().isAdminConnected()) {
+            switchTo("debug.fxml");
+        } else if (getSessionManager().isManagerConnected()) {
+            switchTo("manager_profile.fxml");
+        } else {
+            switchTo("user_profile.fxml");
+        }
     }
 }

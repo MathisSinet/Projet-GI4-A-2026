@@ -161,9 +161,10 @@ public class UserDatabase {
      * @param tourist The Tourist object to register.
      * @throws IllegalArgumentException If the chosen username is already in use.
      */
-    public void addTourist(Tourist tourist) {
+    public void addTourist(Tourist tourist) 
+    throws UsernameExistsException {
         if (usernameExists(tourist.getUsername())) {
-            throw new IllegalArgumentException("Le nom d'utilisateur existe déjà !");
+            throw new UsernameExistsException("An account already exists with that username");
         }
         data.tourists.add(tourist);
         saveData();
@@ -174,9 +175,10 @@ public class UserDatabase {
      * @param manager The Manager object to register.
      * @throws IllegalArgumentException If the chosen username is already in use.
      */
-    public void addManager(Manager manager) {
+    public void addManager(Manager manager) 
+    throws UsernameExistsException {
         if (usernameExists(manager.getUsername())) {
-            throw new IllegalArgumentException("Le nom d'utilisateur existe déjà !");
+            throw new UsernameExistsException("An account already exists with that username");
         }
         data.managers.add(manager);
         saveData();

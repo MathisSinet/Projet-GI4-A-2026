@@ -18,7 +18,7 @@ public class Tourist extends Account {
      * @param email The email address.
 	 * @throws InvalidPasswordException 
      */
-    public Tourist(int id, String username, String pwd, String email) throws InvalidPasswordException{
+    public Tourist(int id, String username, String pwd, String email) throws InvalidPasswordException {
     	super(id, username, pwd, email); 
     }
     

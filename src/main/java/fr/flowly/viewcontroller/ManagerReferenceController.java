@@ -9,7 +9,7 @@ import javafx.scene.control.TextField;
 
 
 
-public class ManagerReferenceController extends BaseController{
+public class ManagerReferenceController extends BaseController {
 	
 	@FXML private ComboBox<String> locationsComboBox;
 	@FXML private TextField locationNameField;
