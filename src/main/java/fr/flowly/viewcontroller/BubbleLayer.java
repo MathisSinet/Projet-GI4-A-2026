@@ -49,7 +49,6 @@ public class BubbleLayer extends MapLayer {
 
         points.add(point);
         
-<<<<<<< HEAD
         // Determine base color according to capacity thresholds
         final Color baseColor;
         double occupancy = 0.0;
@@ -70,12 +69,6 @@ public class BubbleLayer extends MapLayer {
         // Create bubble in pure JavaFX
         Circle circle = new Circle(10);
         circle.setFill(baseColor);
-=======
-        // Create bubble in pure JavaFX
-        Circle circle = new Circle(10);
-        circle.setUserData(point);
-        circle.setFill(Color.web("#7cd399"));
->>>>>>> 3f8219e97d0b01e9f16d900b32d483f24f416025
         circle.setStroke(Color.web("#1e3d2f"));
         circle.setStrokeWidth(2);
 
@@ -94,13 +87,9 @@ public class BubbleLayer extends MapLayer {
         });
 
         circle.setOnMouseExited(event -> {
-<<<<<<< HEAD
-            circle.setFill(baseColor); 
-            if (mainController != null) {
-=======
+            circle.setFill(baseColor);
             if (!mainController.isDragModeActive()) {
-                circle.setFill(Color.web("#7cd399")); 
->>>>>>> 3f8219e97d0b01e9f16d900b32d483f24f416025
+                circle.setFill(baseColor); 
                 mainController.hidePopup(); 
             }
         });
