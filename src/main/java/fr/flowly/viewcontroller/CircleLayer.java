@@ -35,6 +35,8 @@ public class CircleLayer extends MapLayer {
         triangles.add(triangle);
 
         Circle centerDot = new Circle(5);
+        centerDot.setCenterX(0);
+        centerDot.setCenterY(0);
         centerDot.setFill(Color.web("#9ca3af"));
         centerDot.setStroke(Color.web("#6b7280"));
         centerDot.setStrokeWidth(1.5);
@@ -42,6 +44,8 @@ public class CircleLayer extends MapLayer {
         centerDot.setPickOnBounds(false);
 
         Circle circumcircle = new Circle();
+        circumcircle.setCenterX(0);
+        circumcircle.setCenterY(0);
         circumcircle.setFill(Color.TRANSPARENT);
         circumcircle.setStroke(Color.web("#9ca3af"));
         circumcircle.setStrokeWidth(1.5);
@@ -92,23 +96,45 @@ public class CircleLayer extends MapLayer {
                 continue;
             }
 
-            Point2D radiusPoint = getMapPoint(triangle.getCenter().getY() + triangle.getRadius(), triangle.getCenter().getX());
-            if (radiusPoint == null) {
+            // Sample a few points on the circumcircle in geographic coordinates,
+            // then use the average pixel distance to compute the display radius.
+            double centerLon = triangle.getCenter().getX();
+            double centerLat = triangle.getCenter().getY();
+            double radius = triangle.getRadius();
+
+            int sampleCount = 8;
+            double totalPixelRadius = 0;
+            int validSamples = 0;
+            for (int sample = 0; sample < sampleCount; sample++) {
+                double theta = 2 * Math.PI * sample / sampleCount;
+                double sampleLon = centerLon + radius * Math.cos(theta);
+                double sampleLat = centerLat + radius * Math.sin(theta);
+                Point2D samplePixel = getMapPoint(sampleLat, sampleLon);
+                if (samplePixel == null) {
+                    continue;
+                }
+                totalPixelRadius += centerMapPoint.distance(samplePixel);
+                validSamples++;
+            }
+
+            if (validSamples < 4) {
                 triangleGroup.setVisible(false);
                 continue;
             }
 
-            double pixelRadius = Math.abs(radiusPoint.getY() - centerMapPoint.getY());
+            double pixelRadius = totalPixelRadius / validSamples;
             if (Double.isNaN(pixelRadius) || pixelRadius <= 0) {
                 triangleGroup.setVisible(false);
                 continue;
             }
 
             triangleGroup.setVisible(true);
-            centerDot.setTranslateX(centerMapPoint.getX());
-            centerDot.setTranslateY(centerMapPoint.getY());
-            circumcircle.setCenterX(centerMapPoint.getX());
-            circumcircle.setCenterY(centerMapPoint.getY());
+            triangleGroup.setTranslateX(centerMapPoint.getX());
+            triangleGroup.setTranslateY(centerMapPoint.getY());
+            centerDot.setCenterX(0);
+            centerDot.setCenterY(0);
+            circumcircle.setCenterX(0);
+            circumcircle.setCenterY(0);
             circumcircle.setRadius(pixelRadius);
         }
     }
