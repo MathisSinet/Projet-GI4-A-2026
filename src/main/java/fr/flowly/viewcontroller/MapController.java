@@ -28,14 +28,25 @@ public class MapController extends BaseController {
     @FXML private Button explorerButton;
     @FXML private Button delaunayToggle;
     @FXML private Button linkToggle;
+    @FXML private Button dragToggle;
+
     @FXML private TextField searchField;
     
     private MapView mapView;
+    private BubbleLayer bubbleLayer;
+    private VoronoiLayer voronoiLayer;
+    private TouristLayer touristLayer;
     private DelaunayLayer delaunayLayer;
     private LineLayer lineLayer;
 
+    private boolean dragMode;
+
     public MapController(AppContext app) {
         super(app);
+    }
+
+    public boolean isDragModeActive() {
+        return dragMode;
     }
 
     @FXML
@@ -49,22 +60,19 @@ public class MapController extends BaseController {
         
 
         // 2. Create layers
-        BubbleLayer bubbleLayer = new BubbleLayer(this);
-        VoronoiLayer voronoiLayer = new VoronoiLayer();
-        TouristLayer touristLayer = new TouristLayer();
+        bubbleLayer = new BubbleLayer(this);
+        voronoiLayer = new VoronoiLayer();
+        touristLayer = new TouristLayer();
         delaunayLayer = new DelaunayLayer();
         lineLayer = new LineLayer();
         delaunayLayer.setVisible(false);
         lineLayer.setVisible(false);
-
         linkToggle.setVisible(getSessionManager().isAdminConnected());
+        dragToggle.setVisible(getSessionManager().isAdminConnected());
+        dragMode = false;
 
-        // 3. Load items
-        bubbleLayer.loadItems(getMapManager());
-        voronoiLayer.loadItems(getMapManager());
-        touristLayer.loadItems(getMapManager());
-        delaunayLayer.loadItems(getMapManager());
-        lineLayer.loadItems(getMapManager());
+        // 3. Load layers
+        reloadLayers();
 
         // 4. Add layers
         mapView.addLayer(lineLayer);
@@ -91,6 +99,14 @@ public class MapController extends BaseController {
     
     public void hidePopup() {
         hoverPopupOverlay.setVisible(false);
+    }
+
+    public void reloadLayers() {
+        bubbleLayer.loadItems(getMapManager());
+        voronoiLayer.loadItems(getMapManager());
+        touristLayer.loadItems(getMapManager());
+        delaunayLayer.loadItems(getMapManager());
+        lineLayer.loadItems(getMapManager());
     }
     
     /**
@@ -124,6 +140,18 @@ public class MapController extends BaseController {
             }
         } else {
             linkToggle.getStyleClass().remove("toggle-button-active");
+        }
+    }
+
+    @FXML
+    private void handleDragToggleAction(ActionEvent event) {
+        dragMode = !dragMode;
+        if (dragMode) {
+            if (!dragToggle.getStyleClass().contains("toggle-button-active")) {
+                dragToggle.getStyleClass().add("toggle-button-active");
+            }
+        } else {
+            dragToggle.getStyleClass().remove("toggle-button-active");
         }
     }
 

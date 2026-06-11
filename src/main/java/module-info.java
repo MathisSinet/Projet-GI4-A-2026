@@ -5,6 +5,7 @@ module fr.flowly {
     requires javafx.web;
     requires org.controlsfx.controls;
     requires org.kordamp.ikonli.javafx;
+    requires org.kordamp.ikonli.fontawesome5;
     requires transitive com.gluonhq.maps;
     opens fr.flowly to javafx.fxml;
     opens fr.flowly.viewcontroller to javafx.fxml;
