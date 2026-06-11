@@ -13,11 +13,11 @@ public class VoronoiGenerator {
     /**
      * List of triangles adjacent to each Voronoi site
      */
-    private final HashMap<VoronoiSite, ArrayList<DelaunayTriangle>> classifiedTriangles;
+    private final HashMap<Point, ArrayList<DelaunayTriangle>> classifiedTriangles;
     /**
      * Voronoi polygons for each site
      */
-    private final HashMap<VoronoiSite, ArrayList<Point>> polygons;
+    private final HashMap<Point, ArrayList<Point>> polygons;
     /**
      * Bottom left corner of the map
      */
@@ -31,8 +31,16 @@ public class VoronoiGenerator {
      * Returns the generated polygons
      * @return the generated polygons
      */
-    public HashMap<VoronoiSite, ArrayList<Point>> getPolygons() {
+    public HashMap<Point, ArrayList<Point>> getPolygons() {
         return polygons;
+    }
+
+    private boolean isInside(Point point) {
+        final double EPSILON = 1e-5;
+        return point.getX() >= mapCorner.getX() - EPSILON
+        && point.getX() <= mapCorner.getX() + mapSize.getX() + EPSILON
+        && point.getY() >= mapCorner.getY() - EPSILON
+        && point.getY() <= mapCorner.getY() + mapSize.getY() + EPSILON;
     }
 
     /**
@@ -138,21 +146,21 @@ public class VoronoiGenerator {
      * @param triangles Adjacent Delaunay triangles
      * @return the Voronoi polygon for the site
      */
-    private ArrayList<Point> voronoiPolygon(VoronoiSite site, ArrayList<DelaunayTriangle> triangles) {
+    private ArrayList<Point> voronoiPolygon(Point site, ArrayList<DelaunayTriangle> triangles) {
         if (triangles.size() == 0) return new ArrayList<>();
 
         // First, we "sort" the triangles
-        final HashSet<VoronoiSite> hasPredecessor = new HashSet<>();
-        final HashMap<VoronoiSite, DelaunayTriangle> triangleMap = new HashMap<>();
+        final HashSet<Point> hasPredecessor = new HashSet<>();
+        final HashMap<Point, DelaunayTriangle> triangleMap = new HashMap<>();
         for (DelaunayTriangle triangle: triangles) {
-            VoronoiSite p1 = triangle.nextVertex(site);
-            VoronoiSite p2 = triangle.nextVertex(p1);
+            Point p1 = triangle.nextVertex(site);
+            Point p2 = triangle.nextVertex(p1);
             hasPredecessor.add(p2);
             triangleMap.put(p1, triangle);
         }
         // We search the start of the chain, in case the site is on the edge of the triangulation
-        VoronoiSite start = null;
-        for (VoronoiSite pointWithSuccessor: triangleMap.keySet()) {
+        Point start = null;
+        for (Point pointWithSuccessor: triangleMap.keySet()) {
             if (!hasPredecessor.contains(pointWithSuccessor)) {
                 start = pointWithSuccessor;
                 break;
@@ -164,10 +172,10 @@ public class VoronoiGenerator {
         // Case 1: the site is not on the edge of the triangulation
         if (start == null) {
             start = triangles.getFirst().nextVertex(site);
-            VoronoiSite currentPoint = start;
+            Point currentPoint = start;
             do {
                 DelaunayTriangle currentTriangle = triangleMap.get(currentPoint);
-                VoronoiSite nextPoint = currentTriangle.nextVertex(currentPoint);
+                Point nextPoint = currentTriangle.nextVertex(currentPoint);
                 polygon.add(currentTriangle.getCenter());
                 currentPoint = nextPoint;
             }
@@ -182,13 +190,13 @@ public class VoronoiGenerator {
             final Point firstEdgePoint = calculateEdgeIntercept(firstMP, firstNormal);
             polygon.add(firstEdgePoint);
 
-            VoronoiSite currentPoint = start;
+            Point currentPoint = start;
             while (true) {
                 DelaunayTriangle currentTriangle = triangleMap.get(currentPoint);
                 if (currentTriangle == null) {
                     break;
                 }
-                VoronoiSite nextPoint = currentTriangle.nextVertex(currentPoint);
+                Point nextPoint = currentTriangle.nextVertex(currentPoint);
                 polygon.add(currentTriangle.getCenter());
                 currentPoint = nextPoint;
             }
@@ -212,13 +220,13 @@ public class VoronoiGenerator {
      * @param corner Bottom-left corner of the map
      * @param size Size of the map
      */
-    public VoronoiGenerator(Collection<VoronoiSite> sites, Collection<DelaunayTriangle> triangles, Point corner, Point size) {
+    public VoronoiGenerator(Collection<? extends Point> sites, Collection<DelaunayTriangle> triangles, Point corner, Point size) {
         this.mapCorner = corner;
         this.mapSize = size;
 
         classifiedTriangles = new HashMap<>();
         polygons = new HashMap<>();
-        for (VoronoiSite point: sites) {
+        for (Point point: sites) {
             classifiedTriangles.put(point, new ArrayList<>());
         }
         // Classification of triangles
@@ -228,7 +236,7 @@ public class VoronoiGenerator {
             classifiedTriangles.get(triangle.getP3()).add(triangle);
         }
         // Generation of Voronoi polygons
-        for (VoronoiSite point: sites) {
+        for (Point point: sites) {
             polygons.put(point, voronoiPolygon(point, classifiedTriangles.get(point)));
         }
     }

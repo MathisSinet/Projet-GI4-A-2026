@@ -142,7 +142,7 @@ public class DelaunayTriangle {
      * @param vertex current vertex
      * @return next vertex
      */
-    public VoronoiSite nextVertex(VoronoiSite vertex) {
+    public VoronoiSite nextVertex(Point vertex) {
         if (vertex.equals(p1)) {
             return p2;
         }
