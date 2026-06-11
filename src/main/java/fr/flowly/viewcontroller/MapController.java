@@ -1,6 +1,7 @@
 package fr.flowly.viewcontroller;
 
 import fr.flowly.AppContext;
+import fr.flowly.geometry.DelaunayTriangle;
 import fr.flowly.geometry.VoronoiSite;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -24,9 +25,13 @@ public class MapController extends BaseController {
     @FXML private Label popupLonLabel;
     @FXML private Label popupAreaLabel;
     @FXML private Label popupDistanceLabel;
+
+    @FXML private StackPane hoverDelaunayPopupOverlay;
+    @FXML private Label popupTestLabel;
     
     @FXML private Button explorerButton;
     @FXML private Button delaunayToggle;
+    @FXML private Button circleToggle;
     @FXML private Button linkToggle;
     @FXML private Button dragToggle;
 
@@ -37,6 +42,7 @@ public class MapController extends BaseController {
     private VoronoiLayer voronoiLayer;
     private TouristLayer touristLayer;
     private DelaunayLayer delaunayLayer;
+    private CircleLayer circleLayer;
     private LineLayer lineLayer;
 
     private boolean dragMode;
@@ -64,8 +70,10 @@ public class MapController extends BaseController {
         voronoiLayer = new VoronoiLayer();
         touristLayer = new TouristLayer();
         delaunayLayer = new DelaunayLayer();
+        circleLayer = new CircleLayer(this);
         lineLayer = new LineLayer();
         delaunayLayer.setVisible(false);
+        circleLayer.setVisible(false);
         lineLayer.setVisible(false);
         linkToggle.setVisible(getSessionManager().isAdminConnected());
         dragToggle.setVisible(getSessionManager().isAdminConnected());
@@ -76,6 +84,7 @@ public class MapController extends BaseController {
 
         // 4. Add layers
         mapView.addLayer(lineLayer);
+        mapView.addLayer(circleLayer);
         mapView.addLayer(bubbleLayer);
         mapView.addLayer(voronoiLayer);
         mapView.addLayer(delaunayLayer);
@@ -96,9 +105,17 @@ public class MapController extends BaseController {
         hoverPopupOverlay.setVisible(true);
     }
 
-    
+    public void updateAndShowDelaunayPopup(DelaunayTriangle triangle) {
+        popupTestLabel.setText(String.format("Center: %.4f, %.4f | Radius: %.4f", triangle.getCenter().getY(), triangle.getCenter().getX(), triangle.getRadius()));
+        hoverDelaunayPopupOverlay.setVisible(true);
+    }
+
     public void hidePopup() {
         hoverPopupOverlay.setVisible(false);
+    }
+
+    public void hideDelaunayPopup() {
+        hoverDelaunayPopupOverlay.setVisible(false);
     }
 
     public void reloadLayers() {
@@ -106,6 +123,7 @@ public class MapController extends BaseController {
         voronoiLayer.loadItems(getMapManager());
         touristLayer.loadItems(getMapManager());
         delaunayLayer.loadItems(getMapManager());
+        circleLayer.loadItems(getMapManager());
         lineLayer.loadItems(getMapManager());
     }
     
@@ -130,6 +148,19 @@ public class MapController extends BaseController {
      * Handles the click event on the Line button.
      * * @param event the action event triggered by the button click
      */
+    @FXML
+    private void handleCircleToggleAction(ActionEvent event) {
+        boolean visible = !circleLayer.isVisible();
+        circleLayer.setVisible(visible);
+        if (visible) {
+            if (!circleToggle.getStyleClass().contains("toggle-button-active")) {
+                circleToggle.getStyleClass().add("toggle-button-active");
+            }
+        } else {
+            circleToggle.getStyleClass().remove("toggle-button-active");
+        }
+    }
+
     @FXML
     private void handleLinkToggleAction(ActionEvent event) {
         boolean visible = !lineLayer.isVisible();
