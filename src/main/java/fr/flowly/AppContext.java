@@ -37,7 +37,7 @@ public class AppContext {
         this.sessionManager = SessionManager.getInstance();
         try { 
             mapManager.bulkImportSites(DEFAULT_SITES);
-            mapManager.addRandomTourists(5);
+            mapManager.addRandomTourists(1000);
         }
         catch (java.io.IOException e) { 
             System.err.println("Could not import default sites:");

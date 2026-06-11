@@ -37,22 +37,39 @@ public class BubbleLayer extends MapLayer {
 
     /**
      * Adds a point to the bubble layer
-     * @param point point to add
+     * @param site site to add
      */
     public void addSite(VoronoiSite site) {
         MapPoint point = new MapPoint(site.getY(), site.getX());
 
         points.add(point);
         
-        // Create bubble in pur JavaFX
+        // Determine base color according to capacity thresholds
+        final Color baseColor;
+        double occupancy = 0.0;
+        
+        // Pass the global tourist list into the cell's getTouristCount method
+        if (site.getMaxCapacity() > 0 && site.getCell() != null && mainController != null) {
+            occupancy = (double) site.getCell().getTouristCount(mainController.getMapManager().getTourists()) / site.getMaxCapacity();
+        }
+
+        if (occupancy >= 0.80) {
+            baseColor = Color.web("#e57373"); // Red for 80% or more
+        } else if (occupancy >= 0.50) {
+            baseColor = Color.web("#f3e5ab"); // Orange for 50% to 79%
+        } else {
+            baseColor = Color.web("#7cd399"); // Green default
+        }
+        
+        // Create bubble in pure JavaFX
         Circle circle = new Circle(10);
-        circle.setFill(Color.web("#7cd399"));
+        circle.setFill(baseColor);
         circle.setStroke(Color.web("#1e3d2f"));
         circle.setStrokeWidth(2);
 
-        // Glowly effect
+        // Glowly effect matched to the calculated base color
         DropShadow glow = new DropShadow();
-        glow.setColor(Color.web("#7cd399"));
+        glow.setColor(baseColor);
         glow.setRadius(15);
         glow.setSpread(0.5);
         circle.setEffect(glow);
@@ -63,7 +80,7 @@ public class BubbleLayer extends MapLayer {
         });
 
         circle.setOnMouseExited(event -> {
-            circle.setFill(Color.web("#7cd399")); 
+            circle.setFill(baseColor); 
             if (mainController != null) {
                 mainController.hidePopup(); 
             }
