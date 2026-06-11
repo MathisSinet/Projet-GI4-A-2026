@@ -22,6 +22,20 @@
     -fx-font-size: 20px;
 }
 
+.toggle-button {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+    -fx-pref-width: 40px;
+    -fx-pref-height: 40px;
+}
+
+.toggle-button-active {
+    -fx-background-color: #5ce1e6;
+    -fx-border-color: #5ce1e6;
+}
 
 .bottom-nav {
     -fx-background-color: #1a1a1a;
