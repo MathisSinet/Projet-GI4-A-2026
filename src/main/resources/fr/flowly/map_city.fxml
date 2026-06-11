@@ -123,14 +123,14 @@
                         </graphic>
                     </Button>
                     
-                    <Button styleClass="nav-item">
-                        <graphic>
-                            <VBox alignment="CENTER" spacing="2.0">
-                                <Label text="🔑"/>
-                                <Label text="Profil"/>
-                            </VBox>
-                        </graphic>
-                    </Button>
+                    <Button onAction="#handleProfilAction" styleClass="nav-item">
+					    <graphic>
+					        <VBox alignment="CENTER" spacing="2.0">
+					            <Label text="🔑"/>
+					            <Label text="Profil"/>
+					        </VBox>
+					    </graphic>
+					</Button>
                     
                 </HBox>
             </VBox>

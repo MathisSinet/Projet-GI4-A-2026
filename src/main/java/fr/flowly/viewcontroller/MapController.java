@@ -33,9 +33,12 @@ public class MapController extends BaseController {
     private MapView mapView;
     private DelaunayLayer delaunayLayer;
     private LineLayer lineLayer;
+    
+    private AppContext localApp;
 
     public MapController(AppContext app) {
         super(app);
+        this.localApp = app;
     }
 
     @FXML
@@ -186,4 +189,36 @@ public class MapController extends BaseController {
             delay.play();
         }
     }
+    
+    @FXML
+    public void handleProfilAction() {
+    	
+    	fr.flowly.user.Account currentUser = this.localApp.getConnectedAccount();
+    	
+    	if (currentUser == null) {
+    		
+    		System.out.println("Vous n'êtes pas connecté");
+    		switchTo("register_choice.fxml");
+    	}
+    	else if (currentUser instanceof fr.flowly.user.Manager) {
+    		switchTo("manager_profil.fxml");
+    	}
+    	else {
+    		switchTo("user_profil.fxml");
+    	}
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 }

@@ -7,6 +7,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 import fr.flowly.user.Account;
 import fr.flowly.AppContext;
+import javafx.event.ActionEvent;
 
 public class LoginController extends BaseController {
 	@FXML private TextField usernameField;
@@ -41,5 +42,10 @@ public class LoginController extends BaseController {
 	@FXML
 	public void goSignUp() {
 		switchTo("register-choice.fxml");
+	}
+	
+	@FXML
+	private void handleBackToLoginAction(ActionEvent event) {
+		switchTo("login.fxml");
 	}
 }

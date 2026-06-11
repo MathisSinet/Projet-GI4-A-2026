@@ -2,6 +2,7 @@ package fr.flowly.viewcontroller;
 
 import fr.flowly.AppContext;
 import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
@@ -28,6 +29,17 @@ public class ManagerReferenceController extends BaseController{
 			"Location 3 (Lat: 35.5457, Lon: 145.2087)",
 			"Location 4 (Lat: 35.5258, Lon: 125.5108)"				
 		));
+	}
+	
+	
+	@FXML
+	private void handleHomeAction(ActionEvent event) {
+		switchTo("map_city.fxml");
+	}
+	
+	@FXML
+	private void handleExploreAction(ActionEvent event) {
+		switchTo("explore.fxml");
 	}
 
 }

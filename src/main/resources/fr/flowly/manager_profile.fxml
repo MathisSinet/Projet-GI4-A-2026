@@ -12,7 +12,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.BorderPane?>
 
-<StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml/1">
+<StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="fr.flowly.viewcontroller.ManagerReferenceController">
     
     <stylesheets>
         <URL value="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" />
@@ -51,8 +52,8 @@
         <bottom>
             <VBox alignment="CENTER" style="-fx-padding: 10 0 0 0;">
                 <HBox spacing="25.0" styleClass="nav-bar">
-                    <Button contentDisplay="TOP" text="Home" styleClass="nav-button"/>
-                    <Button contentDisplay="TOP" text="Explore" styleClass="nav-button"/>
+                    <Button onAction="handleHomeAction" contentDisplay="TOP" text="Home" styleClass="nav-button"/>
+                    <Button onAction="handleExploreAction" contentDisplay="TOP" text="Explore" styleClass="nav-button"/>
                     <Button contentDisplay="TOP" text="Profile" styleClass="nav-button, nav-active"/>
                 </HBox>
             </VBox>

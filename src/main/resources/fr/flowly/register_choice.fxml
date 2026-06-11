@@ -11,7 +11,8 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml">
+<StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="fr.flowly.viewcontroller.RegisterChoiceController">
     
     <stylesheets>
         <URL value="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" />
@@ -39,11 +40,11 @@
                 <Label text="Join Flowly as..." styleClass="form-heading"/>
                 
                 <HBox styleClass="segmented-bar" alignment="CENTER">
-                    <Button text="Tourist" fx:id="touristButton" styleClass="segmented-button, left-button"/>
-                    <Button text="Manager" fx:id="managerButton" styleClass="segmented-button, right-button"/>
+                    <Button text="Tourist" fx:id="touristButton" onAction="#handleTouristChoice" styleClass="segmented-button, left-button"/>
+                    <Button text="Manager" fx:id="managerButton" onAction="#handleManagerChoice" styleClass="segmented-button, right-button"/>
                 </HBox>
                 
-                <Button text="Back to Log In" styleClass="link-button"/>
+                <Button text="Back to Log In" onAction="#handleBackToLoginAction" styleClass="link-button"/>
                 
             </VBox>
         </bottom>

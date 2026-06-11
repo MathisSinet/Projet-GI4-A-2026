@@ -9,11 +9,11 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
-<!-- -->
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml">
+<StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml"
+			fx:controller="fr.flowly.viewcontroller.SignupManagerController">
     
     <stylesheets>
         <URL value="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" />
@@ -47,9 +47,9 @@
                 
                 <PasswordField promptText="Password" styleClass="login-input"/>
                 
-                <Button text="Sign Up" fx:id="signUpManagerButton" styleClass="primary-button"/>
+                <Button text="Sign Up" onAction="#handleSignupAction" fx:id="signUpManagerButton" styleClass="primary-button"/>
                 
-                <Button text="Back" styleClass="link-button"/>
+                <Button text="Back" onAction="#handleBackAction" styleClass="link-button"/>
                 
             </VBox>
         </bottom>

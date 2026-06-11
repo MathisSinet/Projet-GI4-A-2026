@@ -27,10 +27,14 @@ public class AppContext {
      * Navigation manager
      */
     private NavigationManager navigationManager;
+    
+    
+    private fr.flowly.user.Account connectedAccount;
 
     /**
      * Initializes the context of the app
      */
+    
     public AppContext() {
         this.db = new UserDatabase();
         this.mapManager = new MapManager(new Point(135.70, 34.95), new Point(0.12, 0.12));
@@ -83,5 +87,15 @@ public class AppContext {
      */
     public void setNavigationManager(NavigationManager navigationManager) {
         this.navigationManager = navigationManager;
+    }
+    
+    
+    public fr.flowly.user.Account getConnectedAccount(){
+    	return this.connectedAccount;
+    }
+    
+    
+    public void setConnectedAccount(fr.flowly.user.Account account) {
+    	this.connectedAccount = account;
     }
 }
