@@ -12,10 +12,10 @@ public abstract class Account {
      * Shared Argon2 encoder used by all instances to hash and verify passwords.
      */
 	private static final Argon2PasswordEncoder HASH = new Argon2PasswordEncoder(16, 32, 1, 60000, 5);
-    protected int id;
-    protected String username;
-    protected String pwd; 
-    protected String email;
+    private int id;
+    private String username;
+    private String pwd; 
+    private String email;
     
     /**
      * Default constructor required for JSON deserialization (Gson).
