@@ -16,6 +16,11 @@ public class BubbleLayer extends MapLayer {
 
     private final List<MapPoint> points = new ArrayList<>();
     private final List<Circle> circles = new ArrayList<>();
+    private Point2D dragOffset;
+    private Point2D dragOriginPixel;
+    private double dragOriginLatitude;
+    private double dragOriginLongitude;
+    private VoronoiSite draggedSite;
     
     // Reference to the controller
     private final MapController mainController;
@@ -44,6 +49,7 @@ public class BubbleLayer extends MapLayer {
 
         points.add(point);
         
+<<<<<<< HEAD
         // Determine base color according to capacity thresholds
         final Color baseColor;
         double occupancy = 0.0;
@@ -64,6 +70,12 @@ public class BubbleLayer extends MapLayer {
         // Create bubble in pure JavaFX
         Circle circle = new Circle(10);
         circle.setFill(baseColor);
+=======
+        // Create bubble in pure JavaFX
+        Circle circle = new Circle(10);
+        circle.setUserData(point);
+        circle.setFill(Color.web("#7cd399"));
+>>>>>>> 3f8219e97d0b01e9f16d900b32d483f24f416025
         circle.setStroke(Color.web("#1e3d2f"));
         circle.setStrokeWidth(2);
 
@@ -75,14 +87,68 @@ public class BubbleLayer extends MapLayer {
         circle.setEffect(glow);
 
         circle.setOnMouseEntered(event -> {
-            circle.setFill(Color.web("#5ce1e6")); 
-            mainController.updateAndShowPopup(site);
+            if (!mainController.isDragModeActive()) {
+                circle.setFill(Color.web("#5ce1e6")); 
+                mainController.updateAndShowPopup(site);
+            }
         });
 
         circle.setOnMouseExited(event -> {
+<<<<<<< HEAD
             circle.setFill(baseColor); 
             if (mainController != null) {
+=======
+            if (!mainController.isDragModeActive()) {
+                circle.setFill(Color.web("#7cd399")); 
+>>>>>>> 3f8219e97d0b01e9f16d900b32d483f24f416025
                 mainController.hidePopup(); 
+            }
+        });
+
+        circle.setOnMousePressed(event -> {
+            if (!mainController.isDragModeActive()) {
+                return;
+            }
+            Point2D mouseLayerPoint = this.sceneToLocal(event.getSceneX(), event.getSceneY());
+            Point2D originPixel = getMapPoint(site.getY(), site.getX());
+            if (originPixel == null) {
+                return;
+            }
+            dragOriginPixel = originPixel;
+            dragOriginLatitude = site.getY();
+            dragOriginLongitude = site.getX();
+            dragOffset = mouseLayerPoint.subtract(originPixel);
+            draggedSite = site;
+            event.consume();
+        });
+
+        circle.setOnMouseDragged(event -> {
+            if (!mainController.isDragModeActive() || draggedSite != site || dragOriginPixel == null) {
+                return;
+            }
+            Point2D mouseLayerPoint = this.sceneToLocal(event.getSceneX(), event.getSceneY());
+            Point2D targetPixel = mouseLayerPoint.subtract(dragOffset);
+            Point2D pixelDelta = targetPixel.subtract(dragOriginPixel);
+
+            circle.setTranslateX(targetPixel.getX());
+            circle.setTranslateY(targetPixel.getY());
+
+            Point2D latLonDelta = pixelDeltaToLatLon(pixelDelta.getX(), pixelDelta.getY(), dragOriginLatitude, dragOriginLongitude);
+            double newLongitude = dragOriginLongitude + latLonDelta.getX();
+            double newLatitude = dragOriginLatitude + latLonDelta.getY();
+            site.setX(newLongitude);
+            site.setY(newLatitude);
+            point.update(newLatitude, newLongitude);
+            event.consume();
+        });
+
+        circle.setOnMouseReleased(event -> {
+            if (draggedSite == site) {
+                draggedSite = null;
+                dragOffset = null;
+                dragOriginPixel = null;
+                mainController.getMapManager().moveSite(site.getId(), site.getX(), site.getY());
+                mainController.reloadLayers();
             }
         });
 
@@ -115,5 +181,30 @@ public class BubbleLayer extends MapLayer {
                 circle.setTranslateY(mapPoint.getY());
             }
         }
+    }
+
+    private Point2D pixelDeltaToLatLon(double deltaX, double deltaY, double latitude, double longitude) {
+        double epsilon = 1e-4;
+        Point2D origin = getMapPoint(latitude, longitude);
+        Point2D latPoint = getMapPoint(latitude + epsilon, longitude);
+        Point2D lonPoint = getMapPoint(latitude, longitude + epsilon);
+
+        if (origin == null || latPoint == null || lonPoint == null) {
+            return new Point2D(0, 0);
+        }
+
+        double dx_dlat = latPoint.getX() - origin.getX();
+        double dy_dlat = latPoint.getY() - origin.getY();
+        double dx_dlon = lonPoint.getX() - origin.getX();
+        double dy_dlon = lonPoint.getY() - origin.getY();
+
+        double det = dx_dlat * dy_dlon - dx_dlon * dy_dlat;
+        if (Math.abs(det) < 1e-12) {
+            return new Point2D(0, 0);
+        }
+
+        double dLat = (dy_dlon * deltaX - dx_dlon * deltaY) / det * epsilon;
+        double dLon = (-dy_dlat * deltaX + dx_dlat * deltaY) / det * epsilon;
+        return new Point2D(dLon, dLat);
     }
 }
