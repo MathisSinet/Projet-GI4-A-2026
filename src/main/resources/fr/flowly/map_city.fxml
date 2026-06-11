@@ -67,62 +67,64 @@
         </top>
 
         <center>
-            <StackPane fx:id="hoverPopupOverlay" visible="false" mouseTransparent="true" alignment="CENTER">
-                <VBox spacing="10.0" styleClass="hover-popup-card" maxWidth="280.0" maxHeight="200.0" alignment="CENTER">
-                    <padding>
-                        <Insets top="15.0" right="20.0" bottom="15.0" left="20.0"/>
-                    </padding>
-                    
-                    <Label text="ZONE STATS" styleClass="popup-hover-title"/>
-                    
-                    <VBox spacing="6.0" alignment="TOP_LEFT">
-                        <HBox spacing="8.0">
-                            <Label text="Name:" styleClass="pop-label"/>
-                            <Label fx:id="popupNameLabel" text="Shibuya Station" styleClass="pop-value"/>
-                        </HBox>
-                        <HBox spacing="8.0">
-                            <Label text="Type:" styleClass="pop-label"/>
-                            <Label fx:id="popupTypeLabel" text="Transit Hub" styleClass="pop-value"/>
-                        </HBox>
-                        <HBox spacing="8.0">
-                            <Label text="Tourists:" styleClass="pop-label"/>
-                            <Label fx:id="popupTouristsLabel" text="X/X" styleClass="pop-value"/>
-                        </HBox>
-                        <HBox spacing="8.0">
-                            <Label text="Lat:" styleClass="pop-label"/>
-                            <Label fx:id="popupLatLabel" styleClass="pop-value"/>
-                        </HBox>
-                        <HBox spacing="8.0">
-                            <Label text="Lon:" styleClass="pop-label"/>
-                            <Label fx:id="popupLonLabel" styleClass="pop-value"/>
-                        </HBox>
-                        <HBox spacing="8.0">
-                            <Label text="Area:" styleClass="pop-label"/>
-                            <Label fx:id="popupAreaLabel" styleClass="pop-value"/>
-                        </HBox>
-                        <HBox spacing="8.0">
-                            <Label text="Distance:" styleClass="pop-label"/>
-                            <Label fx:id="popupDistanceLabel" styleClass="pop-value"/>
-                        </HBox>
+            <StackPane mouseTransparent="true" alignment="CENTER">
+                <StackPane fx:id="hoverPopupOverlay" visible="false" mouseTransparent="true" alignment="CENTER">
+                    <VBox spacing="10.0" styleClass="hover-popup-card" maxWidth="280.0" maxHeight="200.0" alignment="CENTER">
+                        <padding>
+                            <Insets top="15.0" right="20.0" bottom="15.0" left="20.0"/>
+                        </padding>
+                        
+                        <Label text="ZONE STATS" styleClass="popup-hover-title"/>
+                        
+                        <VBox spacing="6.0" alignment="TOP_LEFT">
+                            <HBox spacing="8.0">
+                                <Label text="Name:" styleClass="pop-label"/>
+                                <Label fx:id="popupNameLabel" text="Shibuya Station" styleClass="pop-value"/>
+                            </HBox>
+                            <HBox spacing="8.0">
+                                <Label text="Type:" styleClass="pop-label"/>
+                                <Label fx:id="popupTypeLabel" text="Transit Hub" styleClass="pop-value"/>
+                            </HBox>
+                            <HBox spacing="8.0">
+                                <Label text="Tourists:" styleClass="pop-label"/>
+                                <Label fx:id="popupTouristsLabel" text="X/X" styleClass="pop-value"/>
+                            </HBox>
+                            <HBox spacing="8.0">
+                                <Label text="Lat:" styleClass="pop-label"/>
+                                <Label fx:id="popupLatLabel" styleClass="pop-value"/>
+                            </HBox>
+                            <HBox spacing="8.0">
+                                <Label text="Lon:" styleClass="pop-label"/>
+                                <Label fx:id="popupLonLabel" styleClass="pop-value"/>
+                            </HBox>
+                            <HBox spacing="8.0">
+                                <Label text="Area:" styleClass="pop-label"/>
+                                <Label fx:id="popupAreaLabel" styleClass="pop-value"/>
+                            </HBox>
+                            <HBox spacing="8.0">
+                                <Label text="Distance:" styleClass="pop-label"/>
+                                <Label fx:id="popupDistanceLabel" styleClass="pop-value"/>
+                            </HBox>
+                        </VBox>
                     </VBox>
-                </VBox>
-            </StackPane>
+                </StackPane>
 
-            <StackPane fx:id="hoverDelaunayPopupOverlay" visible="false" mouseTransparent="true" alignment="CENTER">
-                <VBox spacing="10.0" styleClass="hover-popup-card" maxWidth="280.0" maxHeight="200.0" alignment="CENTER">
-                    <padding>
-                        <Insets top="15.0" right="20.0" bottom="15.0" left="20.0"/>
-                    </padding>
-                    
-                    <Label text="ZONE STATS" styleClass="popup-hover-title"/>
-                    
-                    <VBox spacing="6.0" alignment="TOP_LEFT">
-                        <HBox spacing="8.0">
-                            <Label text="Test:" styleClass="pop-label"/>
-                            <Label fx:id="popupTestLabel" text="Shibuya Station" styleClass="pop-value"/>
-                        </HBox>
+                <StackPane fx:id="hoverDelaunayPopupOverlay" visible="false" mouseTransparent="true" alignment="CENTER">
+                    <VBox spacing="10.0" styleClass="hover-popup-card" maxWidth="280.0" maxHeight="200.0" alignment="CENTER">
+                        <padding>
+                            <Insets top="15.0" right="20.0" bottom="15.0" left="20.0"/>
+                        </padding>
+                        
+                        <Label text="ZONE STATS" styleClass="popup-hover-title"/>
+                        
+                        <VBox spacing="6.0" alignment="TOP_LEFT">
+                            <HBox spacing="8.0">
+                                <Label text="Test:" styleClass="pop-label"/>
+                                <Label fx:id="popupTestLabel" text="Shibuya Station" styleClass="pop-value"/>
+                            </HBox>
+                        </VBox>
                     </VBox>
-                </VBox>
+                </StackPane>
             </StackPane>
         </center>
 
