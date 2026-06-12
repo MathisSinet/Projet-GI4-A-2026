@@ -98,7 +98,7 @@ public class MapManager {
     /**
      * Recomputes the Delaunay-Voronoi diagrams
      */
-    public void calculateDelaunayAndVoronoi() {
+    private void calculateDelaunayAndVoronoi() {
         DelaunayBWGen delaunayGenerator = new DelaunayBWGen(sites.values());
         triangles = delaunayGenerator.getTriangles();
         VoronoiGenerator voronoiGenerator = new VoronoiGenerator(sites.values(), triangles, corner, size);
@@ -111,7 +111,7 @@ public class MapManager {
     /**
      * Associates tourists to the correct sites
      */
-    public void associateTouristsToSites() {
+    private void associateTouristsToSites() {
         for (TouristPoint t : tourists) {
             VoronoiSite closest = null;
             double minDistance = Double.MAX_VALUE;

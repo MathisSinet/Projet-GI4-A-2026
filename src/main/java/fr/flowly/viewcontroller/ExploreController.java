@@ -40,7 +40,7 @@ public class ExploreController extends BaseController {
     
     @FXML
     private void handleProfileAction(ActionEvent event) {
-    	switchTo("user_profil.fxml");
+    	switchTo("user_profile.fxml");
     }
     
     
