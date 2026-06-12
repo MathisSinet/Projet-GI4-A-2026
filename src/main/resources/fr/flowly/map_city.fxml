@@ -154,7 +154,7 @@
                         <graphic>
                             <VBox alignment="CENTER" spacing="2.0">
                                 <Label text="🌏"/>
-                                <Label text="Explorer"/>
+                                <Label text="Explore"/>
                             </VBox>
                         </graphic>
                     </Button>

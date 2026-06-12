@@ -28,4 +28,9 @@ public class UserProfileController extends BaseController {
     private void handleExploreAction(ActionEvent event) {
         switchTo("explore.fxml");
     }
+    
+    @FXML 
+    private void handleHomeAction(ActionEvent event) {
+    	switchTo("map_city.fxml");
+    }
 }

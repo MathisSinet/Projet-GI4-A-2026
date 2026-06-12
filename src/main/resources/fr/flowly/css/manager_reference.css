@@ -156,20 +156,49 @@
 }
 
 
-.nav-bar {
-    -fx-background-color: #1c1c1e;
-    -fx-padding: 10 30 10 30;
+
+.bottom-nav {
+    -fx-background-color: #1a1a1a;
     -fx-background-radius: 30;
-    -fx-border-color: rgba(255,255,255,0.05);
-    -fx-border-radius: 30;
+    -fx-padding: 10 20 10 20;
+    -fx-pref-height: 90px; 
+    -fx-max-width: 360px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.5), 15, 0, 0, 0);
 }
-.nav-button {
+
+.nav-item {
     -fx-background-color: transparent;
-    -fx-text-fill: #8e8e93;
-    -fx-font-family: 'Poppins', sans-serif;
-    -fx-font-size: 11px;
     -fx-cursor: hand;
+    -fx-alignment: center;
 }
+
+
+.nav-item .label {
+    -fx-text-fill: rgba(255, 255, 255, 0.9); 
+    -fx-font-weight: bold;
+    -fx-font-family: 'Poppins', sans-serif; 
+}
+
+
+.nav-item VBox .label:nth-child(1) {
+    -fx-font-size: 25px; 
+}
+
+
+.nav-item VBox .label:nth-child(2) {
+    -fx-font-size: 15px;
+}
+
+
 .nav-active {
     -fx-text-fill: #5ce1e6;
+}
+
+
+.nav-item:hover .label {
+    -fx-text-fill: #ffffff;
+}
+
+.nav-item:focused .label {
+    -fx-text-fill: #ffffff;
 }

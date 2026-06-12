@@ -37,29 +37,59 @@
     -fx-border-color: #5ce1e6;
 }
 
+
+
+
+
+
+
 .bottom-nav {
     -fx-background-color: #1a1a1a;
     -fx-background-radius: 30;
-    -fx-padding: 12 20 12 20;
-    -fx-pref-height: 85px; 
-    -fx-max-width: 350px;
+    -fx-padding: 10 20 10 20;
+    -fx-pref-height: 90px; 
+    -fx-max-width: 360px;
     -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.5), 15, 0, 0, 0);
 }
 
 .nav-item {
     -fx-background-color: transparent;
-    -fx-text-fill: #ffffff; 
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
-    -fx-alignment: center;
-    -fx-text-alignment: center;
     -fx-cursor: hand;
-    -fx-line-spacing: 5px; 
+    -fx-alignment: center;
 }
 
-.nav-active {
-    -fx-text-fill: -fx-base;
+
+.nav-item .label {
+    -fx-text-fill: rgba(255, 255, 255, 0.9); 
+    -fx-font-weight: bold;
+    -fx-font-family: "System"; 
 }
+
+
+.nav-item VBox .label:nth-child(1) {
+    -fx-font-size: 25px; 
+}
+
+.nav-item VBox .label:nth-child(2) {
+    -fx-font-size: 15px;
+}
+
+
+.nav-active {
+    -fx-text-fill: #5ce1e6;
+}
+
+.nav-item:hover .label {
+    -fx-text-fill: #ffffff;
+}
+
+.nav-item:focused .label {
+    -fx-text-fill: #ffffff;
+}
+
+
+
+
 
 
 .hover-popup-card {

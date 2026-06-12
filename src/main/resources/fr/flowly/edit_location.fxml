@@ -11,7 +11,8 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml/1">
+<StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml/1"
+				fx:controller="fr.flowly.viewcontroller.ManagerReferenceController">
     
     <stylesheets>
 		<URL value="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" />
@@ -59,13 +60,36 @@
         </center>
 
         <bottom>
-        <VBox alignment="CENTER" style="-fx-padding: 10 0 0 0;">
-                <HBox spacing="25.0" styleClass="nav-bar">
-                    <Button contentDisplay="TOP" text="Home" styleClass="nav-button"/>
-                    <Button contentDisplay="TOP" text="Edit" styleClass="nav-button, nav-active"/>
-                    <Button contentDisplay="TOP" text="Profile" styleClass="nav-button"/>
-                </HBox>
-            </VBox>
+        <HBox styleClass="bottom-nav" alignment="CENTER" spacing="40.0">
+    
+				    <Button fx:id="homeButton" onAction="#handleHomeAction" styleClass="nav-item">
+				        <graphic>
+				            <VBox alignment="CENTER" spacing="2.0">
+				                <Label text="🏠"/>
+				                <Label text="Home"/>
+				            </VBox>
+				        </graphic>
+				    </Button>
+				    
+				    <Button styleClass="nav-item">
+				        <graphic>
+				            <VBox alignment="CENTER" spacing="2.0">
+				                <Label text="🌏" styleClass="nav-active"/>
+				                <Label text="Edit"/>
+				            </VBox>
+				        </graphic>
+				    </Button>
+				    
+				    <Button onAction="#handleProfileAction" styleClass="nav-item">
+				        <graphic>
+				            <VBox alignment="CENTER" spacing="2.0">
+				                <Label text="🔑"/>
+				                <Label text="Profile"/>
+				            </VBox>
+				        </graphic>
+				    </Button>
+				    
+				</HBox>
             
         </bottom>
     </BorderPane>

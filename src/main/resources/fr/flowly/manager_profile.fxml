@@ -57,11 +57,36 @@
                         prefHeight="45.0" 
                         style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-family: 'Poppins'; -fx-font-weight: bold; -fx-background-radius: 12; -fx-cursor: hand;"/>
                 
-                <HBox spacing="25.0" styleClass="nav-bar">
-                    <Button onAction="handleHomeAction" contentDisplay="TOP" text="Home" styleClass="nav-button"/>
-                    <Button onAction="handleExploreAction" contentDisplay="TOP" text="Explore" styleClass="nav-button"/>
-                    <Button contentDisplay="TOP" text="Profile" styleClass="nav-button, nav-active"/>
-                </HBox>
+               <HBox styleClass="bottom-nav" alignment="CENTER" spacing="40.0">
+    
+				    <Button fx:id="homeButton" onAction="#handleHomeAction" styleClass="nav-item">
+				        <graphic>
+				            <VBox alignment="CENTER" spacing="2.0">
+				                <Label text="🏠"/>
+				                <Label text="Home"/>
+				            </VBox>
+				        </graphic>
+				    </Button>
+				    
+				    <Button fx:id="explorerButton" onAction="#handleExploreAction" styleClass="nav-item">
+                        <graphic>
+                            <VBox alignment="CENTER" spacing="2.0">
+                                <Label text="🌏"/>
+                                <Label text="Explore"/>
+                            </VBox>
+                        </graphic>
+                    </Button>
+				    
+				    <Button styleClass="nav-item">
+				        <graphic>
+				            <VBox alignment="CENTER" spacing="2.0">
+				                <Label text="🔑" styleClass="nav-active"/>
+				                <Label text="Profile"/>
+				            </VBox>
+				        </graphic>
+				    </Button>
+				    
+				</HBox>
             </VBox>
         </bottom>
     </BorderPane>

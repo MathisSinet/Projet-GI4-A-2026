@@ -1,6 +1,7 @@
 {
   "tourists": [
-    {"id":3,"username":"Mathis","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$FdCNFvXBKIxqMwXDNJYjDw$HE7A3mIEtyxeBJBckX5Nmxw9t65qQirlsuvapkHzoro","email":"mathis@flowly.fr"}
+    {"id":3,"username":"Mathis","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$FdCNFvXBKIxqMwXDNJYjDw$HE7A3mIEtyxeBJBckX5Nmxw9t65qQirlsuvapkHzoro","email":"mathis@flowly.fr"},
+    {"id":4,"username":"bob","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$1NsOf3nDUU3g7PXzx4dj3w$nnnvYVo0H92IXsN973gj5x8vEynJIHmJpi7K7PSORMA","email":"bob@flowly.fr"}
   ],
   "managers": [
     {"type":"MUNICIPALITY","id":2,"username":"MairieParis","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$mmWWqVVgT56YCQo+4UfNZg$9BW2uWI2qBIOJqG9MVUsFuPC2U7U2JuoIVdsaB2NVEU","email":"contact@paris.fr"}

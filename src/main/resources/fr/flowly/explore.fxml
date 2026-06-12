@@ -77,11 +77,36 @@
                 <Button text="RESET FILTERS" onAction="#handleResetFiltersAction" styleClass="secondary-button"/>
                 <Button text="CHOOSE YOUR PATH" onAction="#handleApplyFiltersAction" styleClass="action-button"/>
                 
-                <HBox spacing="25.0" styleClass="nav-bar" alignment="CENTER">
-                    <Button fx:id="homeButton" onAction="#handleHomeAction" contentDisplay="TOP" text="Home" styleClass="nav-button"/>
-                    <Button contentDisplay="TOP" text="Explore" styleClass="nav-button, nav-active"/>
-                    <Button contentDisplay="TOP" onAction="#handleProfileAction" text="Profile" styleClass="nav-button"/>
-                </HBox>
+                <HBox styleClass="bottom-nav" alignment="CENTER" spacing="40.0">
+    
+				    <Button fx:id="homeButton" onAction="#handleHomeAction" styleClass="nav-item">
+				        <graphic>
+				            <VBox alignment="CENTER" spacing="2.0">
+				                <Label text="🏠"/>
+				                <Label text="Home"/>
+				            </VBox>
+				        </graphic>
+				    </Button>
+				    
+				    <Button styleClass="nav-item">
+				        <graphic>
+				            <VBox alignment="CENTER" spacing="2.0">
+				                <Label text="🌏" styleClass="nav-active"/>
+				                <Label text="Explore"/>
+				            </VBox>
+				        </graphic>
+				    </Button>
+				    
+				    <Button onAction="#handleProfileAction" styleClass="nav-item">
+				        <graphic>
+				            <VBox alignment="CENTER" spacing="2.0">
+				                <Label text="🔑"/>
+				                <Label text="Profile"/>
+				            </VBox>
+				        </graphic>
+				    </Button>
+				    
+				</HBox>
             </VBox>
         </bottom>
     </BorderPane>

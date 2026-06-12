@@ -38,32 +38,40 @@
                 
                 <VBox spacing="12.0" styleClass="edit-card" prefWidth="350.0">
                     <Label text="LOCATION DETAILS" styleClass="card-title"/>
-                    
                     <TextField fx:id="locationNameField" promptText="Location Name" styleClass="form-input" prefHeight="45.0"/>
-                    
-                    <HBox spacing="10.0">
-                        <TextField fx:id="latitudeField" promptText="Latitude" styleClass="form-input" HBox.hgrow="ALWAYS" prefHeight="45.0"/>
-                        <TextField fx:id="longitudeField" promptText="Longitude" styleClass="form-input" HBox.hgrow="ALWAYS" prefHeight="45.0"/>
-                    </HBox>
                 </VBox>
             </VBox>
         </center>
 
         <bottom>
-            <VBox spacing="15.0" alignment="CENTER" style="-fx-padding: 20 0 0 0;">
-                <HBox spacing="15.0" alignment="CENTER">
-                    <Button text="UPDATE ADDRESS" styleClass="btn-update" prefWidth="165.0" prefHeight="48.0"/>
-                    <Button text="DELETE PLACE" styleClass="btn-delete" prefWidth="165.0" prefHeight="48.0"/>
-                </HBox>
+            <HBox styleClass="bottom-nav" alignment="CENTER" spacing="40.0">
+                <Button fx:id="homeButton" onAction="#handleHomeAction" styleClass="nav-item">
+                    <graphic>
+                        <VBox alignment="CENTER" spacing="2.0">
+                            <Label text="🏠"/>
+                            <Label text="Home"/>
+                        </VBox>
+                    </graphic>
+                </Button>
                 
-                <Button text="+ ADD NEW LOCATION" styleClass="btn-add-global" prefWidth="350.0" prefHeight="50.0"/>
+                <Button fx:id="explorerButton" onAction="#handleExploreAction" styleClass="nav-item">
+                    <graphic>
+                        <VBox alignment="CENTER" spacing="2.0">
+                            <Label text="🌏"/>
+                            <Label text="Explore"/>
+                        </VBox>
+                    </graphic>
+                </Button>
                 
-                <HBox spacing="25.0" styleClass="nav-bar">
-                    <Button contentDisplay="TOP" text="Home" styleClass="nav-button"/>
-                    <Button contentDisplay="TOP" text="Explore" styleClass="nav-button"/>
-                    <Button contentDisplay="TOP" text="Profile" styleClass="nav-button, nav-active"/>
-                </HBox>
-            </VBox>
+                <Button styleClass="nav-item">
+                    <graphic>
+                        <VBox alignment="CENTER" spacing="2.0">
+                            <Label text="🔑" styleClass="nav-active"/>
+                            <Label text="Profile"/>
+                        </VBox>
+                    </graphic>
+                </Button>
+            </HBox>
         </bottom>
     </BorderPane>
 </StackPane>
