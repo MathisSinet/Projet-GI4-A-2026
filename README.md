@@ -67,7 +67,7 @@ Make sure your machine has a Java Development Kit (JDK 17 or higher) and Maven i
 
 ### 1. Clone & Navigate
 ```bash
-git clone [https://github.com/FLG95/Projet-GI4-A-2026.git](https://github.com/FLG95/Projet-GI4-A-2026.git)
+git clone [https://github.com/MathisSinet/Projet-GI4-A-2026.git](https://github.com/MathisSinet/Projet-GI4-A-2026.git)
 cd Projet-GI4-A-2026
 ```
 
