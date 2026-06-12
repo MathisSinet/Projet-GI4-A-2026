@@ -21,17 +21,10 @@ public class Tourist extends Account {
     public Tourist(int id, String username, String pwd, String email) throws InvalidPasswordException {
     	super(id, username, pwd, email); 
     }
-    
-    //public Set<Point> getListFavorites(){return listFavorites;}
     //public List<Point> getListHistory(){return listHistory;}
     
-    /**
-     * 
-     * public void addToFavorite(Point p){
-    	listFavorites.add(p);
-	}
     
-    public void addToHistory(Point p){
+    /*public void addToHistory(Point p){
     	if(listHistory.contains(p)) {
     		return;
     	}
@@ -42,12 +35,6 @@ public class Tourist extends Account {
     		removeFromHistory(listHistory.get(0));
     	}
     	
-	}
-    
-    public void removeFromFavorite(Point p){
-    	if(listFavorites.contains(p)) {
-    		listFavorites.remove(p);
-    	}
 	}
     
     public void removeFromHistory(Point p){

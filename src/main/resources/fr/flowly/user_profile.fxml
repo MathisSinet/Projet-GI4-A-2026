@@ -40,11 +40,6 @@
                     <ComboBox fx:id="historyCombo" promptText="Select a visited place..." styleClass="profile-combobox" prefWidth="350.0" prefHeight="45.0"/>                
 				</VBox>
 
-                <VBox spacing="5.0" alignment="TOP_LEFT">
-                    <Label text="Favorites" style="-fx-text-fill: #8e8e93; -fx-font-family: 'Poppins'; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 0 0 0 5;"/>
-                    <ComboBox fx:id="favorisCombo" promptText="Select a favorite..." styleClass="profile-combobox" prefWidth="350.0" prefHeight="45.0"/>                
-				</VBox>
-
                 <VBox alignment="CENTER" style="-fx-padding: 60 0 0 0;" VBox.vgrow="ALWAYS">
                     <Label text="PROFILE" styleClass="user-footer-title"/>
                 </VBox>
@@ -60,8 +55,8 @@
                         style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-family: 'Poppins'; -fx-font-weight: bold; -fx-background-radius: 12; -fx-cursor: hand;"/>
                 
                 <HBox spacing="25.0" styleClass="nav-bar">
-                    <Button contentDisplay="TOP" text="Home" styleClass="nav-button"/>
-                    <Button contentDisplay="TOP" text="Explore" styleClass="nav-button"/>
+                    <Button onAction="#handleBackToMapAction" contentDisplay="TOP" text="Home" styleClass="nav-button"/>
+                    <Button onAction="#handleExploreAction" contentDisplay="TOP" text="Explore" styleClass="nav-button"/>
                     <Button contentDisplay="TOP" text="Profile" styleClass="nav-button, nav-active"/>
                 </HBox>
             </VBox>
