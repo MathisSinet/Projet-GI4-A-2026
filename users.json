@@ -1,5 +1,6 @@
 {
   "tourists": [
+    {"id":3,"username":"Mathis","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$FdCNFvXBKIxqMwXDNJYjDw$HE7A3mIEtyxeBJBckX5Nmxw9t65qQirlsuvapkHzoro","email":"mathis@flowly.fr"}
   ],
   "managers": [
     {"type":"MUNICIPALITY","id":2,"username":"MairieParis","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$mmWWqVVgT56YCQo+4UfNZg$9BW2uWI2qBIOJqG9MVUsFuPC2U7U2JuoIVdsaB2NVEU","email":"contact@paris.fr"}

@@ -3,12 +3,15 @@ package fr.flowly.core;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
 
 import fr.flowly.geometry.*;
 import fr.flowly.user.ManagerType;
+import fr.flowly.user.Tourist;
 import fr.flowly.user.UserDatabase;
 
 /**
@@ -22,7 +25,7 @@ public class MapManager {
     /**
      * Tourists (user points) in the map
      */
-    private List<TouristPoint> tourists;
+    private final Map<Integer, TouristPoint> tourists;
     /**
      * Delaunay triangulation of the map
      */
@@ -78,7 +81,7 @@ public class MapManager {
      */
     public MapManager(Point corner, Point size) {
         this.sites = new HashMap<>();
-        this.tourists = new ArrayList<>();
+        this.tourists = new HashMap<>();
         this.triangles = new ArrayList<>();
         this.touristCountCache = new HashMap<>();
         this.corner = corner;
@@ -108,11 +111,29 @@ public class MapManager {
         associateTouristsToSites();
     }
 
+    private void associateTouristToSite(int touristId) {
+        if (tourists.containsKey(touristId)) {
+            TouristPoint t = tourists.get(touristId);
+            VoronoiSite closest = null;
+            double minDistance = Double.MAX_VALUE;
+            
+            for (VoronoiSite s : sites.values()) {
+
+                double dist = t.distance(s);
+                if (dist < minDistance) {
+                    minDistance = dist;
+                    closest = s;
+                }
+            }
+            t.setClosestSite(closest);
+        }   
+    }
+
     /**
      * Associates tourists to the correct sites
      */
     private void associateTouristsToSites() {
-        for (TouristPoint t : tourists) {
+        for (TouristPoint t : tourists.values()) {
             VoronoiSite closest = null;
             double minDistance = Double.MAX_VALUE;
             
@@ -180,13 +201,32 @@ public class MapManager {
      * @param quantity number of tourists to add
      */
     public void addRandomTourists(int quantity) {
+        int minIndex = tourists.isEmpty() ? 0 : Math.min(0, Collections.min(tourists.keySet()));
         for (int i = 0; i < quantity; i++) {
-            double randomX = corner.getX() + Math.random() * size.getX();
-            double randomY = corner.getY() + Math.random() * size.getY();
-            int nextId = tourists.size() + 1;
-            tourists.add(new TouristPoint(nextId, randomX, randomY));
+            int nextId = minIndex - i - 1;
+            tourists.put(nextId, new TouristPoint(nextId, getRandomX(), getRandomY()));
         }
         associateTouristsToSites(); 
+    }
+
+    public void addTourist(Tourist tourist) {
+        tourists.put(tourist.getId(), new TouristPoint(tourist.getId(), getRandomX(), getRandomY()));
+        associateTouristToSite(tourist.getId());
+    }
+
+    public void addTourists(Collection<Tourist> tourists) {
+        for (Tourist tourist: tourists) {
+            addTourist(tourist);
+        }
+    }
+
+    public void moveTourist(int id, double newX, double newY) {
+        if (getSites().containsKey(id)) {
+            TouristPoint t = tourists.get(id);
+            t.setX(newX);
+            t.setY(newY);
+            associateTouristToSite(id);
+        }
     }
 
     /**
@@ -235,8 +275,8 @@ public class MapManager {
      * Returns the tourists points in the map
      * @return tourist points in the map
      */
-    public List<TouristPoint> getTourists() { 
-    	return tourists; 
+    public Collection<TouristPoint> getTourists() { 
+    	return tourists.values(); 
     }
     
     /**
@@ -349,5 +389,13 @@ public class MapManager {
         }
     	
     	return true;
+    }
+
+    private double getRandomX() {
+        return corner.getX() + Math.random() * size.getX();
+    }
+
+    private double getRandomY() {
+        return corner.getY() + Math.random() * size.getY();
     }
 }

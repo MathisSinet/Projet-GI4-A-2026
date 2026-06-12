@@ -60,6 +60,7 @@ public class SignupTouristController extends BaseController {
             return;
         }
         getSessionManager().loginUser(newTourist);
+        getMapManager().addTourist(newTourist);
         switchTo("user_profile.fxml");
     }
     

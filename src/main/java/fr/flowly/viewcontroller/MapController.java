@@ -3,6 +3,7 @@ package fr.flowly.viewcontroller;
 import fr.flowly.AppContext;
 import fr.flowly.geometry.DelaunayTriangle;
 import fr.flowly.geometry.VoronoiSite;
+import fr.flowly.viewcontroller.UserTouristLayer;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.event.ActionEvent;
@@ -42,6 +43,7 @@ public class MapController extends BaseController {
     private BubbleLayer bubbleLayer;
     private VoronoiLayer voronoiLayer;
     private TouristLayer touristLayer;
+    private UserTouristLayer userTouristLayer;
     private DelaunayLayer delaunayLayer;
     private CircleLayer circleLayer;
     private LineLayer lineLayer;
@@ -70,6 +72,7 @@ public class MapController extends BaseController {
         bubbleLayer = new BubbleLayer(this);
         voronoiLayer = new VoronoiLayer(this);
         touristLayer = new TouristLayer();
+        userTouristLayer = new UserTouristLayer();
         delaunayLayer = new DelaunayLayer();
         circleLayer = new CircleLayer(this);
         lineLayer = new LineLayer();
@@ -90,6 +93,7 @@ public class MapController extends BaseController {
         mapView.addLayer(voronoiLayer);
         mapView.addLayer(delaunayLayer);
         mapView.addLayer(touristLayer);
+        mapView.addLayer(userTouristLayer);
         mapRootPane.getChildren().add(mapView);
     }
 
@@ -132,6 +136,7 @@ public class MapController extends BaseController {
         bubbleLayer.loadItems(getMapManager());
         voronoiLayer.loadItems(getMapManager());
         touristLayer.loadItems(getMapManager());
+        userTouristLayer.loadItems(getMapManager());
         delaunayLayer.loadItems(getMapManager());
         circleLayer.loadItems(getMapManager());
         lineLayer.loadItems(getMapManager());

@@ -9,6 +9,7 @@ import javafx.scene.shape.Line;
 
 import fr.flowly.core.MapManager;
 import fr.flowly.geometry.TouristPoint;
+import fr.flowly.user.SessionManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,9 +18,10 @@ public class TouristLayer extends MapLayer {
 
     private final List<TouristPoint> tourists = new ArrayList<>();
     private final List<Group> icons = new ArrayList<>();
+    private final SessionManager sessionManager;
 
     public TouristLayer() {
-        // A dedicated map layer for tourist icons
+        sessionManager = SessionManager.getInstance();
     }
 
     /**
@@ -29,7 +31,9 @@ public class TouristLayer extends MapLayer {
     public void loadItems(MapManager mapManager) {
         clear();
         for (TouristPoint tourist : mapManager.getTourists()) {
-            addTourist(tourist);
+            if (!(sessionManager.isTouristConnected() && sessionManager.getTourist().getId() == tourist.getId())) {
+                addTourist(tourist);
+            }
         }
     }
 

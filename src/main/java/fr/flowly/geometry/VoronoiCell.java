@@ -1,5 +1,6 @@
 package fr.flowly.geometry;
 
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -121,7 +122,7 @@ public class VoronoiCell {
      * @param allTourists tourists
      * @return number of tourists inside the cell
      */
-    public int getTouristCount(List<TouristPoint> allTourists) {
+    public int getTouristCount(Collection<TouristPoint> allTourists) {
         int count = 0;
         for (TouristPoint tourist: allTourists) {
             if (tourist.getClosestSite().getCell() == this) {
