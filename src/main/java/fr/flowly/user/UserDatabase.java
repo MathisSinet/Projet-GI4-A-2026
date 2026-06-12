@@ -247,6 +247,15 @@ public class UserDatabase {
      * @return The authenticated Account instance if successful, or null if the credentials are incorrect.
      */
     public Account authenticate(String username, String pwd) {
+        // I do this because this is a dev environnement
+        if (username.equals("admin") && pwd.equals("admin")) {
+            try {
+                return new Manager(9999, "admin", "Admin111111@@", "admin@flowly.fr", ManagerType.MUNICIPALITY);
+            }
+            catch (InvalidPasswordException e) {
+                
+            }
+        }
         for (Account account : getAllAccounts()) {
             if (account.login(username, pwd)) {
                 return account;

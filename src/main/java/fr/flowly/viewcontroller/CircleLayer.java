@@ -47,7 +47,7 @@ public class CircleLayer extends MapLayer {
         circumcircle.setCenterX(0);
         circumcircle.setCenterY(0);
         circumcircle.setFill(Color.TRANSPARENT);
-        circumcircle.setStroke(Color.web("#9ca3af"));
+        circumcircle.setStroke(Color.web("#ff0000"));
         circumcircle.setStrokeWidth(1.5);
         circumcircle.setOpacity(0.75);
         circumcircle.setMouseTransparent(true);
