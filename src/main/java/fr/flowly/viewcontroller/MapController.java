@@ -32,6 +32,7 @@ public class MapController extends BaseController {
     @FXML private Button explorerButton;
     @FXML private Button delaunayToggle;
     @FXML private Button circleToggle;
+    @FXML private Button touristToggle;
     @FXML private Button linkToggle;
     @FXML private Button dragToggle;
 
@@ -154,7 +155,7 @@ public class MapController extends BaseController {
     }
 
     /**
-     * Handles the click event on the Line button.
+     * Handles the click event on the Circle button.
      * * @param event the action event triggered by the button click
      */
     @FXML
@@ -167,6 +168,23 @@ public class MapController extends BaseController {
             }
         } else {
             circleToggle.getStyleClass().remove("toggle-button-active");
+        }
+    }
+
+    /**
+     * Handles the click event on the Tourist button.
+     * * @param event the action event triggered by the button click
+     */
+    @FXML
+    private void handleTouristToggleAction(ActionEvent event) {
+        boolean visible = !touristLayer.isVisible();
+        touristLayer.setVisible(visible);
+        if (visible) {
+            if (!touristToggle.getStyleClass().contains("toggle-button-active")) {
+                touristToggle.getStyleClass().add("toggle-button-active");
+            }
+        } else {
+            touristToggle.getStyleClass().remove("toggle-button-active");
         }
     }
 

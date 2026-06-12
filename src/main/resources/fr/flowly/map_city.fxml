@@ -41,6 +41,11 @@
                 <Circle radius="6" stroke="BLACK" fill="TRANSPARENT" strokeWidth="1.0" />
             </graphic>
         </Button>
+        <Button fx:id="touristToggle" onAction="#handleTouristToggleAction" styleClass="toggle-button">
+            <graphic>
+                <FontIcon iconLiteral="fas-user" iconSize="18" />
+            </graphic>
+        </Button>
         <Button fx:id="linkToggle" onAction="#handleLinkToggleAction" styleClass="toggle-button">
             <graphic>
                 <Line startX="0" startY="0" endX="14" endY="14" stroke="BLACK" strokeWidth="1.0" />
