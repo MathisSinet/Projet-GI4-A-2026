@@ -43,41 +43,32 @@
 		        <Label text="CROWD DENSITY" styleClass="filter-section-title"/>
 		        <HBox spacing="10.0" alignment="CENTER">
 		            <fx:define>
-		                <ToggleGroup fx:id="fouleGroup"/>
+		                <ToggleGroup fx:id="crowdGroup"/>
 		            </fx:define>
-		            <ToggleButton text="CALM" toggleGroup="$fouleGroup" styleClass="btn-calme" prefWidth="110" prefHeight="45"/>
-		            <ToggleButton text="NORMAL" toggleGroup="$fouleGroup" styleClass="btn-normal" prefWidth="110" prefHeight="45"/>
-		            <ToggleButton text="CROWDED" toggleGroup="$fouleGroup" styleClass="btn-bonde" prefWidth="110" prefHeight="45"/>
+		            <ToggleButton text="CALM" toggleGroup="$crowdGroup" styleClass="btn-calme" prefWidth="110" prefHeight="45"/>
+		            <ToggleButton text="NORMAL" toggleGroup="$crowdGroup" styleClass="btn-normal" prefWidth="110" prefHeight="45"/>
+		            <ToggleButton text="CROWDED" toggleGroup="$crowdGroup" styleClass="btn-bonde" prefWidth="110" prefHeight="45"/>
 		        </HBox>
 		
 		        <Label text="CENTER OF INTEREST" styleClass="filter-section-title"/>
 		        <HBox spacing="10.0" alignment="CENTER">
 		            <fx:define>
-		                <ToggleGroup fx:id="interetGroup"/>
+		                <ToggleGroup fx:id="siteTypeGroup"/>
 		            </fx:define>
-		            <ToggleButton text="LOCAL CRAFTS" toggleGroup="$interetGroup" styleClass="btn-artisan" prefWidth="110" prefHeight="45"/>
-		            <ToggleButton text="MUSEUM" toggleGroup="$interetGroup" styleClass="btn-plage" prefWidth="110" prefHeight="45"/>
-		            <ToggleButton text="MONUMENT" toggleGroup="$interetGroup" styleClass="btn-monument" prefWidth="110" prefHeight="45"/>
+		            <ToggleButton text="MUNICIPALITY" toggleGroup="$siteTypeGroup" styleClass="btn-artisan" prefWidth="110" prefHeight="45"/>
+		            <ToggleButton text="MERCHANTS" toggleGroup="$siteTypeGroup" styleClass="btn-plage" prefWidth="110" prefHeight="45"/>
+		            <ToggleButton text="RECREATION" toggleGroup="$siteTypeGroup" styleClass="btn-monument" prefWidth="110" prefHeight="45"/>
+					<ToggleButton text="CULTURAL" toggleGroup="$siteTypeGroup" styleClass="btn-monument" prefWidth="110" prefHeight="45"/>
 		        </HBox>
 		
 		        <Label text="PRICE" styleClass="filter-section-title"/>
 		        <HBox spacing="0.0" alignment="CENTER">
 		            <fx:define>
-		                <ToggleGroup fx:id="prixGroup"/>
+		                <ToggleGroup fx:id="priceGroup"/>
 		            </fx:define>
-		            <ToggleButton text="PAID" toggleGroup="$prixGroup" styleClass="btn-payant" prefWidth="160" prefHeight="45"/>
-		            <ToggleButton text="FREE" toggleGroup="$prixGroup" styleClass="btn-gratuit" prefWidth="160" prefHeight="45" selected="true"/>
+		            <ToggleButton text="PAID" toggleGroup="$priceGroup" styleClass="btn-payant" prefWidth="160" prefHeight="45" selected="true"/>
+		            <ToggleButton text="FREE" toggleGroup="$priceGroup" styleClass="btn-gratuit" prefWidth="160" prefHeight="45"/>
 		        </HBox>
-		
-		        <Label text="DISTANCE" styleClass="filter-section-title"/>
-		        <VBox spacing="5.0">
-		            <Slider fx:id="distanceSlider" min="50" max="500" value="200" styleClass="slider"/>
-		            <HBox alignment="CENTER" spacing="115.0">
-		                <Label text="50m" styleClass="distance-label"/>
-		                <Label text="200m" styleClass="distance-label"/>
-		                <Label text="500m" styleClass="distance-label"/>
-		            </HBox>
-		        </VBox>
 		    </VBox>
 		</center>
 

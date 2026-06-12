@@ -7,7 +7,10 @@ import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
@@ -41,6 +44,9 @@ public class UserDatabase {
         List<Tourist> tourists = new ArrayList<>();
         List<Manager> managers = new ArrayList<>();
     }
+
+    private final Map<Integer, Tourist> touristMap;
+    private final Map<Integer, Manager> managerMap;
     
     /**
      * Database constructor.
@@ -50,6 +56,14 @@ public class UserDatabase {
     public UserDatabase() {
         this.gson = new GsonBuilder().create();
         this.data = loadData();
+        this.touristMap = new HashMap<>();
+        this.managerMap = new HashMap<>();
+        for (Tourist tourist: data.tourists) {
+            touristMap.put(tourist.getId(), tourist);
+        }
+        for (Manager manager: data.managers) {
+            managerMap.put(manager.getId(), manager);
+        }
     }
 
     /**
@@ -167,6 +181,7 @@ public class UserDatabase {
             throw new UsernameExistsException("An account already exists with that username");
         }
         data.tourists.add(tourist);
+        touristMap.put(tourist.getId(), tourist);
         saveData();
     }
     
@@ -181,6 +196,7 @@ public class UserDatabase {
             throw new UsernameExistsException("An account already exists with that username");
         }
         data.managers.add(manager);
+        managerMap.put(manager.getId(), manager);
         saveData();
     }
 
@@ -199,6 +215,7 @@ public class UserDatabase {
      */
     public void removeTourist(Tourist tourist) {
         data.tourists.remove(tourist);
+        touristMap.remove(tourist.getId());
         saveData();
     }
 
@@ -209,6 +226,7 @@ public class UserDatabase {
      */
     public void removeManager(Manager manager) {
         data.managers.remove(manager);
+        managerMap.remove(manager.getId());
         saveData();
     }
 
@@ -226,6 +244,14 @@ public class UserDatabase {
      */
     public List<Manager> getManagers() {
         return data.managers;
+    }
+
+    public Map<Integer, Tourist> getTouristMap() {
+        return touristMap;
+    }
+
+    public Map<Integer, Manager> getManagerMap() {
+        return managerMap;
     }
     
     /**

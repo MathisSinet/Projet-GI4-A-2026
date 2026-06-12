@@ -17,8 +17,12 @@ public class VoronoiLayer extends MapLayer {
 
     private final List<VoronoiSite> sites = new ArrayList<>();
     private final List<Polygon> polygons = new ArrayList<>();
+    // Reference to the controller
+    private final MapController mainController;
 
-    public VoronoiLayer() { }
+    public VoronoiLayer(MapController controller) {
+        this.mainController = controller;
+    }
 
     /**
      * Loads Voronoi cells from a MapManager
@@ -27,7 +31,7 @@ public class VoronoiLayer extends MapLayer {
     public void loadItems(MapManager mapManager) {
         clear();
         for (VoronoiSite site : mapManager.getSites().values()) {
-            if (site.getCell() != null) {
+            if (mapManager.isSiteMatchingFilters(site, mainController.getDB()) && site.getCell() != null) {
                 addCell(site);
             }
         }
@@ -65,11 +69,6 @@ public class VoronoiLayer extends MapLayer {
         for (int i = 0; i < sites.size(); i++) {
             VoronoiSite site = sites.get(i);
             Polygon polygon = polygons.get(i);
-            
-            if(!site.isVisible()) {
-            	polygon.setVisible(false);
-            	continue;
-            }
             
             VoronoiCell cell = site.getCell();
             List<Point> vertices = cell.getCellVertices();

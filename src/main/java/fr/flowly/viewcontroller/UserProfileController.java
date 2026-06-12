@@ -5,8 +5,6 @@ import fr.flowly.AppContext;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
-import fr.flowly.user.SessionManager;
-import javafx.event.ActionEvent;
 
 public class UserProfileController extends BaseController {
     @FXML private ComboBox<String> historyCombo;

@@ -1,10 +1,12 @@
 package fr.flowly.viewcontroller;
 
 import fr.flowly.AppContext;
+import fr.flowly.core.CrowdOption;
+import fr.flowly.core.PriceOption;
+import fr.flowly.user.ManagerType;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.Slider;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.ToggleButton;
 
@@ -14,12 +16,9 @@ import javafx.scene.control.ToggleButton;
 public class ExploreController extends BaseController {
 
     @FXML private Button homeButton;
-    @FXML private ToggleGroup fouleGroup;
-    @FXML private ToggleGroup interetGroup;
-    @FXML private ToggleGroup prixGroup;
-    @FXML private Slider distanceSlider;
-    
-    private AppContext localApp;
+    @FXML private ToggleGroup crowdGroup;
+    @FXML private ToggleGroup siteTypeGroup;
+    @FXML private ToggleGroup priceGroup;
 
     /**
      * Initializes the controller with the application context.
@@ -27,7 +26,6 @@ public class ExploreController extends BaseController {
      */
     public ExploreController(AppContext app) {
         super(app);
-        this.localApp = app;
     }
 
     /**
@@ -49,28 +47,17 @@ public class ExploreController extends BaseController {
     @FXML 
     private void handleApplyFiltersAction(ActionEvent event) {
     	
-    	ToggleButton selectedFoule = (ToggleButton) fouleGroup.getSelectedToggle();
-    	String foulePreference = (selectedFoule != null) ? selectedFoule.getText() : "ANY";
+    	ToggleButton selectedCrownOption = (ToggleButton) crowdGroup.getSelectedToggle();
+        CrowdOption crowdPreference = selectedCrownOption == null ? CrowdOption.ANY : CrowdOption.valueOf(selectedCrownOption.getText());
     	
-    	
-    	ToggleButton selectedInteret = (ToggleButton) interetGroup.getSelectedToggle();
-    	String interetPreference = (selectedInteret != null) ? selectedInteret.getText() : "ANY";
+    	ToggleButton selectedSiteType = (ToggleButton) siteTypeGroup.getSelectedToggle();
+    	ManagerType siteTypePreference = selectedSiteType == null ? ManagerType.ANY : ManagerType.valueOf(selectedSiteType.getText());
 
     	
-    	ToggleButton selectedPrix = (ToggleButton) prixGroup.getSelectedToggle();
-    	String prixPreference = (selectedPrix != null) ? selectedPrix.getText() : "ANY";
+    	ToggleButton selectedPrice = (ToggleButton) priceGroup.getSelectedToggle();
+    	PriceOption pricePreference = selectedPrice == null ? PriceOption.ANY : PriceOption.valueOf(selectedPrice.getText());
     	
-    	double maxDistance = distanceSlider.getValue();
-    	
-    	fr.flowly.core.MapManager mapManager = localApp.getMapManager();
-    	
-    	if (mapManager != null) {
-    		for (fr.flowly.geometry.VoronoiSite site : mapManager.getSites().values()) {
-    			boolean keepVisible = mapManager.isSiteMatchingFilters(site, foulePreference, interetPreference, prixPreference, maxDistance);
-    			
-    			site.setVisible(keepVisible);
-    		}
-    	}
+    	getMapManager().setFilters(crowdPreference, siteTypePreference, pricePreference);
     	
     	switchTo("map_city.fxml");
     	

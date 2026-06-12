@@ -36,7 +36,9 @@ public class BubbleLayer extends MapLayer {
     public void loadItems(MapManager mapManager) {
         clear();
         for (VoronoiSite site: mapManager.getSites().values()) {
-            addSite(site);
+            if (mapManager.isSiteMatchingFilters(site, mainController.getDB())) {
+                addSite(site);
+            }
         }
     }
 
@@ -51,12 +53,7 @@ public class BubbleLayer extends MapLayer {
         
         // Determine base color according to capacity thresholds
         final Color baseColor;
-        double occupancy = 0.0;
-        
-        // Pass the global tourist list into the cell's getTouristCount method
-        if (site.getMaxCapacity() > 0 && site.getCell() != null && mainController != null) {
-            occupancy = (double) site.getCell().getTouristCount(mainController.getMapManager().getTourists()) / site.getMaxCapacity();
-        }
+        double occupancy = mainController.getMapManager().getOccupancyForCell(site.getId());
 
         if (occupancy >= 0.80) {
             baseColor = Color.web("#e57373"); // Red for 80% or more
@@ -158,27 +155,9 @@ public class BubbleLayer extends MapLayer {
 
     @Override
     protected void layoutLayer() {
-    	
-    	java.util.Map<Integer, VoronoiSite> managerSites = mainController.getMapManager().getSites();
-    	
         for (int i = 0; i < points.size(); i++) {
             MapPoint point = points.get(i);
             Circle circle = circles.get(i);
-            
-            boolean siteVisible = true;
-            for(VoronoiSite s : managerSites.values()) {
-            	if(Math.abs(s.getY() - point.getLatitude()) < 1e-6 && Math.abs(s.getX() - point.getLongitude()) < 1e-6) {
-            		siteVisible = s.isVisible();
-            		break;
-            	}
-            }
-            
-            if(!siteVisible) {
-            	circle.setVisible(false);
-            	continue;
-            } else {
-            	circle.setVisible(true);
-            }
             
             // Conversion of coordinates GPS in pixels
             Point2D mapPoint = getMapPoint(point.getLatitude(), point.getLongitude());

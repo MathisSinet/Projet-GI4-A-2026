@@ -67,7 +67,7 @@ public class MapController extends BaseController {
 
         // 2. Create layers
         bubbleLayer = new BubbleLayer(this);
-        voronoiLayer = new VoronoiLayer();
+        voronoiLayer = new VoronoiLayer(this);
         touristLayer = new TouristLayer();
         delaunayLayer = new DelaunayLayer();
         circleLayer = new CircleLayer(this);

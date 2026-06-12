@@ -8,6 +8,8 @@ import java.util.Map;
 import java.util.HashMap;
 
 import fr.flowly.geometry.*;
+import fr.flowly.user.ManagerType;
+import fr.flowly.user.UserDatabase;
 
 /**
  * Class that manages the map
@@ -30,6 +32,19 @@ public class MapManager {
      * Cache of the number of tourists for each cell
      */
     private final Map<Integer, Integer> touristCountCache;
+
+    /**
+     * Crowd filter
+     */
+    private CrowdOption crowdFilter;
+    /**
+     * Site type filter
+     */
+    private ManagerType siteTypeFilter;
+    /**
+     * Price filter
+     */
+    private PriceOption priceFilter;
 
     /**
      * Bottom left corner of the map
@@ -68,6 +83,9 @@ public class MapManager {
         this.touristCountCache = new HashMap<>();
         this.corner = corner;
         this.size = size;
+        this.crowdFilter = CrowdOption.ANY;
+        this.siteTypeFilter = ManagerType.ANY;
+        this.priceFilter = PriceOption.ANY;
     }
 
     /**
@@ -119,8 +137,6 @@ public class MapManager {
      */
     public void bulkImportSites(String path) throws java.io.IOException {
         List<String> lines = Files.readAllLines(Paths.get(path));
-        
-        String[] categoriesDefault = {"LOCAL CRAFTS", "MUSEUM", "MONUMENT"};
 
         for (String line: lines.subList(1, lines.size())) {
             String[] splits = line.split(",");
@@ -131,17 +147,9 @@ public class MapManager {
                 String name = splits[3];
                 int maxCapacity = Integer.parseInt(splits[4]);
                 int managerId = Integer.parseInt(splits[5]);
-                
-                String category;
-                boolean isFree;
-                
-                if(splits.length >= 8) {
-                	category = splits[6].trim().toUpperCase();
-                	isFree = Boolean.parseBoolean(splits[7].trim());
-                } else {
-                	category = categoriesDefault[id % categoriesDefault.length];
-                	isFree = (id % 2 == 0);
-                }
+                boolean isFree = splits.length >= 7 
+                    ? "1".equals(splits[6])
+                    : false;
                 
                 getSites().put(id, new VoronoiSite (
                 		id,
@@ -150,7 +158,6 @@ public class MapManager {
                 		y,
                 		maxCapacity,
                 		managerId,
-                		category,
                 		isFree
                 	));
             }
@@ -286,46 +293,51 @@ public class MapManager {
         }
         return touristCountCache.get(siteId);
     }
+
+    public double getOccupancyForCell(int siteId) {
+        return getTouristCountForCell(siteId) / getSites().get(siteId).getMaxCapacity();
+    }
+
+    public ManagerType getManagerTypeForSite(int siteId, UserDatabase db) {
+        int managerId = getSites().get(siteId).getManagerId();
+        if (db.getManagerMap().containsKey(managerId)) {
+            return db.getManagerMap().get(managerId).getType();
+        }
+        else return ManagerType.ANY;
+    }
     
+    public void setFilters(CrowdOption crowdFilter, ManagerType siteTypeFilter, PriceOption priceFilter) {
+        this.crowdFilter = crowdFilter;
+        this.siteTypeFilter = siteTypeFilter;
+        this.priceFilter = priceFilter;
+    }
+
+    public void resetFilters() {
+        crowdFilter = CrowdOption.ANY;
+        siteTypeFilter = ManagerType.ANY;
+        priceFilter = PriceOption.ANY;
+    }
     
-    public boolean isSiteMatchingFilters(VoronoiSite site, String foulePref, String interetPref, String prixPref, double maxDist) {
-    	
-    	if (!interetPref.equals("ANY") && site.getCategory() != null) {
-    		if (!site.getCategory().trim().equalsIgnoreCase(interetPref.trim())){
-    			return false;
-    			
-    		}
-    		return false;
-    	}
-    	
-    	if (!prixPref.equals("ANY")) {
-    		boolean wantFree = prixPref.equalsIgnoreCase("FREE");
-    		if (site.isFree() !=wantFree) {
-    			return false;
-    		}
-    	}
-    	
-    	if(!foulePref.equals("ANY")) {
-    		int currentTourists = getTouristCountForCell(site.getId());
-    		double ratio = (double) currentTourists / site.getMaxCapacity();
-    		
-    		if (foulePref.equalsIgnoreCase("CALM") && ratio > 0.35) return false;
-    		if (foulePref.equalsIgnoreCase("NORMAL") && (ratio <= 0.35 || ratio > 0.75)) return false;
-    		if (foulePref.equalsIgnoreCase("CROWDED") && ratio <= 0.75) return false;
-    	}
-    	
-    	Point kyotoCenter = new Point(135.7681, 35.0116);
-    	double distanceMeters = site.distance(kyotoCenter) * 111000;
-    	
-    	if(distanceMeters > (maxDist * 25)) {
-    		return false; 
-    	}
+    public boolean isSiteMatchingFilters(VoronoiSite site, UserDatabase db) {
+    	if (crowdFilter != CrowdOption.ANY) {
+            final double occupancy = getOccupancyForCell(site.getId());
+            if (
+                crowdFilter == CrowdOption.CALM && occupancy >= 0.5
+                || crowdFilter == CrowdOption.NORMAL && (occupancy < 0.5 || occupancy >= 0.8)
+                || crowdFilter == CrowdOption.CROWDED && occupancy < 0.8
+            ) {
+                return false;
+            }
+        }
+
+        if (priceFilter == PriceOption.FREE && !site.isSiteFree()) {
+            return false;
+        }
+
+        if (siteTypeFilter != ManagerType.ANY && getManagerTypeForSite(site.getId(), db) != siteTypeFilter) {
+            return false;
+        }
     	
     	return true;
     }
-    
-    
-    
-    
-    
 }
