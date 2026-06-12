@@ -11,6 +11,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ComboBox?>
 
 <StackPane prefHeight="874.0" prefWidth="400.0" xmlns:fx="http://javafx.com/fxml"
 			fx:controller="fr.flowly.viewcontroller.SignupManagerController">
@@ -45,19 +46,17 @@
                 
                 <Label text="Create Manager Account" styleClass="form-heading"/>
                 
-                <TextField promptText="Business Name" styleClass="login-input"/>
+                <TextField fx:id="usernameField" promptText="Business Name" styleClass="login-input"/>
                 
-                <TextField promptText="Business Category" styleClass="login-input"/>
+                <ComboBox fx:id="categoryComboBox" promptText="Business Category" styleClass="login-input"/>
                 
-                <TextField promptText="Address" styleClass="login-input"/>
+                <TextField fx:id="emailField" promptText="Email" styleClass="login-input"/>
                 
-                <TextField promptText="Email" styleClass="login-input"/>
+                <PasswordField fx:id="passwordField" promptText="Password" styleClass="login-input"/>
                 
-                <PasswordField promptText="Password" styleClass="login-input"/>
+                <Button fx:id="signUpManagerButton" text="Sign Up" onAction="#handleSignupAction" styleClass="primary-button"/>
                 
-                <Button text="Sign Up" onAction="#handleSignupAction" fx:id="signUpManagerButton" styleClass="primary-button"/>
-                
-                <Button text="Back" onAction="#handleBackAction" styleClass="link-button"/>
+                <Button fx:id="BackManagerButton" text="Back" onAction="#handleBackAction" styleClass="link-button"/>
                 
             </VBox>
         </bottom>
