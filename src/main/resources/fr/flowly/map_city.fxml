@@ -106,7 +106,7 @@
                                 <Label text="Area:" styleClass="pop-label"/>
                                 <Label fx:id="popupAreaLabel" styleClass="pop-value"/>
                             </HBox>
-                            <HBox spacing="8.0">
+                            <HBox fx:id="popupDistanceGroup" spacing="8.0">
                                 <Label text="Distance:" styleClass="pop-label"/>
                                 <Label fx:id="popupDistanceLabel" styleClass="pop-value"/>
                             </HBox>

@@ -184,6 +184,30 @@ public class Point {
     }
 
     /**
+     * Approximate the distance between two points on the Earth surface using an
+     * equirectangular approximation.
+     * <p>
+     * Coordinates are interpreted as longitude (x) and latitude (y). This method
+     * is suitable for distances under about 100 km and away from the poles.
+     * </p>
+     * @param point the other point with longitude and latitude coordinates
+     * @return approximate distance between the two points in kilometers
+     */
+    public double distanceMap(Point point) {
+        final double earthRadiusKm = 6371.0;
+
+        double lat0 = Math.toRadians(this.getY());
+        double lat1 = Math.toRadians(point.getY());
+        double lon0 = Math.toRadians(this.getX());
+        double lon1 = Math.toRadians(point.getX());
+
+        double x = (lon1 - lon0) * Math.cos((lat0 + lat1) / 2.0);
+        double y = lat1 - lat0;
+
+        return earthRadiusKm * Math.sqrt(x * x + y * y);
+    }
+
+    /**
      * Builds a point from a given {@link javafx.geometry.Point2D} point
      * @param point
      */

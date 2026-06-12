@@ -221,7 +221,7 @@ public class MapManager {
     }
 
     public void moveTourist(int id, double newX, double newY) {
-        if (getSites().containsKey(id)) {
+        if (tourists.containsKey(id)) {
             TouristPoint t = tourists.get(id);
             t.setX(newX);
             t.setY(newY);
@@ -277,6 +277,10 @@ public class MapManager {
      */
     public Collection<TouristPoint> getTourists() { 
     	return tourists.values(); 
+    }
+
+    public Map<Integer, TouristPoint> getTouristMap() {
+        return tourists;
     }
     
     /**

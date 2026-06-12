@@ -3,11 +3,11 @@ package fr.flowly.viewcontroller;
 import fr.flowly.AppContext;
 import fr.flowly.geometry.DelaunayTriangle;
 import fr.flowly.geometry.VoronoiSite;
-import fr.flowly.viewcontroller.UserTouristLayer;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.control.TextField;
 
@@ -25,6 +25,7 @@ public class MapController extends BaseController {
     @FXML private Label popupLatLabel;
     @FXML private Label popupLonLabel;
     @FXML private Label popupAreaLabel;
+    @FXML private HBox popupDistanceGroup;
     @FXML private Label popupDistanceLabel;
 
     @FXML private StackPane hoverDelaunayPopupOverlay;
@@ -72,7 +73,7 @@ public class MapController extends BaseController {
         bubbleLayer = new BubbleLayer(this);
         voronoiLayer = new VoronoiLayer(this);
         touristLayer = new TouristLayer();
-        userTouristLayer = new UserTouristLayer();
+        userTouristLayer = new UserTouristLayer(this);
         delaunayLayer = new DelaunayLayer();
         circleLayer = new CircleLayer(this);
         lineLayer = new LineLayer();
@@ -97,7 +98,6 @@ public class MapController extends BaseController {
         mapRootPane.getChildren().add(mapView);
     }
 
-    
     public void updateAndShowPopup(VoronoiSite site) {
         popupNameLabel.setText(site.getName());
         popupTypeLabel.setText(getMapManager().getManagerTypeForSite(site.getId(), getDB()).toString());
@@ -105,7 +105,16 @@ public class MapController extends BaseController {
         popupLatLabel.setText(String.format("%.4f", site.getY()));
         popupLonLabel.setText(String.format("%.4f", site.getX()));
         popupAreaLabel.setText(String.format("%.4f", site.getCell().getMapArea()) + " km²");
-        popupDistanceLabel.setText("100"); // TODO
+        if (getSessionManager().isTouristConnected()
+            && getMapManager().getTouristMap().containsKey(getSessionManager().getTourist().getId())) {
+            popupDistanceGroup.setVisible(true);
+            popupDistanceLabel.setText(String.format("%.4f",
+                getMapManager().getTouristMap().get(getSessionManager().getTourist().getId()).distanceMap(site)
+            ) + " km");
+        }
+        else {
+            popupDistanceGroup.setVisible(false);
+        }
         
         hoverPopupOverlay.setVisible(true);
     }
