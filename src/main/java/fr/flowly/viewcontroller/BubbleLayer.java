@@ -158,9 +158,27 @@ public class BubbleLayer extends MapLayer {
 
     @Override
     protected void layoutLayer() {
+    	
+    	java.util.Map<Integer, VoronoiSite> managerSites = mainController.getMapManager().getSites();
+    	
         for (int i = 0; i < points.size(); i++) {
             MapPoint point = points.get(i);
             Circle circle = circles.get(i);
+            
+            boolean siteVisible = true;
+            for(VoronoiSite s : managerSites.values()) {
+            	if(Math.abs(s.getY() - point.getLatitude()) < 1e-6 && Math.abs(s.getX() - point.getLongitude()) < 1e-6) {
+            		siteVisible = s.isVisible();
+            		break;
+            	}
+            }
+            
+            if(!siteVisible) {
+            	circle.setVisible(false);
+            	continue;
+            } else {
+            	circle.setVisible(true);
+            }
             
             // Conversion of coordinates GPS in pixels
             Point2D mapPoint = getMapPoint(point.getLatitude(), point.getLongitude());

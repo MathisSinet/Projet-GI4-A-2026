@@ -24,6 +24,11 @@ public class VoronoiSite extends Point {
      * Id of the site's manager
      */
     private int managerId;
+    
+    
+    private String category;
+    private boolean isFree;
+    private boolean isVisible = true;
 
     /**
      * Creates a new Voronoi Site with only (x,y) coordinates
@@ -32,6 +37,7 @@ public class VoronoiSite extends Point {
      */
     public VoronoiSite(double x, double y) {
         super(x, y);
+        
     }
 
     /**
@@ -43,13 +49,16 @@ public class VoronoiSite extends Point {
      * @param maxCapacity maximum capacity of the site
      * @param managerId id of the cell's manager
      */
-    public VoronoiSite(int id, String name, double x, double y, int maxCapacity, int managerId) {
+    public VoronoiSite(int id, String name, double x, double y, int maxCapacity, int managerId, String category, boolean isFree) {
         super(x, y);
         this.id = id;
         this.name = name;
         this.maxCapacity = maxCapacity;
         this.managerId = managerId;
+        this.category = category;
+        this.isFree = isFree;
     }
+    
 
     /**
      * Returns the site's cell
@@ -105,5 +114,21 @@ public class VoronoiSite extends Point {
      */
     public int getManagerId() {
         return managerId;
+    }
+    
+    public String getCategory() {
+    	return category;
+    }
+    
+    public boolean isFree() {
+    	return isFree;
+    }
+    
+    public boolean isVisible() {
+    	return isVisible;
+    }
+    
+    public void setVisible(boolean visible) {
+    	this.isVisible = visible;
     }
 }

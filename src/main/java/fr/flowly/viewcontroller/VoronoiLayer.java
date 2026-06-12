@@ -65,6 +65,12 @@ public class VoronoiLayer extends MapLayer {
         for (int i = 0; i < sites.size(); i++) {
             VoronoiSite site = sites.get(i);
             Polygon polygon = polygons.get(i);
+            
+            if(!site.isVisible()) {
+            	polygon.setVisible(false);
+            	continue;
+            }
+            
             VoronoiCell cell = site.getCell();
             List<Point> vertices = cell.getCellVertices();
 

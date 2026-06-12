@@ -119,20 +119,42 @@ public class MapManager {
      */
     public void bulkImportSites(String path) throws java.io.IOException {
         List<String> lines = Files.readAllLines(Paths.get(path));
+        
+        String[] categoriesDefault = {"LOCAL CRAFTS", "MUSEUM", "MONUMENT"};
 
         for (String line: lines.subList(1, lines.size())) {
             String[] splits = line.split(",");
             try {
                 int id = Integer.parseInt(splits[0]);
-                getSites().put(id, new VoronoiSite(
-                    id, 
-                    splits[3], 
-                    Double.parseDouble(splits[1]), 
-                    Double.parseDouble(splits[2]), 
-                    Integer.parseInt(splits[4]), 
-                    Integer.parseInt(splits[5])
-                ));
+                double x = Double.parseDouble(splits[1]);
+                double y = Double.parseDouble(splits[2]);
+                String name = splits[3];
+                int maxCapacity = Integer.parseInt(splits[4]);
+                int managerId = Integer.parseInt(splits[5]);
+                
+                String category;
+                boolean isFree;
+                
+                if(splits.length >= 8) {
+                	category = splits[6].trim().toUpperCase();
+                	isFree = Boolean.parseBoolean(splits[7].trim());
+                } else {
+                	category = categoriesDefault[id % categoriesDefault.length];
+                	isFree = (id % 2 == 0);
+                }
+                
+                getSites().put(id, new VoronoiSite (
+                		id,
+                		name,
+                		x,
+                		y,
+                		maxCapacity,
+                		managerId,
+                		category,
+                		isFree
+                	));
             }
+            
             catch (ArrayIndexOutOfBoundsException e) {
                 System.err.println("Could not parse line: " + line);
                 continue;
@@ -264,4 +286,46 @@ public class MapManager {
         }
         return touristCountCache.get(siteId);
     }
+    
+    
+    public boolean isSiteMatchingFilters(VoronoiSite site, String foulePref, String interetPref, String prixPref, double maxDist) {
+    	
+    	if (!interetPref.equals("ANY") && site.getCategory() != null) {
+    		if (!site.getCategory().trim().equalsIgnoreCase(interetPref.trim())){
+    			return false;
+    			
+    		}
+    		return false;
+    	}
+    	
+    	if (!prixPref.equals("ANY")) {
+    		boolean wantFree = prixPref.equalsIgnoreCase("FREE");
+    		if (site.isFree() !=wantFree) {
+    			return false;
+    		}
+    	}
+    	
+    	if(!foulePref.equals("ANY")) {
+    		int currentTourists = getTouristCountForCell(site.getId());
+    		double ratio = (double) currentTourists / site.getMaxCapacity();
+    		
+    		if (foulePref.equalsIgnoreCase("CALM") && ratio > 0.35) return false;
+    		if (foulePref.equalsIgnoreCase("NORMAL") && (ratio <= 0.35 || ratio > 0.75)) return false;
+    		if (foulePref.equalsIgnoreCase("CROWDED") && ratio <= 0.75) return false;
+    	}
+    	
+    	Point kyotoCenter = new Point(135.7681, 35.0116);
+    	double distanceMeters = site.distance(kyotoCenter) * 111000;
+    	
+    	if(distanceMeters > (maxDist * 25)) {
+    		return false; 
+    	}
+    	
+    	return true;
+    }
+    
+    
+    
+    
+    
 }
