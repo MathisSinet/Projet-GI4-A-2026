@@ -74,6 +74,7 @@
 
         <bottom>
             <VBox alignment="CENTER" spacing="10.0">
+                <Button text="RESET FILTERS" onAction="#handleResetFiltersAction" styleClass="secondary-button"/>
                 <Button text="CHOOSE YOUR PATH" onAction="#handleApplyFiltersAction" styleClass="action-button"/>
                 
                 <HBox spacing="25.0" styleClass="nav-bar" alignment="CENTER">

@@ -115,8 +115,21 @@
     -fx-background-color: #4bc1c6 ;
 }
 
-
-
+.secondary-button {
+    -fx-background-color: #aaa ;
+    -fx-text-fill: #121212 ;
+    -fx-font-family: 'Poppins', sans-serif;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 25;
+    -fx-pref-height: 50px;
+    -fx-min-width: 290;
+    -fx-max-width: 290;
+    -fx-cursor: hand;
+}
+.secondary-button:hover {
+    -fx-background-color: #bbb ;
+}
 
 
 

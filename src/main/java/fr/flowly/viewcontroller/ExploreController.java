@@ -61,6 +61,14 @@ public class ExploreController extends BaseController {
     	
     	switchTo("map_city.fxml");
     	
-    }   
+    }
     
+    @FXML
+    private void handleResetFiltersAction(ActionEvent event) {
+        crowdGroup.selectToggle(null);
+        siteTypeGroup.selectToggle(null);
+        priceGroup.selectToggle(null);
+        getMapManager().resetFilters();
+        switchTo("map_city.fxml");
+    }
 }
