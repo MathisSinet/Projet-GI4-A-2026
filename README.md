@@ -84,5 +84,5 @@ mvn clean javafx:run (On restricted environments, you can run ./mvnw clean javaf
 Made with ❤️, 🫧 and clean code in Cergy-Pontoise, France.
 
 <a href="https://github.com/MathisSinet/Projet-GI4-A-2026/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=FLG95/Projet-GI4-A-2026" />
+  <img src="https://contrib.rocks/image?repo=FLG95/Projet-GI4-A-2026" alt="View Team Members"/>
 </a>
