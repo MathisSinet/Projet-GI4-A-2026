@@ -298,6 +298,16 @@ public class MapManager {
         return getTouristCountForCell(siteId) / getSites().get(siteId).getMaxCapacity();
     }
 
+    public double getTriangleImbalance(DelaunayTriangle triangle) {
+        double v1 = getOccupancyForCell(triangle.getP1().getId());
+        double v2 = getOccupancyForCell(triangle.getP2().getId());
+        double v3 = getOccupancyForCell(triangle.getP3().getId());
+        double m = (v1 + v2 + v3) / 3.;
+        return Math.sqrt(
+            ((v1-m)*(v1-m) + (v2-m)*(v2-m) + (v3-m)*(v3-m)) / 3.
+        );
+    }
+
     public ManagerType getManagerTypeForSite(int siteId, UserDatabase db) {
         int managerId = getSites().get(siteId).getManagerId();
         if (db.getManagerMap().containsKey(managerId)) {

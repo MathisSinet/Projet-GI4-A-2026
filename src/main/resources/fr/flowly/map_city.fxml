@@ -115,12 +115,12 @@
                             <Insets top="15.0" right="20.0" bottom="15.0" left="20.0"/>
                         </padding>
                         
-                        <Label text="ZONE STATS" styleClass="popup-hover-title"/>
+                        <Label text="TRIANGLE STATS" styleClass="popup-hover-title"/>
                         
                         <VBox spacing="6.0" alignment="TOP_LEFT">
                             <HBox spacing="8.0">
-                                <Label text="Test:" styleClass="pop-label"/>
-                                <Label fx:id="popupTestLabel" text="Shibuya Station" styleClass="pop-value"/>
+                                <Label text="Imbalance:" styleClass="pop-label"/>
+                                <Label fx:id="popupImbalanceLabel" text="Shibuya Station" styleClass="pop-value"/>
                             </HBox>
                         </VBox>
                     </VBox>

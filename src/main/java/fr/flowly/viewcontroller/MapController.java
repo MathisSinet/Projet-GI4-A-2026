@@ -27,7 +27,7 @@ public class MapController extends BaseController {
     @FXML private Label popupDistanceLabel;
 
     @FXML private StackPane hoverDelaunayPopupOverlay;
-    @FXML private Label popupTestLabel;
+    @FXML private Label popupImbalanceLabel;
     
     @FXML private Button explorerButton;
     @FXML private Button delaunayToggle;
@@ -95,7 +95,7 @@ public class MapController extends BaseController {
     
     public void updateAndShowPopup(VoronoiSite site) {
         popupNameLabel.setText(site.getName());
-        popupTypeLabel.setText("..."); // TODO
+        popupTypeLabel.setText(getMapManager().getManagerTypeForSite(site.getId(), getDB()).toString());
         popupTouristsLabel.setText(getMapManager().getTouristCountForCell(site.getId()) + " / " + site.getMaxCapacity());
         popupLatLabel.setText(String.format("%.4f", site.getY()));
         popupLonLabel.setText(String.format("%.4f", site.getX()));
@@ -106,7 +106,16 @@ public class MapController extends BaseController {
     }
 
     public void updateAndShowDelaunayPopup(DelaunayTriangle triangle) {
-        popupTestLabel.setText(String.format("Center: %.4f, %.4f | Radius: %.4f", triangle.getCenter().getY(), triangle.getCenter().getX(), triangle.getRadius()));
+        String text;
+        double imbalance = getMapManager().getTriangleImbalance(triangle);
+        if (imbalance < 0.1) {
+            text = "Low";
+        } else if (imbalance < 0.2) {
+            text = "Medium";
+        } else {
+            text = "High";
+        }
+        popupImbalanceLabel.setText(text);
         hoverDelaunayPopupOverlay.setVisible(true);
     }
 
