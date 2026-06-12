@@ -37,8 +37,9 @@ public class SignupManagerController extends BaseController {
     @FXML
     private void handleSignupAction(ActionEvent event) {
         Manager newManager;
-        if(usernameField.getText().isBlank() || passwordField.getText().isBlank() || emailField.getText().isBlank()) {
-        	createAndShowAlert(AlertType.WARNING, "Erreur", "Please fill both fields");
+        if(usernameField.getText().isBlank() || passwordField.getText().isBlank() || emailField.getText().isBlank()
+            || categoryComboBox.getValue() == null) {
+        	createAndShowAlert(AlertType.WARNING, "Erreur", "Please fill all fields");
     		return;
         }
         

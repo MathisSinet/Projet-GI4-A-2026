@@ -57,7 +57,7 @@ public abstract class BaseController {
     }
 
     /**
-     * Create and shows an alert
+     * Creates and shows an alert
      * @param type alert type
      * @param title alert title
      * @param headerText alert header text
@@ -72,7 +72,7 @@ public abstract class BaseController {
     }
 
     /**
-     * Create and shows an alert
+     * Creates and shows an alert
      * @param type alert type
      * @param title alert title
      * @param headerText alert header text
