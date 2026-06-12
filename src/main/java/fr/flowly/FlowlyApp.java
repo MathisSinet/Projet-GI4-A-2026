@@ -1,10 +1,12 @@
 package fr.flowly;
 
 import javafx.animation.PauseTransition;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.scene.image.Image;
 import javafx.util.Duration;
 
 import java.io.IOException;
@@ -23,6 +25,7 @@ public class FlowlyApp extends Application {
         Scene scene = new Scene(splashLoader.load(), 400, 874);
         
         stage.setTitle("Flowly");
+        stage.getIcons().add(new Image(FlowlyApp.class.getResourceAsStream("/fr/flowly/logo.png")));
         stage.setScene(scene);
         stage.show();
 

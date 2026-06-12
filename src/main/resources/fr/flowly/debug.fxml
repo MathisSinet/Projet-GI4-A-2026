@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+
 <?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
@@ -53,9 +54,15 @@
         </center>
 
         <bottom>
-            <VBox alignment="CENTER">
+            <VBox alignment="CENTER" spacing="12.0">
                 <Button text="BACK TO MAP" styleClass="btn-back-map" prefWidth="350.0" prefHeight="52.0"
-                onAction="#onReturnToMapClick"/>
+                        onAction="#onReturnToMapClick"/>
+                
+                <Button text="LOG OUT" 
+                        onAction="#handleLogoutAction" 
+                        prefWidth="350.0" 
+                        prefHeight="45.0" 
+                        style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-family: 'Poppins'; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
             </VBox>
         </bottom>
     </BorderPane>
