@@ -9,16 +9,29 @@ import fr.flowly.user.Account;
 import fr.flowly.AppContext;
 import javafx.event.ActionEvent;
 
+/**
+* Controller for login view
+*/
 public class LoginController extends BaseController {
 	@FXML private TextField usernameField;
 	@FXML private PasswordField passwordField;
 	@FXML private Button loginButton;
 	@FXML private Button noAccountButton;
 
+	/**
+	 * Constructor LoginController 
+	 * @param app the application context
+	 */
     public LoginController(AppContext app) {
     	super(app);
     }
-    
+
+	/**
+	 * Authenticates the user with his password and username entered in the login form 
+	 * If one of the fields are empty or blank, a warning message is displayed
+	 * If the user enters unvalid password or username, a warning message is displayed and the fields are emptied
+	 * If the authentification is successful, the user logs into his account and is moved to the explore page
+	 */
     @FXML
     public void login() {
     	if(usernameField.getText().isBlank() || passwordField.getText().isBlank()) {
@@ -39,11 +52,18 @@ public class LoginController extends BaseController {
     	}
     }
 
+	/**
+	 * Redirects the user to the registration page
+	 */
 	@FXML
 	public void goSignUp() {
 		switchTo("register_choice.fxml");
 	}
-	
+
+	/**
+	 * Redirects the user to the login page
+	 * @param event action event triggered by the user
+	 */
 	@FXML
 	private void handleBackToLoginAction(ActionEvent event) {
 		switchTo("login.fxml");
