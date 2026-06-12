@@ -7,10 +7,10 @@ package fr.flowly.user;
  */
 public class SessionManager {
 
-    /** L'instance unique et partagée de la session. */
+    /** The single shared instance of the session. */
     private static SessionManager instance;
 
-    /** L'utilisateur actuellement connecté (null si c'est un visiteur anonyme). */
+    /**The currently logged-in user (null if it is an anonymous visitor). */
     private Account currentUser;
 
     /**

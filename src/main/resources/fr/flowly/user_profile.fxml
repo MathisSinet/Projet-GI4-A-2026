@@ -52,7 +52,13 @@
         </center>
 
         <bottom>
-            <VBox alignment="CENTER" style="-fx-padding: 10 0 0 0;">
+            <VBox alignment="CENTER" spacing="20.0" style="-fx-padding: 10 0 0 0;">
+                <Button text="Log Out" 
+                        onAction="#handleLogoutAction" 
+                        prefWidth="350.0" 
+                        prefHeight="45.0" 
+                        style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-family: 'Poppins'; -fx-font-weight: bold; -fx-background-radius: 12; -fx-cursor: hand;"/>
+                
                 <HBox spacing="25.0" styleClass="nav-bar">
                     <Button contentDisplay="TOP" text="Home" styleClass="nav-button"/>
                     <Button contentDisplay="TOP" text="Explore" styleClass="nav-button"/>

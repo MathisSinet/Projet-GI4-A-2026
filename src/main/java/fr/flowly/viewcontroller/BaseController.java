@@ -4,6 +4,7 @@ import fr.flowly.AppContext;
 import fr.flowly.core.MapManager;
 import fr.flowly.user.SessionManager;
 import fr.flowly.user.UserDatabase;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -91,5 +92,28 @@ public abstract class BaseController {
         } else {
             switchTo("user_profile.fxml");
         }
+    }
+    
+    /**
+     * Redirects the application view back to the main city map screen.
+     * @param event the action event captured by the top home button interaction
+     */
+    @FXML
+    private void handleBackToMapAction(javafx.event.ActionEvent event) {
+        switchTo("map_city.fxml");
+    }
+    
+    /**
+     * Handles the user logout interaction by clearing the active session state
+     * and redirecting the application window back to the authentication screen.
+     * @param event the structural action event caught by the UI button click
+     */
+    @FXML
+    private void handleLogoutAction(ActionEvent event) {
+        // 1. Terminate the active account connection from the static memory state
+        SessionManager.getInstance().logoutUser();
+        
+        // 2. Redirect the primary scene rendering back to your login page using the inherited method
+        switchTo("login.fxml");
     }
 }

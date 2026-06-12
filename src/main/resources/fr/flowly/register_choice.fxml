@@ -28,8 +28,16 @@
 
     <BorderPane>
         <padding>
-            <Insets bottom="60.0" left="25.0" right="25.0" top="60.0"/>
+            <Insets bottom="60.0" left="25.0" right="25.0" top="40.0"/>
         </padding>
+
+        <top>
+            <Button text="⌂" 
+                    onAction="#handleBackToMapAction" 
+                    prefWidth="45.0" 
+                    prefHeight="45.0" 
+                    style="-fx-background-color: rgba(255, 255, 255, 0.15); -fx-text-fill: white; -fx-font-size: 24px; -fx-background-radius: 12; -fx-cursor: hand; -fx-padding: 0 0 5 0;"/>
+        </top>
 
         <center>
         </center>
