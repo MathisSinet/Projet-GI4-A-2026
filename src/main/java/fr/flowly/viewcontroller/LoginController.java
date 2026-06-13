@@ -13,9 +13,13 @@ import javafx.event.ActionEvent;
 * Controller for login view
 */
 public class LoginController extends BaseController {
+	/** TextField to enter the user's username */
 	@FXML private TextField usernameField;
+	/** TextPassword to enter the user's password */
 	@FXML private PasswordField passwordField;
+	/** Button to login in */
 	@FXML private Button loginButton;
+	/** Button to go as a visitor */
 	@FXML private Button noAccountButton;
 
 	/**
