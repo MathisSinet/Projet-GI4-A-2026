@@ -3,7 +3,6 @@ module fr.flowly {
     requires transitive javafx.controls;
     requires javafx.fxml;
     requires javafx.web;
-    requires org.controlsfx.controls;
     requires org.kordamp.ikonli.javafx;
     requires org.kordamp.ikonli.fontawesome5;
     requires transitive com.gluonhq.maps;
