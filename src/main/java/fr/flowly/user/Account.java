@@ -127,7 +127,6 @@ public abstract class Account {
      * @throws InvalidPasswordException If the new password is not strong enough.
      */
     public void changePwd(String oldPwd, String newPwd) throws Exception,InvalidPasswordException {
-        //On vérifie l'ancien mot de passe
         if(!HASH.matches(oldPwd, this.pwd)) {
             throw new Exception("L'ancien mot de passe est incorrect !");
         }
