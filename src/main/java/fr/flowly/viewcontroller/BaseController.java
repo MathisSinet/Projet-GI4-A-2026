@@ -97,6 +97,14 @@ public abstract class BaseController {
         createAndShowAlert(type, title, headerText, "");
     }
 
+    /**
+     * Handles the profile action
+     * It switches to the corresponding page based on the user
+     * If the user is a manager, the manager profile is loaded
+     * If the user is an admin, the debug mode is loaded
+     * If the user is not connected, the login page is loaded
+     * else they are switched to the user profile page
+     */
     @FXML
     private void handleProfileAction() {
         if (!getSessionManager().isUserConnected()) {
