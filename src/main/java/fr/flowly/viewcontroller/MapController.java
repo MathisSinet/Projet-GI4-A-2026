@@ -244,30 +244,30 @@ public class MapController extends BaseController {
             return;
         }
 
-        boolean found = false;
-        double targetLat = -1;
-        double targetLon = -1;
+        VoronoiSite foundSite = null;
         String matchName = "";
 
         for (VoronoiSite site: getMapManager().getSites().values()) {
             String placeName = site.getName().trim().toLowerCase();
 
             if (placeName.contains(query)) {
-                targetLon = site.getX();
-                targetLat = site.getY();
                 matchName = site.getName().trim();
-                found = true;
+                foundSite = site;
                 break;
             }
         }
 
-        if (found) {
+        if (foundSite != null) {
             // Reposition the Gluon MapView using MapPoint(Latitude, Longitude)
-            MapPoint targetPoint = new MapPoint(targetLat, targetLon);
+            MapPoint targetPoint = new MapPoint(foundSite.getY(), foundSite.getX());
             this.mapView.setCenter(targetPoint);
             searchField.clear(); 
             searchField.setPromptText("Search your bubble...");
             System.out.println("Moved to: " + matchName);
+
+            if (getSessionManager().isTouristConnected()) {
+                getDB().addHistoryForTourist(getSessionManager().getTourist().getId(), foundSite.getId());
+            }
         } else {
             // Apply error CSS style classes
             searchContainer.getStyleClass().add("search-container-error");

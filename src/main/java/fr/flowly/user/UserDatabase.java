@@ -200,6 +200,13 @@ public class UserDatabase {
         saveData();
     }
 
+    public void addHistoryForTourist(int touristId, int siteId) {
+        if (touristMap.containsKey(touristId)) {
+            touristMap.get(touristId).addToHistory(siteId);
+        }
+        saveData();
+    }
+
     /**
      * Forces the data currently in memory to be rewritten to the JSON file.
      * Must be called after any account changes (such as password or email updates) to persist the change.

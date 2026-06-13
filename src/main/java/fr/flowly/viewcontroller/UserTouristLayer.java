@@ -8,7 +8,6 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 
 import fr.flowly.core.MapManager;
-import fr.flowly.geometry.Point;
 import fr.flowly.geometry.TouristPoint;
 import fr.flowly.user.SessionManager;
 

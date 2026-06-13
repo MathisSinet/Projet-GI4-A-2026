@@ -15,13 +15,19 @@ public class UserProfileController extends BaseController {
     }
 
     @FXML
-    public void initialize() {        
-        historyCombo.setItems(FXCollections.observableArrayList(
-            "Place 1 ", 
-            "Place 2 ", 
-            "Place 3 ", 
-            "Place 4 "
-        ));
+    public void initialize() {
+        if (getSessionManager().isTouristConnected()) {
+            historyCombo.setItems(FXCollections.observableArrayList(
+                getSessionManager()
+                    .getTourist()
+                    .getHistory()
+                    .stream()
+                    .filter(id -> getMapManager().getSites().containsKey(id))
+                    .map(id -> getMapManager().getSites().get(id).getName())
+                    .toList()
+                    .reversed()
+            ));
+        }
     }
     
     @FXML

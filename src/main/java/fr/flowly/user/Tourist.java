@@ -1,14 +1,15 @@
 package fr.flowly.user;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Represents a Tourist account.
  * A tourist can manage favorites and a navigation history.
  */
 public class Tourist extends Account {
-	
-	//private Set<Point> listFavorites = new HashSet<>();
-	//private List<Point> listHistory = new ArrayList<>();
-	//private static int max = 10;
+	private List<Integer> history;
+	private static final int HISTORY_MAX = 5;
 	
 	/**
      * Creates a Tourist account.
@@ -19,29 +20,24 @@ public class Tourist extends Account {
 	 * @throws InvalidPasswordException 
      */
     public Tourist(int id, String username, String pwd, String email) throws InvalidPasswordException {
-    	super(id, username, pwd, email); 
+    	super(id, username, pwd, email);
+		history = new ArrayList<>();
     }
-    //public List<Point> getListHistory(){return listHistory;}
-    
-    
-    /*public void addToHistory(Point p){
-    	if(listHistory.contains(p)) {
-    		return;
-    	}
-    	
-    	listHistory.add(p);
-    	
-    	if(listHistory.size() > max) {
-    		removeFromHistory(listHistory.get(0));
-    	}
-    	
+
+    public List<Integer> getHistory() {
+		if (history == null) {
+			history = new ArrayList<>();
+		}
+		return history;
 	}
-    
-    public void removeFromHistory(Point p){
-    	if(listHistory.contains(p)) {
-    		listHistory.remove(p);
-    	}
+
+	protected void addToHistory(int siteId) {
+		if (getHistory().contains(siteId)) {
+			getHistory().removeIf(i -> i == siteId);
+		}
+		getHistory().add(siteId);
+		if (getHistory().size() > HISTORY_MAX) {
+			getHistory().removeFirst();
+		}
 	}
-     */
- 
 }
