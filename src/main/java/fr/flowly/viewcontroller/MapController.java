@@ -16,51 +16,92 @@ import javafx.scene.control.TextField;
 import com.gluonhq.maps.MapView;
 import com.gluonhq.maps.MapPoint;
 
+/**
+ * Controller for the Map view
+ */
 public class MapController extends BaseController {
+    /** Root pane of the map */
     @FXML private StackPane mapRootPane; 
 
+    /** Container of the search bar */
     @FXML private StackPane searchContainer;
+    /** Search field */
+    @FXML private TextField searchField;
+
+    /** Hover popup for Voronoi stats */
     @FXML private StackPane hoverPopupOverlay;
+    /** Name field for Voronoi popup */
     @FXML private Label popupNameLabel;
+    /** Type field for Voronoi popup */
     @FXML private Label popupTypeLabel;
+    /** Tourists field for Voronoi popup */
     @FXML private Label popupTouristsLabel;
+    /** Latitude label for Voronoi popup */
     @FXML private Label popupLatLabel;
+    /** Longitude label for Voronoi popup */
     @FXML private Label popupLonLabel;
+    /** Area label for Voronoi popup */
     @FXML private Label popupAreaLabel;
+    /** Distance group for Voronoi popup */
     @FXML private HBox popupDistanceGroup;
+    /** Distance label for Voronoi popup */
     @FXML private Label popupDistanceLabel;
 
+    /** Hover popup for Delaunay stats */
     @FXML private StackPane hoverDelaunayPopupOverlay;
+    /** Imbalance label for Delaunay popup */
     @FXML private Label popupImbalanceLabel;
     
-    @FXML private Button explorerButton;
+    /** Delaunay layer toggle */
     @FXML private Button delaunayToggle;
+    /** Circle layer toggle */
     @FXML private Button circleToggle;
+    /** Tourist layer toggle */
     @FXML private Button touristToggle;
+    /** Link layer toggle */
     @FXML private Button linkToggle;
+    /** Drag mode toggle */
     @FXML private Button dragToggle;
-
-    @FXML private TextField searchField;
     
+    /** Map view */
     private MapView mapView;
+    /** Bubble map layer */
     private BubbleLayer bubbleLayer;
+    /** Voronoi map layer */
     private VoronoiLayer voronoiLayer;
+    /** Toursit map layer */
     private TouristLayer touristLayer;
+    /** User tourist map layer */
     private UserTouristLayer userTouristLayer;
+    /** Delaunay map layer */
     private DelaunayLayer delaunayLayer;
+    /** Circle layer */
     private CircleLayer circleLayer;
+    /** Line layer */
     private LineLayer lineLayer;
 
+    /** Whether drag mode is active */
     private boolean dragMode;
 
+    /**
+     * Constructor for MapController
+     * @param app app context
+     */
     public MapController(AppContext app) {
         super(app);
     }
 
+    /**
+     * Returns true if site drag mode debug feature is active
+     * @return true if site drag mode is active
+     */
     public boolean isDragModeActive() {
         return dragMode;
     }
 
+    /**
+     * Initializes the view
+     */
     @FXML
     public void initialize() {
         this.mapView = new MapView();
@@ -99,9 +140,14 @@ public class MapController extends BaseController {
         mapView.addLayer(userTouristLayer);
         mapRootPane.getChildren().add(mapView);
 
+        // 5. Center the map if the user arrived here from the search history page
         centerMapOnPendingHistoryLocation();
     }
 
+    /**
+     * Updates and shows the Voronoi zone stats popup
+     * @param site Voronoi site
+     */
     public void updateAndShowPopup(VoronoiSite site) {
         popupNameLabel.setText(site.getName());
         popupTypeLabel.setText(getMapManager().getManagerTypeForSite(site.getId(), getDB()).toString());
@@ -123,6 +169,10 @@ public class MapController extends BaseController {
         hoverPopupOverlay.setVisible(true);
     }
 
+    /**
+     * Updates and shows the Delaunay triangle stats popup
+     * @param triangle Delaunay triangle
+     */
     public void updateAndShowDelaunayPopup(DelaunayTriangle triangle) {
         String text;
         double imbalance = getMapManager().getTriangleImbalance(triangle);
@@ -137,14 +187,23 @@ public class MapController extends BaseController {
         hoverDelaunayPopupOverlay.setVisible(true);
     }
 
+    /**
+     * Hides the Voronoi popup
+     */
     public void hidePopup() {
         hoverPopupOverlay.setVisible(false);
     }
 
+    /**
+     * Hides the Delaunay popup
+     */
     public void hideDelaunayPopup() {
         hoverDelaunayPopupOverlay.setVisible(false);
     }
 
+    /**
+     * Reloads the different map layers after a map update
+     */
     public void reloadLayers() {
         bubbleLayer.loadItems(getMapManager());
         voronoiLayer.loadItems(getMapManager());
@@ -155,6 +214,11 @@ public class MapController extends BaseController {
         lineLayer.loadItems(getMapManager());
     }
 
+    /**
+     * Finds a site in the map manager with a name match
+     * @param query site name to search
+     * @return a site with a name match, or null if no match
+     */
     private VoronoiSite findSiteByQuery(String query) {
         String normalizedQuery = query == null ? "" : query.trim().toLowerCase();
         if (normalizedQuery.isEmpty()) {
@@ -171,6 +235,10 @@ public class MapController extends BaseController {
         return null;
     }
 
+    /**
+     * Centers the map on the given site
+     * @param site site to center to
+     */
     private void centerMapOnSite(VoronoiSite site) {
         if (site == null) {
             return;
@@ -179,6 +247,9 @@ public class MapController extends BaseController {
         this.mapView.setCenter(targetPoint);
     }
 
+    /**
+     * Center the map on the pending history location located in the app context
+     */
     private void centerMapOnPendingHistoryLocation() {
         String pendingQuery = getCenterMapSearchQuery();
         if (pendingQuery == null || pendingQuery.isBlank()) {
@@ -194,7 +265,7 @@ public class MapController extends BaseController {
     }
     
     /**
-     * Handles the click event on the Delaunay button.
+     * Handles the click event on the Delaunay toggle.
      * * @param event the action event triggered by the button click
      */
     @FXML
@@ -211,7 +282,7 @@ public class MapController extends BaseController {
     }
 
     /**
-     * Handles the click event on the Circle button.
+     * Handles the click event on the Circle toggle.
      * * @param event the action event triggered by the button click
      */
     @FXML
@@ -228,7 +299,7 @@ public class MapController extends BaseController {
     }
 
     /**
-     * Handles the click event on the Tourist button.
+     * Handles the click event on the Tourist toggle.
      * * @param event the action event triggered by the button click
      */
     @FXML
@@ -244,6 +315,10 @@ public class MapController extends BaseController {
         }
     }
 
+    /**
+     * Handles the click event on the Line toggle.
+     * * @param event the action event triggered by the button click
+     */
     @FXML
     private void handleLinkToggleAction(ActionEvent event) {
         boolean visible = !lineLayer.isVisible();
@@ -257,6 +332,10 @@ public class MapController extends BaseController {
         }
     }
 
+    /**
+     * Handles the click event on the drag site mode toggle.
+     * * @param event the action event triggered by the button click
+     */
     @FXML
     private void handleDragToggleAction(ActionEvent event) {
         dragMode = !dragMode;
