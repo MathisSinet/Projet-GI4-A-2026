@@ -35,6 +35,11 @@ public class VoronoiGenerator {
         return polygons;
     }
 
+    /**
+     * Returns true if a point is inside the map
+     * @param point point to test
+     * @return true is the point is inside the map
+     */
     private boolean isInside(Point point) {
         final double EPSILON = 1e-5;
         return point.getX() >= mapCorner.getX() - EPSILON
@@ -119,6 +124,11 @@ public class VoronoiGenerator {
         return ret;
     }
 
+    /**
+     * Creates a new polygon that fits inside the map
+     * @param polygon polygon to fit inside the map
+     * @return new polygon that fits inside the map
+     */
     private List<Point> fitPolygon(final List<Point> polygon) {
         if (polygon.isEmpty()) {
             return new ArrayList<>();

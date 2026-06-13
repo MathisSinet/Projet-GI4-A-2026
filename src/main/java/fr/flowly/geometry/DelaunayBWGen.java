@@ -7,15 +7,30 @@ import java.util.List;
 
 /**
  * Technical class to generate a Delaunay triangulation
+ * using the Bowyer-Watson algorithm
  */
 public class DelaunayBWGen {
+    /**
+     * Triangles of the triangulation
+     */
     private List<DelaunayTriangle> triangles;
+    /**
+     * Supertriangle of the triangulation
+     */
     private DelaunayTriangle supertriangle;
 
+    /**
+     * Returns the triangles of the triangulation
+     * @return the triangles
+     */
     public List<DelaunayTriangle> getTriangles() {
         return triangles;
     }
 
+    /**
+     * Returns the supertriangle of the triangulation
+     * @return the supertriangle
+     */
     public DelaunayTriangle getSupertriangle() {
         return supertriangle;
     }
