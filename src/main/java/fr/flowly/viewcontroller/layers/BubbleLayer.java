@@ -38,7 +38,7 @@ public class BubbleLayer extends MapLayer {
     private final MapController mainController;
 
     /**
-     * Creates the layer
+     * Initializes the layer
      * @param controller Reference to the map controller
      */
     public BubbleLayer(MapController controller) {

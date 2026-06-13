@@ -15,18 +15,34 @@ import fr.flowly.viewcontroller.MapController;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * MapLayer for the currently connected tourist
+ */
 public class UserTouristLayer extends MapLayer {
 
+    /** Tourist points to display */
     private final List<TouristPoint> tourists = new ArrayList<>();
+    /** Tourist icons */
     private final List<Group> icons = new ArrayList<>();
+    /** Reference to the session manager */
     private final SessionManager sessionManager;
+    /** Reference to the map manager */
     private final MapController mainController;
+    /** Reference to the currently dragged tourist */
     private TouristPoint draggedTourist;
+    /** Pixel offset when dragging a tourist */
     private Point2D dragOffset;
+    /** Origin pixel when dragging a site */
     private Point2D dragOriginPixel;
+    /** Origin latitude when dragging */
     private double dragOriginLatitude;
+    /** Origin longitude when dragging */
     private double dragOriginLongitude;
 
+    /**
+     * Initializes the layer
+     * @param controller Reference to the map controller
+     */
     public UserTouristLayer(MapController controller) {
         this.mainController = controller;
         sessionManager = SessionManager.getInstance();
@@ -80,6 +96,9 @@ public class UserTouristLayer extends MapLayer {
         markDirty();
     }
 
+    /**
+     * Layouts the layer on the map (technical method for Gluon)
+     */
     @Override
     protected void layoutLayer() {
         for (int i = 0; i < tourists.size(); i++) {
@@ -94,6 +113,11 @@ public class UserTouristLayer extends MapLayer {
         }
     }
 
+    /**
+     * Creates a draggable tourist icon
+     * @param tourist tourist point
+     * @return a tourist draggable icon
+     */
     private Group createTouristIcon(TouristPoint tourist) {
         Circle head = new Circle(0, 0, 5);
         head.setFill(Color.web("#22d3ee"));
@@ -168,6 +192,14 @@ public class UserTouristLayer extends MapLayer {
         return icon;
     }
 
+    /**
+     * Converts a pixel offset into lat/lon offset
+     * @param deltaX x pixel offset
+     * @param deltaY y pixel offset
+     * @param latitude original latitude
+     * @param longitude original longitude
+     * @return a point representing the lat/lon offset (x for longitude)
+     */
     private Point2D pixelDeltaToLatLon(double deltaX, double deltaY, double latitude, double longitude) {
         double epsilon = 1e-4;
         Point2D origin = getMapPoint(latitude, longitude);
