@@ -70,7 +70,7 @@
                         styleClass="btn-logout"/>
                 
                 <HBox styleClass="bottom-nav" alignment="CENTER" spacing="40.0">
-                    <Button fx:id="homeButton" onAction="#handleHomeAction" styleClass="nav-item">
+                    <Button fx:id="homeButton" onAction="#handleBackToMapAction" styleClass="nav-item">
                         <graphic>
                             <VBox alignment="CENTER" spacing="2.0">
                                 <Label text="🏠"/>

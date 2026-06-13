@@ -12,25 +12,55 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 
+/**
+ * Controller for the manager profile view.
+ * <p>
+ * This controller allows a connected manager to view and edit their managed
+ * locations, including location details, capacity, coordinates, and whether
+ * the location is free. It also supports adding, updating, deleting locations,
+ * and navigating back to the map or explore views.
+ */
 public class ManagerProfileController extends BaseController {
     
+    /** ComboBox of the locations owned by the manager. */
     @FXML private ComboBox<String> locationsComboBox;
+    
+    /** Field for the name of the location */
     @FXML private TextField locationNameField;
+    /** Field for the latitude of the location */
     @FXML private TextField latitudeField;
+    /** Field for the longitude of the location */
     @FXML private TextField longitudeField;
+    /** Field for the capacity of the location */
     @FXML private TextField capacityField;
+    /** Field for the checkbox to tell if the location is free to visit */
     @FXML private CheckBox freeCheckBox;
+    /** Button to update the location */
     @FXML private Button updateButton;
+    /** Button to delete the location */
     @FXML private Button deleteButton;
+    /** Button to add a new location */
     @FXML private Button addButton;
     
+    /** List to tell the content of the location ComboBox */
     private ObservableList<String> managerLocations;
+    /** Id of the current selected site */
     private int selectedSiteId = -1;
     
+    /**
+     * Constructor for ManagerProfileController
+     * @param app app context
+     */
     public ManagerProfileController(AppContext app) {
         super(app);
     }
     
+    /**
+     * Initializes the manager profile view.
+     * <p>
+     * Sets up the manager location list, resets filters, and binds the selection
+     * change handler for the location ComboBox.
+     */
     @FXML
     public void initialize() {
         getMapManager().resetFilters();
@@ -42,6 +72,9 @@ public class ManagerProfileController extends BaseController {
         refreshLocationList();
     }
 
+    /**
+     * Refreshes the location list shown to the manager and clears the detail form.
+     */
     private void refreshLocationList() {
         managerLocations.clear();
         selectedSiteId = -1;
@@ -63,10 +96,19 @@ public class ManagerProfileController extends BaseController {
             .forEach(managerLocations::add);
     }
 
+    /**
+     * Formats the site label
+     * @param site site to format
+     * @return formatted string for the site label
+     */
     private String formatSiteLabel(VoronoiSite site) {
         return String.format("%d - %s (Lat: %.4f, Lon: %.4f)", site.getId(), site.getName(), site.getY(), site.getX());
     }
 
+    /**
+     * Loads the selected location details into the edit form when a manager
+     * selects a site from the ComboBox.
+     */
     private void onLocationSelected() {
         String value = locationsComboBox.getValue();
         if (value == null || value.isBlank()) {
@@ -89,6 +131,12 @@ public class ManagerProfileController extends BaseController {
         }
     }
 
+    /**
+     * Handles the Update button action and applies changes to the currently
+     * selected manager location.
+     *
+     * @param event the action event triggered by the update button
+     */
     @FXML
     private void handleUpdateAction(ActionEvent event) {
         if (selectedSiteId < 0) {
@@ -118,6 +166,11 @@ public class ManagerProfileController extends BaseController {
         }
     }
 
+    /**
+     * Handles the Delete button action and removes the selected location.
+     *
+     * @param event the action event triggered by the delete button
+     */
     @FXML
     private void handleDeleteAction(ActionEvent event) {
         if (selectedSiteId < 0) {
@@ -130,6 +183,11 @@ public class ManagerProfileController extends BaseController {
         createAndShowAlert(javafx.scene.control.Alert.AlertType.INFORMATION, "Location deleted", "The selected location has been removed.");
     }
 
+    /**
+     * Handles the Add New button action and creates a new manager location.
+     *
+     * @param event the action event triggered by the add button
+     */
     @FXML
     private void handleAddAction(ActionEvent event) {
         try {
@@ -155,15 +213,5 @@ public class ManagerProfileController extends BaseController {
         } catch (NumberFormatException e) {
             createAndShowAlert(AlertType.ERROR, "Invalid input", "Please verify latitude, longitude and capacity values.");
         }
-    }
-
-    @FXML
-    private void handleHomeAction(ActionEvent event) {
-        switchTo("map_city.fxml");
-    }
-    
-    @FXML
-    private void handleExploreAction(ActionEvent event) {
-        switchTo("explore.fxml");
     }
 }

@@ -110,6 +110,11 @@
     -fx-border-color: #5ce1e6;
 }
 
+.form-input-checkbox .text {
+    -fx-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
 
 .btn-update {
     -fx-background-color: #2c2c2c;
