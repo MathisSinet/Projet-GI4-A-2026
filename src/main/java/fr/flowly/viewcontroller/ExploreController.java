@@ -14,8 +14,11 @@ import javafx.scene.control.ToggleButton;
  */
 public class ExploreController extends BaseController {
 
+    /** ToggleGroup to select crowd preference */
     @FXML private ToggleGroup crowdGroup;
+    /** ToggleGroup to select type of site preference */
     @FXML private ToggleGroup siteTypeGroup;
+    /** ToggleGroup to select price preference */
     @FXML private ToggleGroup priceGroup;
 
     /**
@@ -25,7 +28,14 @@ public class ExploreController extends BaseController {
     public ExploreController(AppContext app) {
         super(app);
     }
-    
+
+    /**
+     * Handles the filters and applies them on the map
+     * If there is no toggle selected, no modification are applied
+     * else the ones that are selected and modified while be applied to the map.
+     * The user is switch up to the map page.
+     * @param event the action is triggered by the user
+     */
     @FXML 
     private void handleApplyFiltersAction(ActionEvent event) {
     	
@@ -44,7 +54,11 @@ public class ExploreController extends BaseController {
     	switchTo("map_city.fxml");
     	
     }
-    
+
+     /**
+     * Handles the reset of the filters action
+     * @param event the action is triggered by the user
+     */
     @FXML
     private void handleResetFiltersAction(ActionEvent event) {
         crowdGroup.selectToggle(null);
