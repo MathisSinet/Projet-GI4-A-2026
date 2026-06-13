@@ -14,12 +14,21 @@ import fr.flowly.user.SessionManager;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * MapLayer for tourists (not the currently connected tourist)
+ */
 public class TouristLayer extends MapLayer {
 
+    /** Tourist points */
     private final List<TouristPoint> tourists = new ArrayList<>();
+    /** Tourist icons */
     private final List<Group> icons = new ArrayList<>();
+    /** Reference to the session manager */
     private final SessionManager sessionManager;
 
+    /**
+     * Initializes the layer
+     */
     public TouristLayer() {
         sessionManager = SessionManager.getInstance();
     }
@@ -62,6 +71,9 @@ public class TouristLayer extends MapLayer {
         markDirty();
     }
 
+    /**
+     * Layouts the layer on the map (technical method for Gluon)
+     */
     @Override
     protected void layoutLayer() {
         for (int i = 0; i < tourists.size(); i++) {
@@ -76,6 +88,10 @@ public class TouristLayer extends MapLayer {
         }
     }
 
+    /**
+     * Initializes a tourist icon to display
+     * @return a tourist icon
+     */
     private Group createTouristIcon() {
         Circle head = new Circle(0, 0, 4);
         head.setFill(Color.web("#facc15"));
