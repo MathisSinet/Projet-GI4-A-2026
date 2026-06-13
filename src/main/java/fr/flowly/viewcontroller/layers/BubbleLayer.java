@@ -46,7 +46,7 @@ public class BubbleLayer extends MapLayer {
     }
 
     /**
-     * Loads points from a MapManager
+     * Loads sites from a MapManager
      * @param mapManager map manager
      */
     public void loadItems(MapManager mapManager) {
@@ -58,7 +58,7 @@ public class BubbleLayer extends MapLayer {
     }
 
     /**
-     * Adds a point to the bubble layer
+     * Adds a site to the bubble layer
      * @param site site to add
      */
     public void addSite(VoronoiSite site) {

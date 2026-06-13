@@ -13,18 +13,34 @@ import javafx.scene.Group;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * CircleLayer for the circumcircles of the Delaunay triangles
+ */
 public class CircleLayer extends MapLayer {
 
+    /** Delaunay triangles to display */
     private final List<DelaunayTriangle> triangles = new ArrayList<>();
+    /** Circles representing the center of the circumcircle */
     private final List<Circle> centers = new ArrayList<>();
+    /** Circles for the actual circumcircles */
     private final List<Circle> circumcircles = new ArrayList<>();
+    /** Groups grouping the circumcircle shape and its center dot shape */
     private final List<Group> triangleGroups = new ArrayList<>();
+    /** Reference to the map controller */
     private final MapController mainController;
 
+    /**
+     * Creates the layer
+     * @param controller Reference to the map controller
+     */
     public CircleLayer(MapController controller) {
         this.mainController = controller;
     }
 
+    /**
+     * Loads triangles from a MapManager to extract the circumcircle
+     * @param mapManager map manager
+     */
     public void loadItems(MapManager mapManager) {
         clear();
         for (DelaunayTriangle triangle : mapManager.getFilteredTriangles()) {
@@ -32,6 +48,10 @@ public class CircleLayer extends MapLayer {
         }
     }
 
+    /**
+     * Adds a triangle circumcircle to the circle layer
+     * @param site triangle to add
+     */
     public void addTriangle(DelaunayTriangle triangle) {
         triangles.add(triangle);
 
@@ -74,6 +94,9 @@ public class CircleLayer extends MapLayer {
         markDirty();
     }
 
+    /**
+     * Clears the layer
+     */
     public void clear() {
         this.getChildren().clear();
         triangles.clear();
@@ -83,6 +106,9 @@ public class CircleLayer extends MapLayer {
         markDirty();
     }
 
+    /**
+     * Layouts the layer on the map (technical method for Gluon)
+     */
     @Override
     protected void layoutLayer() {
         for (int i = 0; i < triangles.size(); i++) {
