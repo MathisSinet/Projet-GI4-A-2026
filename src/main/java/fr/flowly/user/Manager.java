@@ -31,6 +31,11 @@ public class Manager extends Account {
      * @return The manager's organization type (ManagerType).
      */
     public ManagerType getType() { return type; }
+
+	/**
+     * Modifies the manager's organization type.
+     */
+    public void setType(ManagerType type) { this.type = type; }
     
     /**
      * Adds a new tourist site or point of interest to the application map.
