@@ -17,14 +17,23 @@ import javafx.scene.control.Button;
  * Controller for the visitor to sign up as a manager
  */
 public class SignupManagerController extends BaseController {
+    /** TextField to enter the user's username */
     @FXML private TextField usernameField; 
+    /** TextPassword to enter the user's password */
     @FXML private PasswordField passwordField;
+    /** TextField to enter the user's email */
     @FXML private TextField emailField;
+    /** ComboBox with list of ManagerType to select a category of business */
     @FXML private ComboBox<ManagerType> categoryComboBox;
-    
+
+    /** Button to sign up */
     @FXML private Button signUpManagerButton;
+    /** Button to go back */
     @FXML private Button backManagerButton;
-    
+
+    /**
+     * Initialize the ComboBox to showcase the category options for a manager to choose from
+     */
     public void initialize() {
     	categoryComboBox.getItems().addAll(
     			ManagerType.MUNICIPALITY,
@@ -33,10 +42,21 @@ public class SignupManagerController extends BaseController {
     			ManagerType.CULTURAL);
     }
 
+    /**
+     * Constructor for SignupManagerController
+     * @param app the application context
+     */
     public SignupManagerController(AppContext app) {
         super(app);
     }
 
+     /**
+     * Handles the sign up for the user.
+     * if one of the fields is empty, an error message is shown.
+     * if the username is taken or the password is not valid, an error message is shown for each occassion
+     * else the user is signed up as a manager and is switched to his manager profile
+     * @param app the application context
+     */
     @FXML
     private void handleSignupAction(ActionEvent event) {
         Manager newManager;
@@ -81,11 +101,19 @@ public class SignupManagerController extends BaseController {
         switchTo("manager_profile.fxml");
     }
     
+    /**
+     * Handles the go back action
+     * @param event the action triggered by the user
+     */
     @FXML
     private void handleBackAction(ActionEvent event) {
     	switchTo("register_choice.fxml");
     }
-    
+
+    /**
+     * Handles the go back to the map action
+     * @param event the action triggered by the user
+     */
     @FXML
     private void handleBackToMapAction(ActionEvent event) {
     	switchTo("map_city.fxml");
