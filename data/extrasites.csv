@@ -1,4 +1,11 @@
-id,longitude,latitude,name,capacity,managerId
-101,139.8141,35.7144,SITE 4,1000,1
-102,139.8744,35.5587,SITE 5,1500,1
-103,139.6277,35.5141,SITE 6,2000,2
+id,longitude,latitude,name,capacity,managerId,isFree
+101,135.7081,35.0274,Philosopher Path,900,3,1
+102,135.7590,35.0220,Maruyama Park,1600,6,1
+103,135.6925,35.0068,Shinnyodo Temple,350,6,0
+104,135.7760,35.0490,Kamogawa Riverside,2200,9,1
+105,135.7830,35.0415,Kyoto Conference Center,800,1,0
+106,135.7310,35.0260,Karasuma Shopping Street,1400,2,1
+107,135.7460,35.0570,Mount Hiei Base,400,10,0
+108,135.7425,35.0580,Heian Botanical Garden,600,10,1
+109,135.7875,35.0110,Traditional Arts Center,200,7,0
+110,135.7020,34.9800,Tasogare Alley,120,2,1

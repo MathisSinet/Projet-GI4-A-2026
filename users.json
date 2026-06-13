@@ -1,12 +1,27 @@
 {
   "tourists": [
-    {"history":[17],"id":3,"username":"Mathis","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$FdCNFvXBKIxqMwXDNJYjDw$HE7A3mIEtyxeBJBckX5Nmxw9t65qQirlsuvapkHzoro","email":"mathis@flowly.fr"},
-    {"id":4,"username":"bob","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$1NsOf3nDUU3g7PXzx4dj3w$nnnvYVo0H92IXsN973gj5x8vEynJIHmJpi7K7PSORMA","email":"bob@flowly.fr"},
-    {"history":[],"id":7,"username":"pomme","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$AT4FrjQ2aF+r0QhqWTfq8w$px1VZBVM3K4yRyVqGuzNZWna1oJTe3pl6h697AJhe9k","email":"pomme@flowly.fr"}
+    {"history":[],"id":1,"username":"tourist1","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$+/1CQH+J+wtNDulBAX3Mqw$nn2Lt6mxqloylf3c3nCy0l0vuxyi8uOY+Q9fk1a+hI0","email":"tourist1@example.com"},
+    {"history":[],"id":2,"username":"tourist2","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$Layrf+pCyK06S2OM7jpfJw$8xRz8Pdy/8gc0mEmN8gzmJ2WiyTDg79Qbi0wLoqVFrQ","email":"tourist2@example.com"},
+    {"history":[1,3,5,10,15],"id":3,"username":"historyFan","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$qDNO38F+gObW//RmXcXpVQ$rq5bjN0Drude0H8h3yDFI6lSkdJU3Jqeqwfy6dic9yA","email":"historyfan@example.com"}
   ],
   "managers": [
-    {"type":"MUNICIPALITY","id":2,"username":"MairieParis","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$mmWWqVVgT56YCQo+4UfNZg$9BW2uWI2qBIOJqG9MVUsFuPC2U7U2JuoIVdsaB2NVEU","email":"contact@paris.fr"},
-    {"type":"MERCHANTS","id":5,"username":"MathisMana","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$p7dAsEp6ec0yRuwvmaDTNA$ip1sUNcZmkH+wuXyxe4EerSF8ytNjvMc6KBFJDk22IY","email":"mathis@flowly.fr"},
-    {"type":"MUNICIPALITY","id":6,"username":"alice","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$R8ICHGoP4FundzqCJHYZOA$52P4kia9G3X6U/yfQAivYgf/q5ySY/ihXVoD1KIz4uY","email":"alice@flowly.fr"}
+    {"type":"MUNICIPALITY","id":1,"username":"kyotoCityOffice","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$RFDYZoIbjIeOC9gDkTR9Ug$Sa80ivTZ8xcQmzusLpsvZXx+4ufaMo4kjMmT/dPj2sA","email":"manager1@example.com"},
+    {"type":"MERCHANTS","id":2,"username":"gionMarket","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$J9eMDBNqQwRU+X05y1GGOQ$Rh5isq/2OVSoMW1fZ+cg9zJJkC6ZVB42SNNTJmePjRs","email":"manager2@example.com"},
+    {"type":"CULTURAL","id":3,"username":"culturalTrust","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$i4GqVhTbF1l0fuxKEPadWw$3kHvg+RANNlxGlTTIQhzHjyuY7X9HIQNXVyki58mnkw","email":"manager3@example.com"},
+    {"type":"CULTURAL","id":4,"username":"heritageShrines","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$nQC4tjE4Qtk1wIpNricGcw$YSQEJg7L+eVb+3jq6sFVhj/MglhSN/8BXwnjevK/N5w","email":"manager4@example.com"},
+    {"type":"MERCHANTS","id":5,"username":"urbanMerchants","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$jotd0kUhS0jWDEB6sU/1Iw$89eEg6td94RuzBqSzEhBHLxXE1UID5bV6egwX7ghyYU","email":"manager5@example.com"},
+    {"type":"CULTURAL","id":6,"username":"shrinePreservation","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$ux542kBkK3HKxPMrFNxreA$WmNWcZjI1q6k2tW1wElxxY+Cfk/osDgojjL2hkOrovY","email":"manager6@example.com"},
+    {"type":"CULTURAL","id":7,"username":"cityCulture","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$1ZhXmoYnIk5l0cU3kzy3/A$yZZ8Q5m2WrMrewoE3v+jHLL2ZOy0FTn1dc0DvdiL0+E","email":"manager7@example.com"},
+    {"type":"RECREATION","id":8,"username":"estateServices","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$MwkW9x5Bi15cU4UrOhzbRA$2P7sRHaQfCJRIW1sXvr2BM9u+jXVrBq5TmS1PqHxqok","email":"manager8@example.com"},
+    {"type":"MUNICIPALITY","id":9,"username":"templeCommunity","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$ofV5lBm8JEhfOpaTM2njnA$Sp5aM3M28qs7mdz4O3f57a9rejtooguNZOiWTD7sbcM","email":"manager9@example.com"},
+    {"type":"RECREATION","id":10,"username":"natureRetreats","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$LS5BwQKjRV3Bh1QsjZ/mrg$djIsTBktImhC7h8uMh4IK+/3zqaki6x9FvnuCvPGols","email":"manager10@example.com"},
+    {"type":"RECREATION","id":11,"username":"forestLodges","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$IJJrc7uAYhLjfG4NGRRMcg$WHxqPhXBPntdPF6kE5VJYWEHEG0OEsEjtUh7eFbLgV0","email":"manager11@example.com"},
+    {"type":"MERCHANTS","id":12,"username":"shoppingDistrict","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$gIFSd7+Pk/muTugQSzXeLw$24QgaUOMxo3ta7A69vXCkKGozvZo2SPv3eJfo2Vrvl4","email":"manager12@example.com"},
+    {"type":"RECREATION","id":13,"username":"recreationPark","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$M0SqNCndejFrE9y3k6nSYg$2IkGQWbok2kdALVnNTG/qgytJ+aaG4j2eAlzFLTLnew","email":"manager13@example.com"},
+    {"type":"RECREATION","id":14,"username":"mountainResort","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$HJ/2m6m2TEjBrfRVaoxPpQ$VKs+FLPV0gXw9kApDjvplz4IXTIeKU9OcDFl54i9jJc","email":"manager14@example.com"},
+    {"type":"CULTURAL","id":15,"username":"artsCenter","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$70gHss5tyOgcPZHEfMOxCw$h5H7D1lkQC1ijDyv8EAJpCp7pVNqG5cB0GFFJq79PlE","email":"manager15@example.com"},
+    {"type":"MUNICIPALITY","id":16,"username":"riverfrontCity","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$rd0kgIf/IQHaCtTemtWDlQ$DuX+b3TfysuNuXB0brVaEivaIerHGrdFUaKOm0g9EXU","email":"manager16@example.com"},
+    {"type":"RECREATION","id":17,"username":"campgroundOps","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$Ub+3IC2usHdsgrjbKbgrsA$FiwRhWGzlgEXkscDt2i93nLvI2z9NOMWxtft6OWHTnA","email":"manager17@example.com"},
+    {"type":"CULTURAL","id":18,"username":"mountainShrine","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$9kI4qkDLhmDkOdKeK48qFA$IVXxQtS6sVPgw8hAN3tvT+UGpMij2Yd5AWTue4nn9o0","email":"manager18@example.com"}
   ]
 }
