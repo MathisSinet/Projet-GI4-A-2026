@@ -123,14 +123,17 @@ public class MapController extends BaseController {
         delaunayLayer.setVisible(false);
         circleLayer.setVisible(false);
         lineLayer.setVisible(false);
+
+        // 3. Initialize toggles
         linkToggle.setVisible(getSessionManager().isAdminConnected());
         dragToggle.setVisible(getSessionManager().isAdminConnected());
+        touristToggle.getStyleClass().add("toggle-button-active");
         dragMode = false;
 
-        // 3. Load layers
+        // 4. Load layers
         reloadLayers();
 
-        // 4. Add layers
+        // 5. Add layers
         mapView.addLayer(lineLayer);
         mapView.addLayer(circleLayer);
         mapView.addLayer(bubbleLayer);
@@ -140,7 +143,7 @@ public class MapController extends BaseController {
         mapView.addLayer(userTouristLayer);
         mapRootPane.getChildren().add(mapView);
 
-        // 5. Center the map if the user arrived here from the search history page
+        // 6. Center the map if the user arrived here from the search history page
         centerMapOnPendingHistoryLocation();
     }
 
