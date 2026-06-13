@@ -29,6 +29,11 @@ public class AppContext {
     private NavigationManager navigationManager;
 
     /**
+     * Name of the site to center on after switching to the map
+     */
+    private String centerMapSearchQuery;
+
+    /**
      * Initializes the context of the app
      */
     
@@ -85,5 +90,21 @@ public class AppContext {
      */
     public void setNavigationManager(NavigationManager navigationManager) {
         this.navigationManager = navigationManager;
+    }
+
+    /**
+     * Returns the pending history search query for centering the map.
+     * @return the pending map search query
+     */
+    public String getCenterMapSearchQuery() {
+        return centerMapSearchQuery;
+    }
+
+    /**
+     * Stores a pending history search query for centering the map.
+     * @param centerMapSearchQuery the query to center on
+     */
+    public void setCenterMapSearchQuery(String centerMapSearchQuery) {
+        this.centerMapSearchQuery = centerMapSearchQuery;
     }
 }

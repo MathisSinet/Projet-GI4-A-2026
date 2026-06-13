@@ -3,6 +3,7 @@ package fr.flowly.viewcontroller;
 import fr.flowly.AppContext;
 
 import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -31,5 +32,16 @@ public class UserProfileController extends BaseController {
                     .reversed()
             ));
         }
+    }
+
+    @FXML
+    private void handleShowHistoryOnMap(ActionEvent event) {
+        String selectedLocation = historyCombo.getValue();
+        if (selectedLocation == null || selectedLocation.isBlank()) {
+            return;
+        }
+
+        setCenterMapSearchQuery(selectedLocation);
+        switchTo("map_city.fxml");
     }
 }

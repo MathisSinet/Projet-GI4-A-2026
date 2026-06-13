@@ -34,9 +34,10 @@
         <center>
             <VBox spacing="25.0" alignment="TOP_CENTER">
                 
-                <VBox spacing="5.0" alignment="TOP_LEFT">
+<VBox spacing="10.0" alignment="TOP_LEFT">
                     <Label text="History" style="-fx-text-fill: #8e8e93; -fx-font-family: 'Poppins'; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 0 0 0 5;"/>
-                    <ComboBox fx:id="historyCombo" promptText="Select a visited place..." styleClass="profile-combobox" prefWidth="350.0" prefHeight="45.0"/>                
+                    <ComboBox fx:id="historyCombo" promptText="Select a visited place..." styleClass="profile-combobox" prefWidth="350.0" prefHeight="45.0"/>
+                    <Button text="Show on Map" onAction="#handleShowHistoryOnMap" prefWidth="180.0" prefHeight="40.0" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-family: 'Poppins'; -fx-font-weight: bold; -fx-background-radius: 12; -fx-cursor: hand;"/>
 				</VBox>
 
                 <VBox alignment="CENTER" style="-fx-padding: 60 0 0 0;" VBox.vgrow="ALWAYS">

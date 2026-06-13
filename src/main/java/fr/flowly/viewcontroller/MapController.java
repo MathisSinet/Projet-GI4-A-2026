@@ -6,6 +6,7 @@ import fr.flowly.geometry.VoronoiSite;
 import fr.flowly.viewcontroller.layers.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
@@ -97,6 +98,8 @@ public class MapController extends BaseController {
         mapView.addLayer(touristLayer);
         mapView.addLayer(userTouristLayer);
         mapRootPane.getChildren().add(mapView);
+
+        centerMapOnPendingHistoryLocation();
     }
 
     public void updateAndShowPopup(VoronoiSite site) {
@@ -150,6 +153,44 @@ public class MapController extends BaseController {
         delaunayLayer.loadItems(getMapManager());
         circleLayer.loadItems(getMapManager());
         lineLayer.loadItems(getMapManager());
+    }
+
+    private VoronoiSite findSiteByQuery(String query) {
+        String normalizedQuery = query == null ? "" : query.trim().toLowerCase();
+        if (normalizedQuery.isEmpty()) {
+            return null;
+        }
+
+        for (VoronoiSite site : getMapManager().getSites().values()) {
+            String placeName = site.getName().trim().toLowerCase();
+            if (placeName.contains(normalizedQuery)) {
+                return site;
+            }
+        }
+
+        return null;
+    }
+
+    private void centerMapOnSite(VoronoiSite site) {
+        if (site == null) {
+            return;
+        }
+        MapPoint targetPoint = new MapPoint(site.getY(), site.getX());
+        this.mapView.setCenter(targetPoint);
+    }
+
+    private void centerMapOnPendingHistoryLocation() {
+        String pendingQuery = getCenterMapSearchQuery();
+        if (pendingQuery == null || pendingQuery.isBlank()) {
+            return;
+        }
+
+        VoronoiSite site = findSiteByQuery(pendingQuery);
+        if (site != null) {
+            centerMapOnSite(site);
+        }
+
+        setCenterMapSearchQuery(null);
     }
     
     /**
@@ -240,26 +281,13 @@ public class MapController extends BaseController {
             return;
         }
 
-        VoronoiSite foundSite = null;
-        String matchName = "";
-
-        for (VoronoiSite site: getMapManager().getSites().values()) {
-            String placeName = site.getName().trim().toLowerCase();
-
-            if (placeName.contains(query)) {
-                matchName = site.getName().trim();
-                foundSite = site;
-                break;
-            }
-        }
+        VoronoiSite foundSite = findSiteByQuery(query);
 
         if (foundSite != null) {
             // Reposition the Gluon MapView using MapPoint(Latitude, Longitude)
-            MapPoint targetPoint = new MapPoint(foundSite.getY(), foundSite.getX());
-            this.mapView.setCenter(targetPoint);
+            centerMapOnSite(foundSite);
             searchField.clear(); 
             searchField.setPromptText("Search your bubble...");
-            System.out.println("Moved to: " + matchName);
 
             if (getSessionManager().isTouristConnected()) {
                 getDB().addHistoryForTourist(getSessionManager().getTourist().getId(), foundSite.getId());
@@ -273,7 +301,7 @@ public class MapController extends BaseController {
             searchField.setPromptText("Place '" + query + "' not found !");
             
             // Revert to original input styling after 1.5 seconds
-            javafx.animation.PauseTransition delay = new javafx.animation.PauseTransition(javafx.util.Duration.seconds(1.5));
+            PauseTransition delay = new PauseTransition(javafx.util.Duration.seconds(1.5));
             delay.setOnFinished(e -> {
                 searchContainer.getStyleClass().remove("search-container-error");
                 searchField.getStyleClass().remove("search-input-error");

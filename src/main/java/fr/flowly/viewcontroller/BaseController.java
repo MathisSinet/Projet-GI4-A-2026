@@ -57,6 +57,22 @@ public abstract class BaseController {
     }
 
     /**
+     * Returns the pending history search query for centering the map.
+     * @return the pending map search query
+     */
+    public String getCenterMapSearchQuery() {
+        return app.getCenterMapSearchQuery();
+    }
+
+    /**
+     * Stores a pending history search query for centering the map.
+     * @param centerMapSearchQuery the query to center on
+     */
+    public void setCenterMapSearchQuery(String centerMapSearchQuery) {
+        app.setCenterMapSearchQuery(centerMapSearchQuery);
+    }
+
+    /**
      * Creates and shows an alert
      * @param type alert type
      * @param title alert title
