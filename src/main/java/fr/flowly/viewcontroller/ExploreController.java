@@ -6,7 +6,6 @@ import fr.flowly.core.PriceOption;
 import fr.flowly.user.ManagerType;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.ToggleButton;
 
@@ -15,7 +14,6 @@ import javafx.scene.control.ToggleButton;
  */
 public class ExploreController extends BaseController {
 
-    @FXML private Button homeButton;
     @FXML private ToggleGroup crowdGroup;
     @FXML private ToggleGroup siteTypeGroup;
     @FXML private ToggleGroup priceGroup;
@@ -27,22 +25,6 @@ public class ExploreController extends BaseController {
     public ExploreController(AppContext app) {
         super(app);
     }
-
-    /**
-     * Handles the click event on the Home button to navigate back to the city map view.
-     * @param event the action event triggered by the button click
-     */
-    @FXML
-    private void handleHomeAction(ActionEvent event) {
-        // Switch back to the main map screen
-        switchTo("map_city.fxml");
-    }
-    
-    @FXML
-    private void handleProfileAction(ActionEvent event) {
-    	switchTo("user_profile.fxml");
-    }
-    
     
     @FXML 
     private void handleApplyFiltersAction(ActionEvent event) {

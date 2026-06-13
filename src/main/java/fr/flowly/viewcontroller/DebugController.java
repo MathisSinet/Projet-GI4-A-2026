@@ -44,11 +44,6 @@ public class DebugController extends BaseController {
     }
 
     @FXML
-    public void onReturnToMapClick() {
-        switchTo("map_city.fxml");
-    }
-
-    @FXML
     public void onImportSites() {
         try {
             String fileName = sitesFilenameField.getText();

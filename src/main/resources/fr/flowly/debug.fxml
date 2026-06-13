@@ -56,7 +56,7 @@
         <bottom>
             <VBox alignment="CENTER" spacing="12.0">
                 <Button text="BACK TO MAP" styleClass="btn-back-map" prefWidth="350.0" prefHeight="52.0"
-                        onAction="#onReturnToMapClick"/>
+                        onAction="#handleBackToMapAction"/>
                 
                 <Button text="LOG OUT" 
                         onAction="#handleLogoutAction" 

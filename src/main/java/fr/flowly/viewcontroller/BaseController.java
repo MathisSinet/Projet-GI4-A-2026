@@ -99,8 +99,17 @@ public abstract class BaseController {
      * @param event the action event captured by the top home button interaction
      */
     @FXML
-    private void handleBackToMapAction(javafx.event.ActionEvent event) {
+    private void handleBackToMapAction(ActionEvent event) {
         switchTo("map_city.fxml");
+    }
+
+    /**
+     * Redirects the application view back to the explore screen.
+     * @param event the action event captured by the top home button interaction
+     */
+    @FXML
+    private void handleExploreAction(ActionEvent event) {
+        switchTo("explore.fxml");
     }
     
     /**

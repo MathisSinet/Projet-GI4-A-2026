@@ -226,11 +226,6 @@ public class MapController extends BaseController {
             dragToggle.getStyleClass().remove("toggle-button-active");
         }
     }
-
-    @FXML
-    private void handleExploreAction(ActionEvent event) {
-        switchTo("explore.fxml");
-    }
     
     /**
      * Handles the search action by scanning the defaultsites.csv file inside the root data folder.
