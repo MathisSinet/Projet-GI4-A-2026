@@ -1,4 +1,4 @@
-id,longitude,latitude,name,capacity,managerId
+id,longitude,latitude,name,capacity,managerId,isFree
 1,135.7578,35.0268,Kyoto Imperial Palace,1000,1
 2,135.7712,34.9948,Gion District,1500,2
 3,135.7345,35.0394,Golden Pavilion,600,3

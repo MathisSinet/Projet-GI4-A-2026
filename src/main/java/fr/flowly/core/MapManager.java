@@ -30,7 +30,13 @@ public class MapManager {
      */
     private List<DelaunayTriangle> triangles;
     
+    /**
+     * Voronoi sites of the map filtered based on user's preferences
+     */
     private Map<Integer, VoronoiSite> filteredSites;
+    /**
+     * Delaunay triangulation of the map with sites filtered based on user's preferences
+     */
     private List<DelaunayTriangle> filteredTriangles;
 
     /**
@@ -60,6 +66,9 @@ public class MapManager {
      */
     private final Point size;
 
+    /**
+     * Number of tourists generated randomly present in the map
+     */
     private int randomTouristCount;
 
     /**
@@ -118,6 +127,10 @@ public class MapManager {
         associateTouristsToSites();
     }
 
+    /**
+     * Computes the filtered sites based on the filters and the Delaunay-Voronoi diagram for them
+     * @param db User database (for Manager types)
+     */
     private void calculateFilteredDV(UserDatabase db) {
         filteredSites = new HashMap<>();
         for (Integer siteId: sites.keySet()) {
@@ -135,6 +148,10 @@ public class MapManager {
         }
     }
 
+    /**
+     * Associates a tourist to its closest site
+     * @param touristId id of the tourist
+     */
     private void associateTouristToSite(int touristId) {
         if (tourists.containsKey(touristId)) {
             TouristPoint t = tourists.get(touristId);
@@ -154,7 +171,7 @@ public class MapManager {
     }
 
     /**
-     * Associates tourists to the correct sites
+     * Associates tourists to their closest sites
      */
     private void associateTouristsToSites() {
         for (TouristPoint t : tourists.values()) {
@@ -177,8 +194,10 @@ public class MapManager {
     /**
      * Imports tourists in bulk from a CSV file
      * CSV file format should be:
-     * <p>id,x,y,name,maxCapacity,managerId</p>
-     * @param path File path
+     * <p>id,x,y,name,maxCapacity,managerId,isFree</p>
+     * <p>isFree is optional, 1 if free, defaults to false</p>
+     * @param path csv file path
+     * @throws java.io.IOException if an error occurs when opening the file
      */
     public void bulkImportSites(String path) throws java.io.IOException {
         List<String> lines = Files.readAllLines(Paths.get(path));
@@ -237,10 +256,18 @@ public class MapManager {
         associateTouristsToSites(); 
     }
 
+    /**
+     * Returns the count of randomly added tourists in the map
+     * @return the count of randomly added tourists in the map
+     */
     public int getRandomTouristCount() {
         return randomTouristCount;
     }
 
+    /**
+     * Sets the number of randomly added tourists of the map
+     * @param count new number of randomly added tourists
+     */
     public void setRandomTouristCount(int count) {
         count = Math.max(count, 0);
         if (count < randomTouristCount) {
@@ -255,17 +282,31 @@ public class MapManager {
         }
     }
 
+    /**
+     * Adds a tourist to the map
+     * @param tourist tourist to add to the map
+     */
     public void addTourist(Tourist tourist) {
         tourists.put(tourist.getId(), new TouristPoint(tourist.getId(), getRandomX(), getRandomY()));
         associateTouristToSite(tourist.getId());
     }
 
+    /**
+     * Adds tourists to the map
+     * @param tourists tourists to add to the map
+     */
     public void addTourists(Collection<Tourist> tourists) {
         for (Tourist tourist: tourists) {
             addTourist(tourist);
         }
     }
 
+    /**
+     * Moves a tourist
+     * @param id id of the tourist
+     * @param newX new x coordinate (longitude) of the tourist
+     * @param newY new y coordinate (latitude) of the tourist
+     */
     public void moveTourist(int id, double newX, double newY) {
         if (tourists.containsKey(id)) {
             TouristPoint t = tourists.get(id);
@@ -297,8 +338,8 @@ public class MapManager {
     /**
      * Moves a site (technical requirement)
      * @param siteId id of the site to move
-     * @param newX new x coordinate of the site
-     * @param newY new y coordinate of the site
+     * @param newX new x coordinate (longitude) of the site
+     * @param newY new y coordinate (latitude) of the site
      */
     public void moveSite(int siteId, double newX, double newY) {
         if (getSites().containsKey(siteId) && inBounds(new Point(newX, newY))) {
@@ -318,18 +359,26 @@ public class MapManager {
     	return sites; 
     }
 
+    /**
+     * Returns the map of filtered Voronoi sites of the map, indexed by id
+     * @return map of filtered Voronoi sites of the map
+     */
     public Map<Integer, VoronoiSite> getFilteredSites() {
         return filteredSites;
     }
     
     /**
-     * Returns the tourists points in the map
+     * Returns the tourist points in the map
      * @return tourist points in the map
      */
     public Collection<TouristPoint> getTourists() { 
     	return tourists.values(); 
     }
 
+    /**
+     * Returns the map of tourist points in the map, indexed by id
+     * @return the map of tourist points in the map
+     */
     public Map<Integer, TouristPoint> getTouristMap() {
         return tourists;
     }
@@ -342,6 +391,10 @@ public class MapManager {
     	return triangles; 
     }
 
+    /**
+     * Returns the filtered Delaunay triangles of the map
+     * @return the filtered Delaunay triangles of the map
+     */
     public List<DelaunayTriangle> getFilteredTriangles() { 
     	return filteredTriangles; 
     }
@@ -393,10 +446,23 @@ public class MapManager {
         return touristCountCache.get(siteId);
     }
 
+    /**
+     * Returns the occupancy for the cell with the given site id.
+     * Occupancy is a positive number, ratio between the number of tourists in the cell
+     * and the cell's capacity
+     * @param siteId id of the site
+     * @return occupancy of the cell
+     */
     public double getOccupancyForCell(int siteId) {
         return getTouristCountForCell(siteId) / getSites().get(siteId).getMaxCapacity();
     }
 
+    /**
+     * Returns the imbalance of a Delaunay triangle.
+     * It is defined here as the standard deviation of the occupancy of each vertex
+     * @param triangle Delaunay triangle
+     * @return imbalance of the triangle
+     */
     public double getTriangleImbalance(DelaunayTriangle triangle) {
         double v1 = getOccupancyForCell(triangle.getP1().getId());
         double v2 = getOccupancyForCell(triangle.getP2().getId());
@@ -407,6 +473,12 @@ public class MapManager {
         );
     }
 
+    /**
+     * Returns the manager type of the given site
+     * @param siteId id of the site
+     * @param db User database
+     * @return the manager type of the given site, or ManagerType.ANY if it cannot be determined
+     */
     public ManagerType getManagerTypeForSite(int siteId, UserDatabase db) {
         int managerId = getSites().get(siteId).getManagerId();
         if (db.getManagerMap().containsKey(managerId)) {
@@ -415,6 +487,13 @@ public class MapManager {
         else return ManagerType.ANY;
     }
     
+    /**
+     * Sets the filters
+     * @param crowdFilter crowd filter
+     * @param siteTypeFilter site type filter
+     * @param priceFilter price filter
+     * @param db user database
+     */
     public void setFilters(CrowdOption crowdFilter, ManagerType siteTypeFilter, PriceOption priceFilter, UserDatabase db) {
         this.crowdFilter = crowdFilter;
         this.siteTypeFilter = siteTypeFilter;
@@ -422,6 +501,9 @@ public class MapManager {
         calculateFilteredDV(db);
     }
 
+    /**
+     * Resets the filters
+     */
     public void resetFilters() {
         crowdFilter = CrowdOption.ANY;
         siteTypeFilter = ManagerType.ANY;
@@ -430,6 +512,12 @@ public class MapManager {
         filteredTriangles = triangles;
     }
     
+    /**
+     * Returns true if the given site matches the filters currently in use
+     * @param site Voronoi site
+     * @param db user database
+     * @return true if the given site matches the filters
+     */
     private boolean isSiteMatchingFilters(VoronoiSite site, UserDatabase db) {
     	if (crowdFilter != CrowdOption.ANY) {
             final double occupancy = getOccupancyForCell(site.getId());
@@ -453,14 +541,27 @@ public class MapManager {
     	return true;
     }
 
+    /**
+     * Returns a random x coordinate inside the map
+     * @return a random x coordinate inside the map
+     */
     private double getRandomX() {
         return corner.getX() + Math.random() * size.getX();
     }
 
+    /**
+     * Returns a random y coordinate inside the map
+     * @return a random y coordinate inside the map
+     */
     private double getRandomY() {
         return corner.getY() + Math.random() * size.getY();
     }
 
+    /**
+     * Returns true if the given point is inside the bounds of the map
+     * @param point point to test
+     * @return true if the point is in bounds
+     */
     public boolean inBounds(Point point) {
         return point.getX() >= getMinX() && point.getX() <= getMaxX()
             && point.getY() >= getMinY() && point.getY() <= getMaxY();
