@@ -1,4 +1,4 @@
-﻿/**
+/**
  * This file resets the user database and creates a test user population.
  * It does not modify users.json directly, it uses the normal database API.
  */
