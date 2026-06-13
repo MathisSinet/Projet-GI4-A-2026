@@ -10,7 +10,7 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.TextField;
 
 /**
- * Controller for the visitor to sign up a tourist
+ * Controller for the visitor to sign up as a tourist
  */
 public class SignupTouristController extends BaseController {
     /** TextField to enter the user's username */
