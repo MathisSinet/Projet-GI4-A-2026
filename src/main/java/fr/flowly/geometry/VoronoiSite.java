@@ -121,4 +121,20 @@ public class VoronoiSite extends Point {
     public boolean isSiteFree() {
     	return isFree;
     }
+
+    /**
+     * Updates the name of the site
+     * @param name the new name of the site
+     */
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    /**
+     * Updates free status of the site
+     * @param isFree true if the site is free to visit
+     */
+    public void setFree(boolean isFree) {
+        this.isFree = isFree;
+    }
 }
