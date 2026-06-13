@@ -13,14 +13,20 @@ import fr.flowly.geometry.VoronoiSite;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * MapLayer for the delaunay triangles
+ */
 public class DelaunayLayer extends MapLayer {
 
+    /** Delaunay triangles to display */
     private final List<DelaunayTriangle> triangles = new ArrayList<>();
+    /** Group grouping the edges of the triangle to be displayed */
     private final List<Group> triangleGroups = new ArrayList<>();
 
-    public DelaunayLayer() {
-        // Display Delaunay triangulation edges
-    }
+    /**
+     * Creates the layer
+     */
+    public DelaunayLayer() { }
 
     /**
      * Loads triangles from a MapManager
@@ -62,6 +68,9 @@ public class DelaunayLayer extends MapLayer {
         markDirty();
     }
 
+    /**
+     * Layouts the layer on the map (technical method for Gluon)
+     */
     @Override
     protected void layoutLayer() {
         for (int i = 0; i < triangles.size(); i++) {
@@ -92,6 +101,10 @@ public class DelaunayLayer extends MapLayer {
         }
     }
 
+    /**
+     * Initializes the properties of a line object to display
+     * @return a line object
+     */
     private Line createEdgeLine() {
         Line line = new Line();
         line.setStroke(Color.web("#2563eb"));
@@ -100,6 +113,12 @@ public class DelaunayLayer extends MapLayer {
         return line;
     }
 
+    /**
+     * Sets the ends of a line object
+     * @param line line object
+     * @param start start point (pixel)
+     * @param end end point (pixel)
+     */
     private void setLine(Line line, Point2D start, Point2D end) {
         line.setStartX(start.getX());
         line.setStartY(start.getY());

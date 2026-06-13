@@ -14,11 +14,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * CircleLayer for the circumcircles of the Delaunay triangles
+ * Map Layer for the circumcircles of the Delaunay triangles
  */
 public class CircleLayer extends MapLayer {
 
-    /** Delaunay triangles to display */
+    /** Delaunay triangles to display the circumcircles of */
     private final List<DelaunayTriangle> triangles = new ArrayList<>();
     /** Circles representing the center of the circumcircle */
     private final List<Circle> centers = new ArrayList<>();
