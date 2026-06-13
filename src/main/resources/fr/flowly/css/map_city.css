@@ -76,7 +76,7 @@
 
 
 .nav-active {
-    -fx-text-fill: #5ce1e6;
+    -fx-text-fill: #5ce1e6 !important;
 }
 
 .nav-item:hover .label {
