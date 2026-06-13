@@ -157,6 +157,22 @@
 
 
 
+.btn-logout {
+    -fx-background-color: #ef4444; 
+    -fx-text-fill: white; 
+    -fx-font-family: 'Poppins', sans-serif; 
+    -fx-font-weight: bold; 
+    -fx-background-radius: 12; 
+    -fx-cursor: hand;
+    -fx-transition: all 0.15s ease-in-out;
+}
+
+.btn-logout:hover {
+    -fx-background-color: #dc2626;
+}
+
+
+
 .bottom-nav {
     -fx-background-color: #1a1a1a;
     -fx-background-radius: 30;
