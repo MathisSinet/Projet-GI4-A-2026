@@ -48,6 +48,7 @@ public class DelaunayTriangle {
     }
 
     /**
+     * Returns a vertex of the triangle
      * @return a vertex of the triangle
      */
     public VoronoiSite getP1() {
@@ -55,6 +56,7 @@ public class DelaunayTriangle {
     }
 
     /**
+     * Returns a vertex of the triangle
      * @return a vertex of the triangle
      */
     public VoronoiSite getP2() {
@@ -62,6 +64,7 @@ public class DelaunayTriangle {
     }
 
     /**
+     * Returns a vertex of the triangle
      * @return a vertex of the triangle
      */
     public VoronoiSite getP3() {
@@ -69,6 +72,7 @@ public class DelaunayTriangle {
     }
 
     /**
+     * Returns the center of the triangle's circumcircle
      * @return the center of the triangle's circumcircle
      */
     public Point getCenter() {
@@ -76,6 +80,7 @@ public class DelaunayTriangle {
     }
 
     /**
+     * Returns the radius of the triangle's circumcircle
      * @return the radius of the triangle's circumcircle
      */
     public double getRadius() {
@@ -116,6 +121,7 @@ public class DelaunayTriangle {
     }
 
     /**
+     * Returns the triangle's edges
      * @return the triangle's edges
      */
     public List<Edge<VoronoiSite>> getEdges() {

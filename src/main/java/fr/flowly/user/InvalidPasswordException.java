@@ -5,6 +5,10 @@ package fr.flowly.user;
  */
 public class InvalidPasswordException extends Exception {
 	private static final long serialVersionUID = 1L;
+    /**
+     * Creates the exception
+     * @param message exception message
+     */
     public InvalidPasswordException(String message) {
         super(message);
     }

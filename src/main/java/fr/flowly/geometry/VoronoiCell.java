@@ -44,6 +44,7 @@ public class VoronoiCell {
     }
 
     /**
+     * Returns the verticles of the cell
      * @return vertices of the cell
      */
     public List<Point> getCellVertices() {

@@ -14,6 +14,7 @@ public class Point {
     private Point2D inner;
 
     /**
+     * Returns the x coordinate of the point
      * @return the x coordinate of the point
      */
     public double getX() {
@@ -21,6 +22,7 @@ public class Point {
     }
 
     /**
+     * Returns the y coordinate of the point
      * @return the y coordinate of the point
      */
     public double getY() {

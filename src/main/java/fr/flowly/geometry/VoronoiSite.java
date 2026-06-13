@@ -47,6 +47,7 @@ public class VoronoiSite extends Point {
      * @param y y coordinate of the site
      * @param maxCapacity maximum capacity of the site
      * @param managerId id of the cell's manager
+     * @param isFree whether the site is free or not
      */
     public VoronoiSite(int id, String name, double x, double y, int maxCapacity, int managerId, boolean isFree) {
         super(x, y);

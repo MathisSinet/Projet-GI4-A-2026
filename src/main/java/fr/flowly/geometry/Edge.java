@@ -2,6 +2,7 @@ package fr.flowly.geometry;
 
 /**
  * Holds the representation of an edge between two points
+ * @param <T> type of the edge's ends
  */
 public class Edge<T extends Point> {
     /**
@@ -10,6 +11,7 @@ public class Edge<T extends Point> {
     T v1, v2;
 
     /**
+     * Returns one end of the edge
      * @return one end of the edge
      */
     public T getV1() {
@@ -17,6 +19,7 @@ public class Edge<T extends Point> {
     }
 
     /**
+     * Returns one end of the edge
      * @return one end of the edge
      */
     public T getV2() {
@@ -24,6 +27,7 @@ public class Edge<T extends Point> {
     }
 
     /**
+     * Returns the length of the edge
      * @return the length of the edge
      */
     public double length() {

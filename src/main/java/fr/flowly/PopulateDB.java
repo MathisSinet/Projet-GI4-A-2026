@@ -12,8 +12,14 @@ import fr.flowly.user.Tourist;
 import fr.flowly.user.UserDatabase;
 import fr.flowly.user.UsernameExistsException;
 
+/**
+ * Class to populate the user database
+ */
 public class PopulateDB {
-
+    /**
+     * Main entry point of the database population script
+     * @param args args
+     */
     public static void main(String[] args) {
         System.out.println("=========================================");
         System.out.println("   FLOWLY TEST DATABASE RESET SCRIPT     ");

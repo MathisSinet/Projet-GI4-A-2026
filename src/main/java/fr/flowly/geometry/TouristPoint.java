@@ -26,6 +26,7 @@ public class TouristPoint extends Point {
     }
 
     /**
+     * Returns the tourist point's unique id
      * @return unique identifier of the tourist
      */
     public int getId() {
@@ -33,6 +34,7 @@ public class TouristPoint extends Point {
     }
 
     /**
+     * Returns the tourist point's nearest site
      * @return the tourist's nearest site
      */
     public VoronoiSite getClosestSite() {

@@ -40,7 +40,7 @@ public abstract class Account {
      * @param username The username.
      * @param pwd The plain-text password (will be hashed automatically).
      * @param email The user's email address.
-     * @throws InvalidPasswordException 
+     * @throws InvalidPasswordException if the password is invalid
      */
     public Account(int id, String username, String pwd, String email) throws InvalidPasswordException {
     	this.id = id;
