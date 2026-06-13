@@ -56,6 +56,10 @@ public class VoronoiSite extends Point {
         this.managerId = managerId;
         this.isFree = isFree;
     }
+
+    public VoronoiSite clone() {
+        return new VoronoiSite(id, name, getX(), getY(), maxCapacity, managerId, isFree);
+    }
     
 
     /**

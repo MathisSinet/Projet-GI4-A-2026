@@ -26,6 +26,7 @@ public class DebugController extends BaseController {
      */
     @FXML
     public void initialize() {
+        getMapManager().resetFilters();
         // Filter that only allows digits
         UnaryOperator<TextFormatter.Change> numFilter = change -> {
             String text = change.getControlNewText();

@@ -52,13 +52,16 @@
 		
 		        <Label text="CENTER OF INTEREST" styleClass="filter-section-title"/>
 		        <VBox spacing="10.0" alignment="CENTER">
+					<fx:define>
+		                <ToggleGroup fx:id="siteTypeGroup"/>
+		            </fx:define>
 				    <HBox spacing="10.0" alignment="CENTER">
-				        <ToggleButton text="MUNICIPAL" toggleGroup="$interetGroup" styleClass="btn-artisan" prefWidth="165" prefHeight="45"/>
-				        <ToggleButton text="MERCHANDISE" toggleGroup="$interetGroup" styleClass="btn-plage" prefWidth="165" prefHeight="45"/>
+				        <ToggleButton text="MUNICIPALITY" toggleGroup="$siteTypeGroup" styleClass="btn-artisan" prefWidth="165" prefHeight="45"/>
+				        <ToggleButton text="MERCHANTS" toggleGroup="$siteTypeGroup" styleClass="btn-plage" prefWidth="165" prefHeight="45"/>
 				    </HBox>
 				    <HBox spacing="10.0" alignment="CENTER">
-				        <ToggleButton text="RECREATIONAL" toggleGroup="$interetGroup" styleClass="btn-monument" prefWidth="165" prefHeight="45"/>
-				        <ToggleButton text="CULTURAL" toggleGroup="$interetGroup" styleClass="btn-cultural" prefWidth="165" prefHeight="45"/>
+				        <ToggleButton text="RECREATION" toggleGroup="$siteTypeGroup" styleClass="btn-monument" prefWidth="165" prefHeight="45"/>
+				        <ToggleButton text="CULTURAL" toggleGroup="$siteTypeGroup" styleClass="btn-cultural" prefWidth="165" prefHeight="45"/>
 				    </HBox>
 				</VBox>
 		

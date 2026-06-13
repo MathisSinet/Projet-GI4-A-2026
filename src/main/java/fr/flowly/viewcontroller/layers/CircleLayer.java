@@ -27,7 +27,7 @@ public class CircleLayer extends MapLayer {
 
     public void loadItems(MapManager mapManager) {
         clear();
-        for (DelaunayTriangle triangle : mapManager.getTriangles()) {
+        for (DelaunayTriangle triangle : mapManager.getFilteredTriangles()) {
             addTriangle(triangle);
         }
     }

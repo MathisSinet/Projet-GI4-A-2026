@@ -41,6 +41,7 @@ public class UserProfileController extends BaseController {
             return;
         }
 
+        getMapManager().resetFilters();
         setCenterMapSearchQuery(selectedLocation);
         switchTo("map_city.fxml");
     }

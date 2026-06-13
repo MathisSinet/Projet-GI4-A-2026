@@ -36,10 +36,9 @@ public class BubbleLayer extends MapLayer {
      */
     public void loadItems(MapManager mapManager) {
         clear();
-        for (VoronoiSite site: mapManager.getSites().values()) {
-            if (mapManager.isSiteMatchingFilters(site, mainController.getDB())) {
-                addSite(site);
-            }
+        for (VoronoiSite site: mapManager.getFilteredSites().values()) {
+
+            addSite(site);
         }
     }
 

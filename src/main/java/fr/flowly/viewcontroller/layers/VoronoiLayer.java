@@ -6,7 +6,6 @@ import fr.flowly.core.MapManager;
 import fr.flowly.geometry.Point;
 import fr.flowly.geometry.VoronoiCell;
 import fr.flowly.geometry.VoronoiSite;
-import fr.flowly.viewcontroller.MapController;
 import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polygon;
@@ -18,11 +17,8 @@ public class VoronoiLayer extends MapLayer {
 
     private final List<VoronoiSite> sites = new ArrayList<>();
     private final List<Polygon> polygons = new ArrayList<>();
-    // Reference to the controller
-    private final MapController mainController;
 
-    public VoronoiLayer(MapController controller) {
-        this.mainController = controller;
+    public VoronoiLayer() {
     }
 
     /**
@@ -31,8 +27,8 @@ public class VoronoiLayer extends MapLayer {
      */
     public void loadItems(MapManager mapManager) {
         clear();
-        for (VoronoiSite site : mapManager.getSites().values()) {
-            if (mapManager.isSiteMatchingFilters(site, mainController.getDB()) && site.getCell() != null) {
+        for (VoronoiSite site : mapManager.getFilteredSites().values()) {
+            if (site.getCell() != null) {
                 addCell(site);
             }
         }

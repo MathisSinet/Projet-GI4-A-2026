@@ -39,7 +39,7 @@ public class ExploreController extends BaseController {
     	ToggleButton selectedPrice = (ToggleButton) priceGroup.getSelectedToggle();
     	PriceOption pricePreference = selectedPrice == null ? PriceOption.ANY : PriceOption.valueOf(selectedPrice.getText());
     	
-    	getMapManager().setFilters(crowdPreference, siteTypePreference, pricePreference);
+    	getMapManager().setFilters(crowdPreference, siteTypePreference, pricePreference, getDB());
     	
     	switchTo("map_city.fxml");
     	

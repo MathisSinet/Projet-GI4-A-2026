@@ -38,12 +38,6 @@ public abstract class Account {
     }
     
     /**
-     * Searches for a specific point of interest on the map by name.
-     * @param name The name of the point of interest to search for.
-     */
-    public void SearchPoints(String name) { System.out.println("recherche" + name + "...");}
-    
-    /**
      * Retrieves the unique identifier of the user.
      * @return The account identifier (ID).
      */
@@ -96,11 +90,6 @@ public abstract class Account {
     public boolean login(String username, String pwd) {
     	return this.username.equalsIgnoreCase(username) && HASH.matches(pwd, this.pwd);
     }
-    
-    /**
-     * Logs the user out of the application and prints a confirmation message.
-     */
-    public void logout() { System.out.println(username + " déconnection"); }
         
     /**
      * Checks if the password meets the application security criteria using a regular expression.
@@ -125,7 +114,6 @@ public abstract class Account {
             throw new Exception("L'ancien mot de passe est incorrect !");
         }
         setPwd(newPwd);
-        System.out.println("Mot de passe modifié avec succès !");
     }
     
     /**

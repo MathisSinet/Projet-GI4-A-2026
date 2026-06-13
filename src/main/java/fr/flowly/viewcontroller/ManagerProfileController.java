@@ -33,6 +33,7 @@ public class ManagerProfileController extends BaseController {
     
     @FXML
     public void initialize() {
+        getMapManager().resetFilters();
         managerLocations = FXCollections.observableArrayList();
         if (locationsComboBox != null) {
             locationsComboBox.setItems(managerLocations);

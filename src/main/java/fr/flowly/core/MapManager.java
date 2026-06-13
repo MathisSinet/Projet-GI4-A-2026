@@ -30,6 +30,9 @@ public class MapManager {
      */
     private List<DelaunayTriangle> triangles;
     
+    private Map<Integer, VoronoiSite> filteredSites;
+    private List<DelaunayTriangle> filteredTriangles;
+
     /**
      * Cache of the number of tourists for each cell
      */
@@ -85,6 +88,8 @@ public class MapManager {
         this.tourists = new HashMap<>();
         this.triangles = new ArrayList<>();
         this.touristCountCache = new HashMap<>();
+        this.filteredSites = sites;
+        this.filteredTriangles = triangles;
         this.corner = corner;
         this.size = size;
         this.crowdFilter = CrowdOption.ANY;
@@ -104,13 +109,30 @@ public class MapManager {
      * Recomputes the Delaunay-Voronoi diagrams
      */
     private void calculateDelaunayAndVoronoi() {
-        DelaunayBWGen delaunayGenerator = new DelaunayBWGen(sites.values());
+        final DelaunayBWGen delaunayGenerator = new DelaunayBWGen(sites.values());
         triangles = delaunayGenerator.getTriangles();
-        VoronoiGenerator voronoiGenerator = new VoronoiGenerator(sites.values(), triangles, corner, size);
+        final VoronoiGenerator voronoiGenerator = new VoronoiGenerator(sites.values(), triangles, corner, size);
         for (VoronoiSite site: sites.values()) {
             site.setCell(new VoronoiCell(site, voronoiGenerator.getPolygons().get(site)));
         }
         associateTouristsToSites();
+    }
+
+    private void calculateFilteredDV(UserDatabase db) {
+        filteredSites = new HashMap<>();
+        for (Integer siteId: sites.keySet()) {
+            VoronoiSite site = sites.get(siteId);
+            if (isSiteMatchingFilters(site, db)) {
+                filteredSites.put(siteId, site.clone());
+            }
+        }
+
+        final DelaunayBWGen delaunayGenerator = new DelaunayBWGen(filteredSites.values());
+        filteredTriangles = delaunayGenerator.getTriangles();
+        final VoronoiGenerator voronoiGenerator = new VoronoiGenerator(filteredSites.values(), filteredTriangles, corner, size);
+        for (VoronoiSite site: filteredSites.values()) {
+            site.setCell(new VoronoiCell(site, voronoiGenerator.getPolygons().get(site)));
+        }
     }
 
     private void associateTouristToSite(int touristId) {
@@ -295,6 +317,10 @@ public class MapManager {
     public Map<Integer, VoronoiSite> getSites() { 
     	return sites; 
     }
+
+    public Map<Integer, VoronoiSite> getFilteredSites() {
+        return filteredSites;
+    }
     
     /**
      * Returns the tourists points in the map
@@ -314,6 +340,10 @@ public class MapManager {
      */
     public List<DelaunayTriangle> getTriangles() { 
     	return triangles; 
+    }
+
+    public List<DelaunayTriangle> getFilteredTriangles() { 
+    	return filteredTriangles; 
     }
 
     /**
@@ -385,19 +415,22 @@ public class MapManager {
         else return ManagerType.ANY;
     }
     
-    public void setFilters(CrowdOption crowdFilter, ManagerType siteTypeFilter, PriceOption priceFilter) {
+    public void setFilters(CrowdOption crowdFilter, ManagerType siteTypeFilter, PriceOption priceFilter, UserDatabase db) {
         this.crowdFilter = crowdFilter;
         this.siteTypeFilter = siteTypeFilter;
         this.priceFilter = priceFilter;
+        calculateFilteredDV(db);
     }
 
     public void resetFilters() {
         crowdFilter = CrowdOption.ANY;
         siteTypeFilter = ManagerType.ANY;
         priceFilter = PriceOption.ANY;
+        filteredSites = sites;
+        filteredTriangles = triangles;
     }
     
-    public boolean isSiteMatchingFilters(VoronoiSite site, UserDatabase db) {
+    private boolean isSiteMatchingFilters(VoronoiSite site, UserDatabase db) {
     	if (crowdFilter != CrowdOption.ANY) {
             final double occupancy = getOccupancyForCell(site.getId());
             if (
