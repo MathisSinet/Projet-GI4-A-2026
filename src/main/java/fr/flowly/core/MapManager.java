@@ -120,6 +120,7 @@ public class MapManager {
     private void calculateDelaunayAndVoronoi() {
         final DelaunayBWGen delaunayGenerator = new DelaunayBWGen(sites.values());
         triangles = delaunayGenerator.getTriangles();
+        filteredTriangles = triangles;
         final VoronoiGenerator voronoiGenerator = new VoronoiGenerator(sites.values(), triangles, corner, size);
         for (VoronoiSite site: sites.values()) {
             site.setCell(new VoronoiCell(site, voronoiGenerator.getPolygons().get(site)));
@@ -395,7 +396,7 @@ public class MapManager {
      * Returns the filtered Delaunay triangles of the map
      * @return the filtered Delaunay triangles of the map
      */
-    public List<DelaunayTriangle> getFilteredTriangles() { 
+    public List<DelaunayTriangle> getFilteredTriangles() {
     	return filteredTriangles; 
     }
 
