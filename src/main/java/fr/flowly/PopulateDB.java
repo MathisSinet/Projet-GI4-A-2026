@@ -12,7 +12,7 @@ import fr.flowly.user.Tourist;
 import fr.flowly.user.UserDatabase;
 import fr.flowly.user.UsernameExistsException;
 
-public class Main {
+public class PopulateDB {
 
     public static void main(String[] args) {
         System.out.println("=========================================");
