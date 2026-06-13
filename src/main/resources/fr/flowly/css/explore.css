@@ -1,4 +1,3 @@
-
 .filter-heading {
     -fx-font-family: 'Poppins', sans-serif;
     -fx-font-size: 20px;
@@ -14,7 +13,6 @@
     -fx-padding: 10 0 0 0;
 }
 
-
 .login-input {
     -fx-background-color: #2c2c2c ;
     -fx-text-fill: #ffffff ;
@@ -27,10 +25,9 @@
 }
 
 
-
-.btn-calme, .btn-normal, .btn-bonde, .btn-artisan, .btn-plage, .btn-monument, .btn-payant, .btn-gratuit {
+.btn-calme, .btn-normal, .btn-bonde, .btn-artisan, .btn-plage, .btn-monument, .btn-cultural, .btn-payant, .btn-gratuit {
     -fx-font-family: 'Poppins', sans-serif;
-    -fx-font-size: 12px;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
     -fx-cursor: hand;
     -fx-transition: all 0.15s ease-in-out; 
@@ -54,7 +51,6 @@
     -fx-background-radius: 12;
 }
 
-
 .btn-artisan {
     -fx-background-color: #4f83cc ;
     -fx-text-fill: #ffffff ;
@@ -67,12 +63,12 @@
     -fx-background-radius: 12;
 }
 
-.btn-monument {
+
+.btn-monument, .btn-cultural {
     -fx-background-color: #9e9e9e ;
     -fx-text-fill: #ffffff ;
     -fx-background-radius: 12;
 }
-
 
 .btn-payant {
     -fx-background-color: #333333 ;
@@ -127,13 +123,10 @@
     -fx-max-width: 290;
     -fx-cursor: hand;
 }
+
 .secondary-button:hover {
     -fx-background-color: #bbb ;
 }
-
-
-
-
 
 .btn-calme:selected {
     -fx-background-color: #a8eed1 ;
@@ -143,7 +136,6 @@
     -fx-effect: dropshadow(three-pass-box, rgba(168, 238, 209, 0.7), 15, 0.0, 0, 0);
 }
 
-
 .btn-normal:selected {
     -fx-background-color: #f3e5ab ;
     -fx-text-fill: #121212 ;
@@ -151,7 +143,6 @@
     -fx-scale-y: 1.05;
     -fx-effect: dropshadow(three-pass-box, rgba(243, 229, 171, 0.7), 15, 0.0, 0, 0);
 }
-
 
 .btn-bonde:selected {
     -fx-background-color: #e57373 ;
@@ -161,7 +152,6 @@
     -fx-effect: dropshadow(three-pass-box, rgba(229, 115, 115, 0.7), 15, 0.0, 0, 0);
 }
 
-
 .btn-artisan:selected {
     -fx-background-color: #4f83cc ;
     -fx-text-fill: #ffffff ;
@@ -169,7 +159,6 @@
     -fx-scale-y: 1.05;
     -fx-effect: dropshadow(three-pass-box, rgba(79, 131, 204, 0.7), 15, 0.0, 0, 0);
 }
-
 
 .btn-plage:selected {
     -fx-background-color: #b3e5fc ;
@@ -180,14 +169,13 @@
 }
 
 
-.btn-monument:selected {
+.btn-monument:selected, .btn-cultural:selected {
     -fx-background-color: #9e9e9e ;
     -fx-text-fill: #ffffff ;
     -fx-scale-x: 1.05;
     -fx-scale-y: 1.05;
     -fx-effect: dropshadow(three-pass-box, rgba(255, 255, 255, 0.4), 15, 0.0, 0, 0);
 }
-
 
 .btn-payant, .btn-gratuit {
     -fx-font-family: 'Poppins', sans-serif;
@@ -207,11 +195,9 @@
     -fx-background-radius: 0 15 15 0;
 }
 
-
 .btn-payant:hover, .btn-gratuit:hover {
     -fx-background-color: #444444 ;
 }
-
 
 .btn-payant:selected, .btn-gratuit:selected {
     -fx-background-color: #a8eed1 ;
@@ -226,9 +212,6 @@
     -fx-text-fill: #ffffff ;
     -fx-opacity: 0.8; 
 }
-
-
-
 
 .bottom-nav {
     -fx-background-color: #1a1a1a;
@@ -245,28 +228,23 @@
     -fx-alignment: center;
 }
 
-
 .nav-item .label {
     -fx-text-fill: rgba(255, 255, 255, 0.9); 
     -fx-font-weight: bold;
     -fx-font-family: 'Poppins', sans-serif; 
 }
 
-
 .nav-item VBox .label:nth-child(1) {
     -fx-font-size: 25px; 
 }
-
 
 .nav-item VBox .label:nth-child(2) {
     -fx-font-size: 15px;
 }
 
-
 .nav-active {
     -fx-text-fill: #5ce1e6 !important;
 }
-
 
 .nav-item:hover .label {
     -fx-text-fill: #ffffff;
