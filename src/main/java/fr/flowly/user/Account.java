@@ -38,12 +38,6 @@ public abstract class Account {
     }
     
     /**
-     * Displays the application map for the user.
-     * (Method intended to be implemented or overridden by subclasses).
-     */
-    public void viewMap() { }
-    
-    /**
      * Searches for a specific point of interest on the map by name.
      * @param name The name of the point of interest to search for.
      */
