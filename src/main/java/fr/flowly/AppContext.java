@@ -9,6 +9,9 @@ import fr.flowly.core.MapManager;
  * Class representing the current context of the app, exposed to controllers
  */
 public class AppContext {
+    /**
+     * Default path from which sites are automatically imported when the app starts
+     */
     private final static String DEFAULT_SITES = "data/defaultsites.csv";
 
     /**
@@ -36,7 +39,6 @@ public class AppContext {
     /**
      * Initializes the context of the app
      */
-    
     public AppContext() {
         this.db = new UserDatabase();
         this.mapManager = new MapManager(new Point(135.68, 34.95), new Point(0.18, 0.12));
