@@ -1,10 +1,11 @@
-package fr.flowly.viewcontroller;
+package fr.flowly.viewcontroller.layers;
 
 import com.gluonhq.maps.MapLayer;
 import com.gluonhq.maps.MapPoint;
 
 import fr.flowly.core.MapManager;
 import fr.flowly.geometry.VoronoiSite;
+import fr.flowly.viewcontroller.MapController;
 import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;

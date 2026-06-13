@@ -1,4 +1,4 @@
-package fr.flowly.viewcontroller;
+package fr.flowly.viewcontroller.layers;
 
 import com.gluonhq.maps.MapLayer;
 import javafx.geometry.Point2D;
@@ -10,6 +10,7 @@ import javafx.scene.shape.Line;
 import fr.flowly.core.MapManager;
 import fr.flowly.geometry.TouristPoint;
 import fr.flowly.user.SessionManager;
+import fr.flowly.viewcontroller.MapController;
 
 import java.util.ArrayList;
 import java.util.List;

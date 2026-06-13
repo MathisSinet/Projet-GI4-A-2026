@@ -1,8 +1,9 @@
-package fr.flowly.viewcontroller;
+package fr.flowly.viewcontroller.layers;
 
 import com.gluonhq.maps.MapLayer;
 import fr.flowly.core.MapManager;
 import fr.flowly.geometry.DelaunayTriangle;
+import fr.flowly.viewcontroller.MapController;
 import javafx.geometry.Point2D;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.paint.Color;

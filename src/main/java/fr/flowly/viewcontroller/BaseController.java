@@ -28,7 +28,7 @@ public abstract class BaseController {
      * Returns the user database connection
      * @return the user database connection
      */
-    protected UserDatabase getDB() {
+    public UserDatabase getDB() {
         return app.getDB();
     }
 
@@ -36,7 +36,7 @@ public abstract class BaseController {
      * Returns the map manager
      * @return the map manager
      */
-    protected MapManager getMapManager() {
+    public MapManager getMapManager() {
         return app.getMapManager();
     }
 
@@ -44,7 +44,7 @@ public abstract class BaseController {
      * Returns the session manager
      * @return the session manager
      */
-    protected SessionManager getSessionManager() {
+    public SessionManager getSessionManager() {
         return app.getSessionManager();
     }
 

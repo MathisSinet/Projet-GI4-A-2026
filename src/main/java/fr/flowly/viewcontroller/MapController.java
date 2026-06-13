@@ -3,6 +3,7 @@ package fr.flowly.viewcontroller;
 import fr.flowly.AppContext;
 import fr.flowly.geometry.DelaunayTriangle;
 import fr.flowly.geometry.VoronoiSite;
+import fr.flowly.viewcontroller.layers.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.event.ActionEvent;

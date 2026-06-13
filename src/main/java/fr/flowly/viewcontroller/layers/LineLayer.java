@@ -1,4 +1,4 @@
-package fr.flowly.viewcontroller;
+package fr.flowly.viewcontroller.layers;
 
 import com.gluonhq.maps.MapLayer;
 import javafx.geometry.Point2D;
