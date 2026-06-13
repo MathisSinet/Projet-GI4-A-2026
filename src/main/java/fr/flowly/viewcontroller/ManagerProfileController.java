@@ -10,6 +10,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Alert.AlertType;
 
 public class ManagerProfileController extends BaseController {
     
@@ -102,7 +103,7 @@ public class ManagerProfileController extends BaseController {
 
             VoronoiSite site = getMapManager().getSites().get(selectedSiteId);
             if (site == null) {
-                createAndShowAlert(javafx.scene.control.Alert.AlertType.ERROR, "Site not found", "Unable to update the selected location.");
+                createAndShowAlert(AlertType.ERROR, "Site not found", "Unable to update the selected location.");
                 return;
             }
             site.setName(name);
@@ -110,9 +111,9 @@ public class ManagerProfileController extends BaseController {
             site.setFree(isFree);
             getMapManager().moveSite(selectedSiteId, lon, lat);
             refreshLocationList();
-            createAndShowAlert(javafx.scene.control.Alert.AlertType.INFORMATION, "Location updated", "Your location has been updated successfully.");
+            createAndShowAlert(AlertType.INFORMATION, "Location updated", "Your location has been updated successfully.");
         } catch (NumberFormatException e) {
-            createAndShowAlert(javafx.scene.control.Alert.AlertType.ERROR, "Invalid input", "Please verify latitude, longitude and capacity values.");
+            createAndShowAlert(AlertType.ERROR, "Invalid input", "Please verify latitude, longitude and capacity values.");
         }
     }
 
@@ -137,17 +138,21 @@ public class ManagerProfileController extends BaseController {
             int capacity = Integer.parseInt(capacityField.getText().trim());
             boolean isFree = freeCheckBox.isSelected();
             if (name.isEmpty()) {
-                createAndShowAlert(javafx.scene.control.Alert.AlertType.WARNING, "Missing name", "Please enter a name for the new location.");
+                createAndShowAlert(AlertType.WARNING, "Missing name", "Please enter a name for the new location.");
                 return;
             }
             int newId = getMapManager().getSites().keySet().stream().mapToInt(Integer::intValue).max().orElse(0) + 1;
             int managerId = getSessionManager().getManager().getId();
             VoronoiSite newSite = new VoronoiSite(newId, name, lon, lat, capacity, managerId, isFree);
+            if (!getMapManager().inBounds(newSite)) {
+                createAndShowAlert(AlertType.ERROR, "Invalid input", "Coordinates are out of range.");
+                return;
+            }
             getMapManager().addSite(newSite);
             refreshLocationList();
-            createAndShowAlert(javafx.scene.control.Alert.AlertType.INFORMATION, "Location added", "A new location has been added to your collection.");
+            createAndShowAlert(AlertType.INFORMATION, "Location added", "A new location has been added to your collection.");
         } catch (NumberFormatException e) {
-            createAndShowAlert(javafx.scene.control.Alert.AlertType.ERROR, "Invalid input", "Please verify latitude, longitude and capacity values.");
+            createAndShowAlert(AlertType.ERROR, "Invalid input", "Please verify latitude, longitude and capacity values.");
         }
     }
 

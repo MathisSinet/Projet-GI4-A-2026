@@ -171,16 +171,20 @@ public class MapManager {
                 boolean isFree = splits.length >= 7 
                     ? "1".equals(splits[6])
                     : false;
+
+                VoronoiSite site = new VoronoiSite (
+                    id,
+                    name,
+                    x,
+                    y,
+                    maxCapacity,
+                    managerId,
+                    isFree
+                );
                 
-                getSites().put(id, new VoronoiSite (
-                		id,
-                		name,
-                		x,
-                		y,
-                		maxCapacity,
-                		managerId,
-                		isFree
-                	));
+                if (inBounds(site)) {
+                    getSites().put(id, site);
+                }
             }
             
             catch (ArrayIndexOutOfBoundsException e) {
@@ -234,6 +238,7 @@ public class MapManager {
      * @param site site to add
      */
     public void addSite(VoronoiSite site) {
+        if (!inBounds(site)) return;
         this.sites.put(site.getId(), site);
         calculateDelaunayAndVoronoi();
     }
@@ -254,7 +259,7 @@ public class MapManager {
      * @param newY new y coordinate of the site
      */
     public void moveSite(int siteId, double newX, double newY) {
-        if (getSites().containsKey(siteId)) {
+        if (getSites().containsKey(siteId) && inBounds(new Point(newX, newY))) {
             VoronoiSite s = getSites().get(siteId);
             s.setX(newX);
             s.setY(newY);
@@ -401,5 +406,10 @@ public class MapManager {
 
     private double getRandomY() {
         return corner.getY() + Math.random() * size.getY();
+    }
+
+    public boolean inBounds(Point point) {
+        return point.getX() >= getMinX() && point.getX() <= getMaxX()
+            && point.getY() >= getMinY() && point.getY() <= getMaxY();
     }
 }

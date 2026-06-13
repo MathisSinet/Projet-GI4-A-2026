@@ -4,6 +4,7 @@
     {"id":4,"username":"bob","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$1NsOf3nDUU3g7PXzx4dj3w$nnnvYVo0H92IXsN973gj5x8vEynJIHmJpi7K7PSORMA","email":"bob@flowly.fr"}
   ],
   "managers": [
-    {"type":"MUNICIPALITY","id":2,"username":"MairieParis","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$mmWWqVVgT56YCQo+4UfNZg$9BW2uWI2qBIOJqG9MVUsFuPC2U7U2JuoIVdsaB2NVEU","email":"contact@paris.fr"}
+    {"type":"MUNICIPALITY","id":2,"username":"MairieParis","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$mmWWqVVgT56YCQo+4UfNZg$9BW2uWI2qBIOJqG9MVUsFuPC2U7U2JuoIVdsaB2NVEU","email":"contact@paris.fr"},
+    {"type":"MERCHANTS","id":5,"username":"MathisMana","pwd":"$argon2id$v\u003d19$m\u003d60000,t\u003d5,p\u003d1$p7dAsEp6ec0yRuwvmaDTNA$ip1sUNcZmkH+wuXyxe4EerSF8ytNjvMc6KBFJDk22IY","email":"mathis@flowly.fr"}
   ]
 }
