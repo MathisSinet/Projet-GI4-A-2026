@@ -13,19 +13,34 @@ import javafx.scene.effect.DropShadow;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * MapLayer for the bubbles that represent the sites on the map
+ */
 public class BubbleLayer extends MapLayer {
 
+    /** List of map points for the sites */
     private final List<MapPoint> points = new ArrayList<>();
+    /** List of circles for the bubbles */
     private final List<Circle> circles = new ArrayList<>();
+
+    /** Pixel offset when dragging a site */
     private Point2D dragOffset;
+    /** Origin pixel when dragging a site */
     private Point2D dragOriginPixel;
+    /** Origin latitude when dragging */
     private double dragOriginLatitude;
+    /** Origin longitude when dragging */
     private double dragOriginLongitude;
+    /** Site that is currently dragged */
     private VoronoiSite draggedSite;
     
-    // Reference to the controller
+    /** Reference to the map controller */
     private final MapController mainController;
 
+    /**
+     * Creates the layer
+     * @param controller Reference to the map controller
+     */
     public BubbleLayer(MapController controller) {
         this.mainController = controller;
     }
@@ -153,6 +168,9 @@ public class BubbleLayer extends MapLayer {
         markDirty();
     }
 
+    /**
+     * Layouts the layer on the map (technical method for Gluon)
+     */
     @Override
     protected void layoutLayer() {
         for (int i = 0; i < points.size(); i++) {
@@ -169,6 +187,14 @@ public class BubbleLayer extends MapLayer {
         }
     }
 
+    /**
+     * Converts a pixel offset into lat/lon offset
+     * @param deltaX x pixel offset
+     * @param deltaY y pixel offset
+     * @param latitude original latitude
+     * @param longitude original longitude
+     * @return a point representing the lat/lon offset (x for longitude)
+     */
     private Point2D pixelDeltaToLatLon(double deltaX, double deltaY, double latitude, double longitude) {
         double epsilon = 1e-4;
         Point2D origin = getMapPoint(latitude, longitude);
