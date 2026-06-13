@@ -13,13 +13,20 @@ import javafx.scene.shape.Polygon;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * MapLayer to display Voronoi cells
+ */
 public class VoronoiLayer extends MapLayer {
 
+    /** Sites to display */
     private final List<VoronoiSite> sites = new ArrayList<>();
+    /** Polygons of the cells to display */
     private final List<Polygon> polygons = new ArrayList<>();
 
-    public VoronoiLayer() {
-    }
+    /**
+     * Initializes the layer
+     */
+    public VoronoiLayer() { }
 
     /**
      * Loads Voronoi cells from a MapManager
@@ -61,6 +68,9 @@ public class VoronoiLayer extends MapLayer {
         markDirty();
     }
 
+    /**
+     * Layouts the layer on the map (technical method for Gluon)
+     */
     @Override
     protected void layoutLayer() {
         for (int i = 0; i < sites.size(); i++) {
