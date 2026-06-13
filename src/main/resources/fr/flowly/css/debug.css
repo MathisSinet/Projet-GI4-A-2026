@@ -40,6 +40,25 @@
     -fx-border-color: #ff453a; 
 }
 
+.debug-section-subtitle {
+    -fx-font-family: 'Poppins', sans-serif;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #9e9e9e;
+}
+
+.debug-slider .track {
+    -fx-background-color: #333333;
+    -fx-pref-height: 6px;
+}
+
+.debug-slider .thumb {
+    -fx-background-color: #5ce1e6;
+    -fx-pref-width: 16px;
+    -fx-pref-height: 16px;
+    -fx-background-radius: 8;
+}
+
 
 .btn-debug-action {
     -fx-background-color: #3a3a3c;

@@ -4,7 +4,6 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
@@ -58,6 +57,8 @@ public class MapManager {
      */
     private final Point size;
 
+    private int randomTouristCount;
+
     /**
      * Returns the bottom left corner of the map
      * @return bottom left corner of the map
@@ -89,6 +90,7 @@ public class MapManager {
         this.crowdFilter = CrowdOption.ANY;
         this.siteTypeFilter = ManagerType.ANY;
         this.priceFilter = PriceOption.ANY;
+        this.randomTouristCount = 0;
     }
 
     /**
@@ -205,12 +207,30 @@ public class MapManager {
      * @param quantity number of tourists to add
      */
     public void addRandomTourists(int quantity) {
-        int minIndex = tourists.isEmpty() ? 0 : Math.min(0, Collections.min(tourists.keySet()));
         for (int i = 0; i < quantity; i++) {
-            int nextId = minIndex - i - 1;
+            int nextId =  - randomTouristCount - i - 1;
             tourists.put(nextId, new TouristPoint(nextId, getRandomX(), getRandomY()));
         }
+        randomTouristCount += quantity;
         associateTouristsToSites(); 
+    }
+
+    public int getRandomTouristCount() {
+        return randomTouristCount;
+    }
+
+    public void setRandomTouristCount(int count) {
+        count = Math.max(count, 0);
+        if (count < randomTouristCount) {
+            for (int i = count + 1; i <= randomTouristCount; i++) {
+                tourists.remove(-i);
+            }
+            randomTouristCount = count;
+            associateTouristsToSites();
+        }
+        if (count > randomTouristCount) {
+            addRandomTourists(count - randomTouristCount);
+        }
     }
 
     public void addTourist(Tourist tourist) {

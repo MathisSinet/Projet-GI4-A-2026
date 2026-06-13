@@ -4,13 +4,18 @@ import java.util.function.UnaryOperator;
 
 import fr.flowly.AppContext;
 import javafx.fxml.FXML;
+import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.input.MouseEvent;
 
 public class DebugController extends BaseController {
+    private static final int SLIDER_MAX = 10000;
+
     @FXML private TextField touristQuantityField;
     @FXML private TextField sitesFilenameField;
+    @FXML private Slider touristCountSlider;
 
     public DebugController(AppContext app) {
         super(app);
@@ -28,6 +33,15 @@ public class DebugController extends BaseController {
         };
 
         touristQuantityField.setTextFormatter(new TextFormatter<>(numFilter));
+
+        touristCountSlider.setMax(SLIDER_MAX);
+        if (getMapManager().getRandomTouristCount() > SLIDER_MAX) {
+            touristCountSlider.setVisible(false);
+        }
+        else {
+            touristCountSlider.setValue(getMapManager().getRandomTouristCount());
+            touristCountSlider.setVisible(true);
+        }
     }
 
     @FXML
@@ -53,5 +67,10 @@ public class DebugController extends BaseController {
         catch (java.io.IOException e) {
             createAndShowAlert(AlertType.WARNING, "Warning", "Could not import sites", e.getMessage());
         }
+    }
+
+    @FXML
+    public void onTouristCountSliderReleased(MouseEvent event) {
+        getMapManager().setRandomTouristCount((int) Math.round(touristCountSlider.getValue()));
     }
 }
