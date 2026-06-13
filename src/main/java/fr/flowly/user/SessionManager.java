@@ -66,18 +66,34 @@ public class SessionManager {
         return this.currentUser != null;
     }
 
+    /**
+     * Checks whether a tourist is currently connected
+     * @return true if a tourist is active in the session
+     */
     public boolean isTouristConnected() {
         return isUserConnected() && (getCurrentUser() instanceof Tourist);
     }
 
+    /**
+     * Checks whether a manager is currently connected
+     * @return true if a manager is active in the session
+     */
     public boolean isManagerConnected() {
         return isUserConnected() && (getCurrentUser() instanceof Manager);
     }
 
+    /**
+     * Checks whether an admin is currently connected
+     * @return trye if an admin is active in the session
+     */
     public boolean isAdminConnected() {
         return isUserConnected() && getCurrentUser().getUsername().equals("admin");
     }
 
+    /**
+     * Returns the currently connected tourist
+     * @return the currently connected tourist, or null if no tourist is connected
+     */
     public Tourist getTourist() {
         if (isTouristConnected()) {
             return (Tourist) getCurrentUser();
@@ -85,6 +101,10 @@ public class SessionManager {
         return null;
     }
 
+    /**
+     * Returns the currently connected manager
+     * @return the currently connected manager, or null if no manager is connected
+     */
     public Manager getManager() {
         if (isManagerConnected()) {
             return (Manager) getCurrentUser();

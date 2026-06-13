@@ -17,7 +17,7 @@ public class Manager extends Account {
      * @param pwd The password (will be hashed automatically).
      * @param email The email address.
      * @param type The manager's organization type (MUNICIPALITY, BUSINESS, STATE).
-     * @throws InvalidPasswordException 
+     * @throws InvalidPasswordException if the password is invalid
      */
     public Manager(int id, String username, String pwd, String email, ManagerType type) throws InvalidPasswordException {
         super(id, username, pwd, email);

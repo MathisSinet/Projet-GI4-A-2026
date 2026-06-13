@@ -41,11 +41,23 @@ public class UserDatabase {
      * It allows Gson to separate and correctly organize the different account types.
      */
     private static class DatabaseWrapper {
+        /**
+         * List of tourists
+         */
         List<Tourist> tourists = new ArrayList<>();
+        /**
+         * List of managers
+         */
         List<Manager> managers = new ArrayList<>();
     }
 
+    /**
+     * Maps the tourist id to the tourist reference
+     */
     private final Map<Integer, Tourist> touristMap;
+    /**
+     * Maps the manager id to the manager reference
+     */
     private final Map<Integer, Manager> managerMap;
     
     /**
@@ -173,7 +185,7 @@ public class UserDatabase {
     /**
      * Adds a new Tourist account to the database and saves the file.
      * @param tourist The Tourist object to register.
-     * @throws IllegalArgumentException If the chosen username is already in use.
+     * @throws UsernameExistsException If the chosen username is already in use.
      */
     public void addTourist(Tourist tourist) 
     throws UsernameExistsException {
@@ -188,7 +200,7 @@ public class UserDatabase {
     /**
      * Adds a new Manager account to the database and saves the file.
      * @param manager The Manager object to register.
-     * @throws IllegalArgumentException If the chosen username is already in use.
+     * @throws UsernameExistsException If the chosen username is already in use.
      */
     public void addManager(Manager manager) 
     throws UsernameExistsException {
@@ -200,6 +212,11 @@ public class UserDatabase {
         saveData();
     }
 
+    /**
+     * Adds a site to the navigation history of a tourist and saves the change
+     * @param touristId id of the tourist
+     * @param siteId id of the site to add to the history
+     */
     public void addHistoryForTourist(int touristId, int siteId) {
         if (touristMap.containsKey(touristId)) {
             touristMap.get(touristId).addToHistory(siteId);
@@ -212,7 +229,7 @@ public class UserDatabase {
      * Must be called after any account changes (such as password or email updates) to persist the change.
      */
     public void updateAccount() {
-        saveData(); // Réécrit le JSON avec les objets actuellement en mémoire
+        saveData();
     }
     
     /**
@@ -253,10 +270,18 @@ public class UserDatabase {
         return data.managers;
     }
 
+    /**
+     * Returns a mapping between the tourist ids and the tourists
+     * @return a mapping between the tourist ids and the tourists
+     */
     public Map<Integer, Tourist> getTouristMap() {
         return touristMap;
     }
 
+    /**
+     * Returns a mapping between the manager ids and the managers
+     * @return a mapping between the manager ids and the managers
+     */
     public Map<Integer, Manager> getManagerMap() {
         return managerMap;
     }
